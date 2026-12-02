@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#09090a">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,noimageindex">
@@ -137,6 +138,13 @@ input::placeholder { color: #aaa5a1; opacity: 1; }
 .arrow::after { content: ""; position: absolute; width: 7px; height: 7px; right: 1px; top: -3.5px; border: solid; border-width: 1px 1px 0 0; transform: rotate(45deg); }
 #status { color: #f1bcb9; font-size: .9rem; line-height: 1.45; }
 #status:not(:empty) { margin-top: 6px; }
+.qq-contact {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .15em .85em;
+  margin-top: 10px; color: var(--muted); font-size: clamp(14px, 3.4vw, 16px); line-height: 1.55; font-style: normal;
+}
+.qq-numbers { display: inline-flex; align-items: baseline; gap: .65em; color: var(--paper); font-variant-numeric: tabular-nums; }
+.qq-numbers bdi { -webkit-user-select: all; user-select: all; }
+.qq-numbers bdi + bdi { padding-inline-start: .65em; border-inline-start: 1px solid #625d58; }
 .private { position: relative; overflow: hidden; padding: 0 7% 7px; }
 .private::before, .private::after {
   content: ""; position: absolute; bottom: 0; width: min(17.75%, 95px); aspect-ratio: 167 / 225;
@@ -206,6 +214,10 @@ html[lang="ja"] h1 { letter-spacing: .07em; text-indent: 0; }
         <button type="submit" class="enter" id="enter" disabled><span id="enter-text">进入目录</span><span class="arrow" aria-hidden="true"></span></button>
         <p id="status" role="status" aria-live="polite"></p>
       </form>
+      <address class="qq-contact">
+        <span data-copy="qqContact">联系 QQ</span>
+        <span class="qq-numbers"><bdi dir="ltr">1399629903</bdi> <bdi dir="ltr">3909593198</bdi></span>
+      </address>
       <noscript>请开启 JavaScript 后访问目录。</noscript>
     </div>
     <footer class="private" aria-labelledby="private-title">
@@ -608,6 +620,7 @@ return exports; })().init(engine);
   const copy = {
     'zh-CN': {
       title: '海月目录', subtitle: '输入访问口令，查看作品目录。', language: '语言',
+      qqContact: '联系 QQ',
       code: '访问口令', placeholder: '请输入访问口令', show: '显示口令', hide: '隐藏口令', enter: '进入目录', checking: '正在验证口令…', opening: '正在加载目录…',
       incorrect: '口令不正确，请重新输入。', unavailable: '暂时无法加载目录，请重试。', insecure: '请用支持安全连接的浏览器打开此页。',
       portrait: '黑色宽檐帽遮住双眼，银色缎面与指间的戒指在暗处映着微光。',
@@ -616,6 +629,7 @@ return exports; })().init(engine);
     },
     en: {
       title: 'SeaMoon Catalog', subtitle: 'Enter your access code to browse the catalog.', language: 'Language',
+      qqContact: 'Contact on QQ',
       code: 'Access code', placeholder: 'Enter your access code', show: 'Show access code', hide: 'Hide access code', enter: 'Open catalog', checking: 'Checking code…', opening: 'Loading catalog…',
       incorrect: 'That code is incorrect. Try again.', unavailable: 'The catalog could not load. Please try again.', insecure: 'Open this page in a browser that supports secure connections.',
       portrait: 'A wide-brimmed black hat shades her eyes. Silver satin and her rings catch the light.',
@@ -624,6 +638,7 @@ return exports; })().init(engine);
     },
     ko: {
       title: '해월 작품 목록', subtitle: '접속 암호를 입력해 작품 목록을 확인하세요.', language: '언어',
+      qqContact: 'QQ 연락처',
       code: '접속 암호', placeholder: '접속 암호를 입력해 주세요', show: '암호 표시', hide: '암호 숨기기', enter: '작품 목록 열기', checking: '암호 확인 중…', opening: '목록 불러오는 중…',
       incorrect: '암호가 올바르지 않아요. 다시 입력해 주세요.', unavailable: '목록을 불러올 수 없어요. 다시 시도해 주세요.', insecure: '보안 연결을 지원하는 브라우저에서 열어 주세요.',
       portrait: '챙이 넓은 검은 모자가 눈을 가리고, 은빛 새틴과 손가락의 반지에 빛이 감돈다.',
@@ -632,6 +647,7 @@ return exports; })().init(engine);
     },
     ja: {
       title: '海月の作品一覧', subtitle: '閲覧用パスワードを入力して、作品一覧をご覧ください。', language: '言語',
+      qqContact: 'QQの連絡先',
       code: '閲覧用パスワード', placeholder: '閲覧用パスワードを入力してください', show: 'パスワードを表示', hide: 'パスワードを隠す', enter: '作品一覧を開く', checking: 'パスワードを確認中…', opening: '作品一覧を読み込み中…',
       incorrect: 'パスワードが違います。もう一度入力してください。', unavailable: '作品一覧を読み込めませんでした。もう一度お試しください。', insecure: '安全な接続に対応するブラウザで開いてください。',
       portrait: 'つばの広い黒い帽子が目元を隠し、銀色のサテンと指輪がほのかに光っている。',
