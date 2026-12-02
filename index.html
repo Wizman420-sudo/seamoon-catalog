@@ -140,9 +140,13 @@ input::placeholder { color: #aaa5a1; opacity: 1; }
 #status:not(:empty) { margin-top: 6px; }
 .qq-contact {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .15em .85em;
-  margin-top: 10px; color: var(--muted); font-size: clamp(14px, 3.4vw, 16px); line-height: 1.55; font-style: normal;
+  margin-top: 10px; color: var(--muted);
+  font: 500 clamp(13px, 3.3vw, 15px)/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-.qq-numbers { display: inline-flex; align-items: baseline; gap: .65em; color: var(--paper); font-variant-numeric: tabular-nums; }
+.qq-numbers {
+  display: inline-flex; align-items: baseline; gap: .65em; color: var(--paper);
+  font-size: clamp(15px, 4.2vw, 19px); font-variant-numeric: lining-nums tabular-nums; letter-spacing: .05em;
+}
 .qq-numbers bdi { -webkit-user-select: all; user-select: all; }
 .qq-numbers bdi + bdi { padding-inline-start: .65em; border-inline-start: 1px solid #625d58; }
 .private { position: relative; overflow: hidden; padding: 0 7% 7px; }
