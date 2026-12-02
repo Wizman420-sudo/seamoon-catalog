@@ -155,16 +155,22 @@ input::placeholder { color: #aaa5a1; opacity: 1; }
   margin-top: 10px; font-family: var(--contact-font);
 }
 .profile-links a {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 3px 5px;
-  min-height: 52px; padding: 8px 11px; border: 1px solid #655f5e; border-radius: 6px;
-  background: linear-gradient(135deg, #242122, #151415); color: var(--paper); text-decoration: none;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; align-content: start; gap: 3px 6px;
+  min-height: 52px; padding: 8px 11px; border: 1px solid transparent; border-radius: 6px;
+  color: #fff; text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
+.profile-links .douyin-link {
+  background: linear-gradient(110deg, #030506, #101016) padding-box,
+              linear-gradient(110deg, #3bbabb, #5d6166 42%, #59434c 70%, #c65374) border-box;
+}
+.profile-links .rednote-link { background: linear-gradient(110deg, #d51b39, #b81432); border-color: #ff415b; }
+.profile-links img { display: block; width: 20px; height: 20px; border-radius: 4px; }
 .profile-links strong { font-size: 15px; line-height: 1.25; font-weight: 600; }
-.profile-links small { grid-column: 1 / -1; color: var(--muted); font-size: 12px; line-height: 1.4; text-wrap: balance; }
-.profile-links .outbound { color: var(--muted); font-size: 14px; line-height: 1.25; }
-.profile-links a:active { background: #302b2d; }
-@media (hover: hover) { .profile-links a:hover { border-color: #b7afa8; } }
+.profile-links small { grid-column: 1 / -1; font-size: 12px; line-height: 1.4; text-wrap: balance; }
+.profile-links .outbound { font-size: 14px; line-height: 1.25; }
+.profile-links a:active { filter: brightness(.9); }
+@media (hover: hover) { .profile-links a:hover { box-shadow: inset 0 0 0 1px #ffffff75; } }
 .private { position: relative; overflow: hidden; padding: 0 7% 7px; }
 .private::before, .private::after {
   content: ""; position: absolute; bottom: 0; width: min(17.75%, 95px); aspect-ratio: 167 / 225;
@@ -188,6 +194,7 @@ html[lang="ja"] h1 { letter-spacing: .07em; text-indent: 0; }
 @media (max-width: 360px) {
   .profile-links { margin-top: 6px; }
   .profile-links a { padding: 5px 8px; }
+  .profile-links img { width: 18px; height: 18px; }
 }
 @media (max-width: 599px) {
   .shell.compact .scene { min-height: 40px; height: clamp(55px, calc(var(--height) * .22), 95px); }
@@ -243,11 +250,13 @@ html[lang="ja"] h1 { letter-spacing: .07em; text-indent: 0; }
         <span class="qq-numbers"><bdi dir="ltr">1399629903</bdi> <bdi dir="ltr">3909593198</bdi></span>
       </address>
       <div class="profile-links">
-        <a href="https://v.douyin.com/EcZOLVcOyJw/" rel="external noreferrer">
+        <a class="douyin-link" href="https://v.douyin.com/EcZOLVcOyJw/" rel="external noreferrer">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC30lEQVR42s2XT0hUURTGf2/UEl3MW1ggxHhJCCFCd1JIDi3aCDVBtAhD2whCgksXyUy7WpRKu6Aco228MKWF1Lx2rXKgWbTRGScIqqn3JjRhzDktZtSZ5jnOX+uDA49777nfd887995zIQMFhAALkEMwI8u5S35YxLlm7YgwqpooZefb5EQ5/iGqXknKFiOdkmh6O2Ozr8Sgt5woVC8glN6SXVjrYunXSvZ3UWvorej+Qby0lexS2whkEfI/LHWO+ggQEfHPPhY6PP9OgIiIkU6J+vZp391R+xz4Cz6tiWjbCZZPnsOgt6C/9gJiXx2be2jFR3tBe2Npme2G7jPQ4QG3G+YXYS3uPHbuDXbsM7p/ENTxA6duPJB4bDRjuhsdDaVpqKSL2NNnhEk6uoWDBnPBGfzeq6ju09CjIBwrU0CHB5YWQHnwag34G5rxatnhrlME6eQm7/d1DxInaD7Aa7bho51u3Og0lSggh3yqoZlx19GKU8IkgUli337nJKwReSkojMCN66A8DLuO7JHbGzCzANMvM996ax0FXB4AwJ+78it3wYxgkmCGFcJ2so4Czvfh0xpRWvbvmBEwIwSJF026SuFy2nq72Q7wNgLAHT7WJQcKBdhJ9OTPvOvVJEGMX867pcB/o0oBa/HMAbSDoQso/Ziz96UBh1MoVqWA+UVskbwIqKlbKFryx/X3weQECtfeL7M3IBx1jlbJBUmHR7xb6wXX6nJ0VdT9e5lrdWlBSNmip5IS+pHYGzT7WgSfDOEp50p3aBwblWXre4GIaHpbAr83ZXhrQ/zbmxJNb+d0fhFRIxLlYrk1hXOH98kjKRnWuogaqWT1xSuiQCBwMHnowy55gK5KqqriA8bVWbGmn4ssr4plWXvhNt6JeG+L4BPBJ+N0VlTSadnHgV4sSxUtBOiin7a83WCzxRxxplkpO/NzESpHsU6TKFpE0VKL9+GL/+JxuiPCOETi0A75H6GAdEqzlkwtAAAAAElFTkSuQmCC" width="20" height="20" alt="">
           <strong data-copy="douyinName">抖音</strong><span class="outbound" aria-hidden="true">↗</span>
           <small data-copy="douyinPurpose">关注我，看作品预览</small>
         </a>
-        <a href="https://xhslink.cn/o/92HBRjKv1UA" rel="external noreferrer">
+        <a class="rednote-link" href="https://xhslink.cn/o/92HBRjKv1UA" rel="external noreferrer">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACxklEQVR42u2XTUhUURTHf2+IUtNRw+8MokjFhW4UrbAQJAkkFEMFNRcKlZVCmxIsg4gRMvrARBcl0RQlJJKQVsLkIjIyMU3TqSiIRM38GM0cnWlanCeD+hBaNLOZ/+aee+577/zuOfe+y1UAHNGpUYABSAP0/F9ZgA6gQhk2mRU1+GsgANdqGkjSqTN3dXDUmAadmnZ3KU3ngpqvJ70ON8sD4AFwO8AGTa+iwEAHvB+CnBNrx43XIGYnpOVDWLDYy/o+BgNmOJAC58thwQqXauFtP4z+gL0J8OkrjE2sAwCgUwRktRLjICEObjfBtAWKsuF4oXP8aSdcboDqs9L38YYrlfB7AcovQIMBHrVBZc2qEvj6wMkiyD64NmhpIeRmiH00X9rFRfH3foC2F+Lr6oH2TrDMQe0dmf3MLDS3g7cXpO6B641w66HGGggLEYD0fWsBig5DSR6EBEkKAY4VQHwsdHbBE5P4XvUIzDKA1Sr2vRYZX1qCeiN8+aYBEOgv7dSMxrllgQA9TExKGt8Nir/eqF2+mxehuxX0frA1FO5eFX/eIWiqg+2RWgDqkTCpBTADvptlTbzpg6gdMPgRhj5rA9j/gM3u7C8uySQcDoiLgeJcDYCIUGnV1blC4z8leGgQZKVLPWN3QUGWNkBZFSRngmUWRsbETs6EnFL1CPLV2IZz89L2Dq79YN8Q7E8Gmw1edsONRgG63/Jvm345huZ/oOUZpO6GkVE4V+ZMHcDj5xC8Bex2aKyRLTVghsR4edbbS54rzoWcDDhjgO7+lZFOl0BkuNgLVo0S2GxwqgompmBbOPyahwetzrJU10F+pizWiFABLj0idqC/1NfPV/qbNsp7DsQPMDIOKYlSEqMzc4ojOtXhOYw8AB4AdwNY3BjfolMviu5Shw6oUC+KuOFyWqFThk1mIAlodlE5LGqsJGXYZP4LgojjQK7PdlUAAAAASUVORK5CYII=" width="20" height="20" alt="">
           <strong data-copy="rednoteName">小红书</strong><span class="outbound" aria-hidden="true">↗</span>
           <small data-copy="rednotePurpose">看我的穿搭，选定制造型</small>
         </a>
