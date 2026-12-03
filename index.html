@@ -98,7 +98,6 @@ h1 {
 }
 .subtitle { margin-top: .30em; font-size: clamp(13px, 3.28vw, 17px); line-height: 1.45; letter-spacing: .12em; color: var(--muted); }
 .access {
-  --contact-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
   width: min(100%, 570px); margin-inline: auto;
   padding-inline: max(7.15%, env(safe-area-inset-left, 0px)) max(7.15%, env(safe-area-inset-right, 0px));
 }
@@ -142,7 +141,7 @@ input::placeholder { color: #aaa5a1; opacity: 1; }
 .qq-contact {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .15em .85em;
   margin-top: 10px; color: var(--muted);
-  font: 500 clamp(13px, 3.3vw, 15px)/1.55 var(--contact-font);
+  font: 500 clamp(13px, 3.3vw, 15px)/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 .qq-numbers {
   display: inline-flex; align-items: baseline; gap: .65em; color: var(--paper);
@@ -150,27 +149,6 @@ input::placeholder { color: #aaa5a1; opacity: 1; }
 }
 .qq-numbers bdi { -webkit-user-select: all; user-select: all; }
 .qq-numbers bdi + bdi { padding-inline-start: .65em; border-inline-start: 1px solid #625d58; }
-.profile-links {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-  margin-top: 10px; font-family: var(--contact-font);
-}
-.profile-links a {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; align-content: start; gap: 3px 6px;
-  min-height: 52px; padding: 8px 11px; border: 1px solid transparent; border-radius: 6px;
-  color: #fff; text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.profile-links .douyin-link {
-  background: linear-gradient(110deg, #030506, #101016) padding-box,
-              linear-gradient(110deg, #3bbabb, #5d6166 42%, #59434c 70%, #c65374) border-box;
-}
-.profile-links .rednote-link { background: linear-gradient(110deg, #d51b39, #b81432); border-color: #ff415b; }
-.profile-links img { display: block; width: 20px; height: 20px; border-radius: 4px; }
-.profile-links strong { font-size: 15px; line-height: 1.25; font-weight: 600; }
-.profile-links small { grid-column: 1 / -1; font-size: 12px; line-height: 1.4; text-wrap: balance; }
-.profile-links .outbound { font-size: 14px; line-height: 1.25; }
-.profile-links a:active { filter: brightness(.9); }
-@media (hover: hover) { .profile-links a:hover { box-shadow: inset 0 0 0 1px #ffffff75; } }
 .private { position: relative; overflow: hidden; padding: 0 7% 7px; }
 .private::before, .private::after {
   content: ""; position: absolute; bottom: 0; width: min(17.75%, 95px); aspect-ratio: 167 / 225;
@@ -191,11 +169,6 @@ h2 { font-weight: 500; font-size: clamp(17px, 4.3vw, 24px); line-height: 1.32; l
 html[lang="en"] h1, html[lang="ko"] h1 { letter-spacing: .035em; text-indent: 0; }
 html[lang="en"] :is(.subtitle, label, .enter, h2, .private-copy), html[lang="ko"] :is(.subtitle, .private-copy) { letter-spacing: .015em; }
 html[lang="ja"] h1 { letter-spacing: .07em; text-indent: 0; }
-@media (max-width: 360px) {
-  .profile-links { margin-top: 6px; }
-  .profile-links a { padding: 5px 8px; }
-  .profile-links img { width: 18px; height: 18px; }
-}
 @media (max-width: 599px) {
   .shell.compact .scene { min-height: 40px; height: clamp(55px, calc(var(--height) * .22), 95px); }
   .shell.compact .portrait { top: 50%; transform: translateY(-46%); }
@@ -249,18 +222,6 @@ html[lang="ja"] h1 { letter-spacing: .07em; text-indent: 0; }
         <span data-copy="qqContact">联系 QQ</span>
         <span class="qq-numbers"><bdi dir="ltr">1399629903</bdi> <bdi dir="ltr">3909593198</bdi></span>
       </address>
-      <div class="profile-links">
-        <a class="douyin-link" href="https://v.douyin.com/EcZOLVcOyJw/" rel="external noreferrer">
-          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC30lEQVR42s2XT0hUURTGf2/UEl3MW1ggxHhJCCFCd1JIDi3aCDVBtAhD2whCgksXyUy7WpRKu6Aco228MKWF1Lx2rXKgWbTRGScIqqn3JjRhzDktZtSZ5jnOX+uDA49777nfd887995zIQMFhAALkEMwI8u5S35YxLlm7YgwqpooZefb5EQ5/iGqXknKFiOdkmh6O2Ozr8Sgt5woVC8glN6SXVjrYunXSvZ3UWvorej+Qby0lexS2whkEfI/LHWO+ggQEfHPPhY6PP9OgIiIkU6J+vZp391R+xz4Cz6tiWjbCZZPnsOgt6C/9gJiXx2be2jFR3tBe2Npme2G7jPQ4QG3G+YXYS3uPHbuDXbsM7p/ENTxA6duPJB4bDRjuhsdDaVpqKSL2NNnhEk6uoWDBnPBGfzeq6ju09CjIBwrU0CHB5YWQHnwag34G5rxatnhrlME6eQm7/d1DxInaD7Aa7bho51u3Og0lSggh3yqoZlx19GKU8IkgUli337nJKwReSkojMCN66A8DLuO7JHbGzCzANMvM996ax0FXB4AwJ+78it3wYxgkmCGFcJ2so4Czvfh0xpRWvbvmBEwIwSJF026SuFy2nq72Q7wNgLAHT7WJQcKBdhJ9OTPvOvVJEGMX867pcB/o0oBa/HMAbSDoQso/Ziz96UBh1MoVqWA+UVskbwIqKlbKFryx/X3weQECtfeL7M3IBx1jlbJBUmHR7xb6wXX6nJ0VdT9e5lrdWlBSNmip5IS+pHYGzT7WgSfDOEp50p3aBwblWXre4GIaHpbAr83ZXhrQ/zbmxJNb+d0fhFRIxLlYrk1hXOH98kjKRnWuogaqWT1xSuiQCBwMHnowy55gK5KqqriA8bVWbGmn4ssr4plWXvhNt6JeG+L4BPBJ+N0VlTSadnHgV4sSxUtBOiin7a83WCzxRxxplkpO/NzESpHsU6TKFpE0VKL9+GL/+JxuiPCOETi0A75H6GAdEqzlkwtAAAAAElFTkSuQmCC" width="20" height="20" alt="">
-          <strong data-copy="douyinName">抖音</strong><span class="outbound" aria-hidden="true">↗</span>
-          <small data-copy="douyinPurpose">关注我，看作品预览</small>
-        </a>
-        <a class="rednote-link" href="https://xhslink.cn/o/92HBRjKv1UA" rel="external noreferrer">
-          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACxklEQVR42u2XTUhUURTHf2+IUtNRw+8MokjFhW4UrbAQJAkkFEMFNRcKlZVCmxIsg4gRMvrARBcl0RQlJJKQVsLkIjIyMU3TqSiIRM38GM0cnWlanCeD+hBaNLOZ/+aee+577/zuOfe+y1UAHNGpUYABSAP0/F9ZgA6gQhk2mRU1+GsgANdqGkjSqTN3dXDUmAadmnZ3KU3ngpqvJ70ON8sD4AFwO8AGTa+iwEAHvB+CnBNrx43XIGYnpOVDWLDYy/o+BgNmOJAC58thwQqXauFtP4z+gL0J8OkrjE2sAwCgUwRktRLjICEObjfBtAWKsuF4oXP8aSdcboDqs9L38YYrlfB7AcovQIMBHrVBZc2qEvj6wMkiyD64NmhpIeRmiH00X9rFRfH3foC2F+Lr6oH2TrDMQe0dmf3MLDS3g7cXpO6B641w66HGGggLEYD0fWsBig5DSR6EBEkKAY4VQHwsdHbBE5P4XvUIzDKA1Sr2vRYZX1qCeiN8+aYBEOgv7dSMxrllgQA9TExKGt8Nir/eqF2+mxehuxX0frA1FO5eFX/eIWiqg+2RWgDqkTCpBTADvptlTbzpg6gdMPgRhj5rA9j/gM3u7C8uySQcDoiLgeJcDYCIUGnV1blC4z8leGgQZKVLPWN3QUGWNkBZFSRngmUWRsbETs6EnFL1CPLV2IZz89L2Dq79YN8Q7E8Gmw1edsONRgG63/Jvm345huZ/oOUZpO6GkVE4V+ZMHcDj5xC8Bex2aKyRLTVghsR4edbbS54rzoWcDDhjgO7+lZFOl0BkuNgLVo0S2GxwqgompmBbOPyahwetzrJU10F+pizWiFABLj0idqC/1NfPV/qbNsp7DsQPMDIOKYlSEqMzc4ojOtXhOYw8AB4AdwNY3BjfolMviu5Shw6oUC+KuOFyWqFThk1mIAlodlE5LGqsJGXYZP4LgojjQK7PdlUAAAAASUVORK5CYII=" width="20" height="20" alt="">
-          <strong data-copy="rednoteName">小红书</strong><span class="outbound" aria-hidden="true">↗</span>
-          <small data-copy="rednotePurpose">看我的穿搭，选定制造型</small>
-        </a>
-      </div>
       <noscript>请开启 JavaScript 后访问目录。</noscript>
     </div>
     <footer class="private" aria-labelledby="private-title">
@@ -659,13 +620,11 @@ function init(cryptoEngine) {
 exports.init = init;
 
 return exports; })().init(engine);
-  const envelope = {"salt":"689383bc855d6c89f5586df7dd4ea6c7","wrappedKey":"312a472b853edd22daa3a7d4260109e5fedb3f8f2f72c6af79771a90117e65a68b52b381791b18628fb58c9b944c69824ee0cbaf2a706d4ac7d2e3a0f16a312fb9e5c2ee7574d393f8096044619f761cfadf6dcbb29ac21cfc8ac807115aa8e7","compact":"catalog-index-d81058c8080bf57f3248.bin"};
+  const envelope = {"salt":"b630708ad10c68bfb14b8bcf5d79376a","wrappedKey":"543e46e887dc7f9428a16125397f56df8dd76b83aabc57efd7bb3b626f9312dcc3d86625bff842ce27b7756a87ded96404f43cceb511a646eceeefb2b630bcb669b0b4f8a13b4319ca1154eb9dd117daec6c715b55d83de4849f8e4c7650dfd4","compact":"catalog-index-2348bbe034b00c4f47a4.bin"};
   const copy = {
     'zh-CN': {
       title: '海月目录', subtitle: '输入访问口令，查看作品目录。', language: '语言',
       qqContact: '联系 QQ',
-      douyinName: '抖音', douyinPurpose: '关注我，看作品预览',
-      rednoteName: '小红书', rednotePurpose: '看我的穿搭，选定制造型',
       code: '访问口令', placeholder: '请输入访问口令', show: '显示口令', hide: '隐藏口令', enter: '进入目录', checking: '正在验证口令…', opening: '正在加载目录…',
       incorrect: '口令不正确，请重新输入。', unavailable: '暂时无法加载目录，请重试。', insecure: '请用支持安全连接的浏览器打开此页。',
       portrait: '黑色宽檐帽遮住双眼，银色缎面与指间的戒指在暗处映着微光。',
@@ -675,8 +634,6 @@ return exports; })().init(engine);
     en: {
       title: 'SeaMoon Catalog', subtitle: 'Enter your access code to browse the catalog.', language: 'Language',
       qqContact: 'Contact on QQ',
-      douyinName: 'Douyin', douyinPurpose: 'Follow for video previews',
-      rednoteName: 'RedNote', rednotePurpose: 'Pick a look for your custom video',
       code: 'Access code', placeholder: 'Enter your access code', show: 'Show access code', hide: 'Hide access code', enter: 'Open catalog', checking: 'Checking code…', opening: 'Loading catalog…',
       incorrect: 'That code is incorrect. Try again.', unavailable: 'The catalog could not load. Please try again.', insecure: 'Open this page in a browser that supports secure connections.',
       portrait: 'A wide-brimmed black hat shades her eyes. Silver satin and her rings catch the light.',
@@ -686,8 +643,6 @@ return exports; })().init(engine);
     ko: {
       title: '해월 작품 목록', subtitle: '접속 암호를 입력해 작품 목록을 확인하세요.', language: '언어',
       qqContact: 'QQ 연락처',
-      douyinName: '더우인', douyinPurpose: '팔로우하고 영상 미리 보기',
-      rednoteName: '샤오홍슈', rednotePurpose: '맞춤 영상 의상 고르기',
       code: '접속 암호', placeholder: '접속 암호를 입력해 주세요', show: '암호 표시', hide: '암호 숨기기', enter: '작품 목록 열기', checking: '암호 확인 중…', opening: '목록 불러오는 중…',
       incorrect: '암호가 올바르지 않아요. 다시 입력해 주세요.', unavailable: '목록을 불러올 수 없어요. 다시 시도해 주세요.', insecure: '보안 연결을 지원하는 브라우저에서 열어 주세요.',
       portrait: '챙이 넓은 검은 모자가 눈을 가리고, 은빛 새틴과 손가락의 반지에 빛이 감돈다.',
@@ -697,8 +652,6 @@ return exports; })().init(engine);
     ja: {
       title: '海月の作品一覧', subtitle: '閲覧用パスワードを入力して、作品一覧をご覧ください。', language: '言語',
       qqContact: 'QQの連絡先',
-      douyinName: '抖音', douyinPurpose: 'フォローして予告編を見る',
-      rednoteName: '小紅書', rednotePurpose: 'オーダー動画の衣装を選ぶ',
       code: '閲覧用パスワード', placeholder: '閲覧用パスワードを入力してください', show: 'パスワードを表示', hide: 'パスワードを隠す', enter: '作品一覧を開く', checking: 'パスワードを確認中…', opening: '作品一覧を読み込み中…',
       incorrect: 'パスワードが違います。もう一度入力してください。', unavailable: '作品一覧を読み込めませんでした。もう一度お試しください。', insecure: '安全な接続に対応するブラウザで開いてください。',
       portrait: 'つばの広い黒い帽子が目元を隠し、銀色のサテンと指輪がほのかに光っている。',
@@ -783,7 +736,7 @@ return exports; })().init(engine);
       }
       if (response.status !== 404 && response.status !== 410) throw new Error('Unavailable');
     }
-    const response = await fetch('catalog-locked.bin?v=1395ba3aedefa54a7f25', fetchOptions);
+    const response = await fetch('catalog-locked.bin?v=6e3ddff84d67147b5c0e', fetchOptions);
     if (!response.ok) throw new Error('Unavailable');
     const data = new Uint8Array(await response.arrayBuffer());
     const boundary = data.subarray(0, 2048).indexOf(10);
