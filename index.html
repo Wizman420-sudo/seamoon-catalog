@@ -620,7 +620,7 @@ function init(cryptoEngine) {
 exports.init = init;
 
 return exports; })().init(engine);
-  const envelope = {"salt":"3efde0836bf05f175fb82be12d4b9e90","wrappedKey":"e9c3ce9d2420a61a4fc052af546d3e96dba33aa796a486028175fe5e2fd08dc58cb4e7fdcc82c7af715c9860b955a2dfffc3fdbb122ba21607dc26f4707a484db63146542165adb972827d3071bfbc8bf185dc575f88ad41b7e8b0af4782d6ec","compact":"catalog-index-dc13392b5002986d198b.bin"};
+  const envelope = {"salt":"c6de9753b1628ad56c75cfc0f9e16c0d","wrappedKey":"9a1c49a7d451f905ab15a76f5f4c57e374b7e7d1bbbb1e29ed138ca5abaadfe3a17edef3d04516a9a9f276e0e70cca5f89f0921313155a1801932d4c0571434d6b1562a9105dc715373de9c31f4566cd44ce6cd7d49c5e9aa42f0acd2043be36","compact":"catalog-index-477630d7d303d4f90004.bin"};
   const copy = {
     'zh-CN': {
       title: '海月目录', subtitle: '输入访问口令，查看作品目录。', language: '语言',
@@ -736,7 +736,7 @@ return exports; })().init(engine);
       }
       if (response.status !== 404 && response.status !== 410) throw new Error('Unavailable');
     }
-    const response = await fetch('catalog-locked.bin?v=20f05f62768e29686648', fetchOptions);
+    const response = await fetch('catalog-locked.bin?v=ef8892441682b0b19703', fetchOptions);
     if (!response.ok) throw new Error('Unavailable');
     const data = new Uint8Array(await response.arrayBuffer());
     const boundary = data.subarray(0, 2048).indexOf(10);
@@ -787,7 +787,7 @@ return exports; })().init(engine);
       let html = catalog.html;
       if (Object.keys(catalog.covers).length) {
         const urls = new Map();
-        html = html.replace(/(href|src)="([foms]\d{3}-\d+-[0-9a-f]{8}\.webp)"/g, (_, attr, name) => {
+        html = html.replace(/(href|src)="([fomsb]\d{3}-\d+-[0-9a-f]{8}\.webp)"/g, (_, attr, name) => {
           if (!urls.has(name)) urls.set(name, URL.createObjectURL(new Blob([bytes(catalog.covers[name])], {type:'image/webp'})));
           return attr + '="' + urls.get(name) + '"';
         });
