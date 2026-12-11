@@ -620,7 +620,7 @@ function init(cryptoEngine) {
 exports.init = init;
 
 return exports; })().init(engine);
-  const envelope = {"salt":"e5fc85b7cee51d756fba9dc311c45445","wrappedKey":"9bf092a61753d622bda5fb4438864862c80fb50f4b71a643f3c8d995f5bb4883ea7f0b8697ef9d1570ddd00745d12aef4d57d09cfffc188057f19b238f24a1adfb67ba70f01bc0fa3edf84ebc9f95e32a1ab060103b7ed600190122078d4fc25","compact":"catalog-index-d49e51f2e0a7cf8fef7c.bin"};
+  const envelope = {"salt":"954071e71ba83b2108a83de6aaf28a8c","wrappedKey":"7f222f92d50827f531356c796dc9151992bb6680a5be4f08b5a2d059c7e8590d811cc33a27c8f5a47ca4dcc0f55eb1899ebfaf94e900d89e962904c8fd33bc3d3ea56f025cdbfcf4d8d7788d586cb916de9c9bdca9e5673fc4ccf90b69020ea0","compact":"catalog-index-7e7c02dd27560e42b8c0.bin"};
   const copy = {
     'zh-CN': {
       title: '海月目录', subtitle: '输入访问口令，查看作品目录。', language: '语言',
@@ -736,7 +736,7 @@ return exports; })().init(engine);
       }
       if (response.status !== 404 && response.status !== 410) throw new Error('Unavailable');
     }
-    const response = await fetch('catalog-locked.bin?v=eb4c795f0e5a099b6f38', fetchOptions);
+    const response = await fetch('catalog-locked.bin?v=1d7484f1e52986599aaa', fetchOptions);
     if (!response.ok) throw new Error('Unavailable');
     const data = new Uint8Array(await response.arrayBuffer());
     const boundary = data.subarray(0, 2048).indexOf(10);
