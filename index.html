@@ -138,6 +138,11 @@ input::placeholder { color: #aaa5a1; opacity: 1; }
 .arrow::after { content: ""; position: absolute; width: 7px; height: 7px; right: 1px; top: -3.5px; border: solid; border-width: 1px 1px 0 0; transform: rotate(45deg); }
 #status { color: #f1bcb9; font-size: .9rem; line-height: 1.45; }
 #status:not(:empty) { margin-top: 6px; }
+.lookbook-link {
+  display: flex; width: fit-content; min-height: 44px; max-width: 100%; margin: 4px auto 0; padding-inline: 8px;
+  align-items: center; justify-content: center; gap: .5em; color: var(--paper);
+  font-size: 1rem; text-align: center; text-decoration: underline; text-underline-offset: .22em;
+}
 .qq-contact {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .15em .85em;
   margin-top: 10px; color: var(--muted);
@@ -218,6 +223,9 @@ html[lang="ja"] h1 { letter-spacing: .07em; text-indent: 0; }
         <button type="submit" class="enter" id="enter" disabled><span id="enter-text">进入目录</span><span class="arrow" aria-hidden="true"></span></button>
         <p id="status" role="status" aria-live="polite"></p>
       </form>
+      <a class="lookbook-link" href="https://www.patreon.com/collection/2518895" rel="external noreferrer">
+        <span data-copy="freeLookbook">免费会员看穿搭</span><span aria-hidden="true">↗</span>
+      </a>
       <address class="qq-contact">
         <span data-copy="qqContact">联系 QQ</span>
         <span class="qq-numbers"><bdi dir="ltr">1399629903</bdi> <bdi dir="ltr">3909593198</bdi></span>
@@ -620,11 +628,12 @@ function init(cryptoEngine) {
 exports.init = init;
 
 return exports; })().init(engine);
-  const envelope = {"salt":"954071e71ba83b2108a83de6aaf28a8c","wrappedKey":"7f222f92d50827f531356c796dc9151992bb6680a5be4f08b5a2d059c7e8590d811cc33a27c8f5a47ca4dcc0f55eb1899ebfaf94e900d89e962904c8fd33bc3d3ea56f025cdbfcf4d8d7788d586cb916de9c9bdca9e5673fc4ccf90b69020ea0","compact":"catalog-index-7e7c02dd27560e42b8c0.bin"};
+  const envelope = {"salt":"5694426b8d7ee9a9f90667a61449a044","wrappedKey":"8373a9d917451fb403c9b3671f1164f5731202dbf8c8f2cd7828b0331f43d23b08ed3d87901b9279bda6145e7983a467e0d5076240215d5b119eb71eb00a30864123afefa13dacd08517df289259bbbb74d72f23307a0b07c0fe93e8c7ffb014","compact":"catalog-index-1f9de1e2b88ee80736c5.bin"};
   const copy = {
     'zh-CN': {
       title: '海月目录', subtitle: '输入访问口令，查看作品目录。', language: '语言',
       qqContact: '联系 QQ',
+      freeLookbook: '免费会员看穿搭',
       code: '访问口令', placeholder: '请输入访问口令', show: '显示口令', hide: '隐藏口令', enter: '进入目录', checking: '正在验证口令…', opening: '正在加载目录…',
       incorrect: '口令不正确，请重新输入。', unavailable: '暂时无法加载目录，请重试。', insecure: '请用支持安全连接的浏览器打开此页。',
       portrait: '黑色宽檐帽遮住双眼，银色缎面与指间的戒指在暗处映着微光。',
@@ -634,6 +643,7 @@ return exports; })().init(engine);
     en: {
       title: 'SeaMoon Catalog', subtitle: 'Enter your access code to browse the catalog.', language: 'Language',
       qqContact: 'Contact on QQ',
+      freeLookbook: 'Lookbook for free members',
       code: 'Access code', placeholder: 'Enter your access code', show: 'Show access code', hide: 'Hide access code', enter: 'Open catalog', checking: 'Checking code…', opening: 'Loading catalog…',
       incorrect: 'That code is incorrect. Try again.', unavailable: 'The catalog could not load. Please try again.', insecure: 'Open this page in a browser that supports secure connections.',
       portrait: 'A wide-brimmed black hat shades her eyes. Silver satin and her rings catch the light.',
@@ -643,6 +653,7 @@ return exports; })().init(engine);
     ko: {
       title: '해월 작품 목록', subtitle: '접속 암호를 입력해 작품 목록을 확인하세요.', language: '언어',
       qqContact: 'QQ 연락처',
+      freeLookbook: '무료 회원 룩북 보기',
       code: '접속 암호', placeholder: '접속 암호를 입력해 주세요', show: '암호 표시', hide: '암호 숨기기', enter: '작품 목록 열기', checking: '암호 확인 중…', opening: '목록 불러오는 중…',
       incorrect: '암호가 올바르지 않아요. 다시 입력해 주세요.', unavailable: '목록을 불러올 수 없어요. 다시 시도해 주세요.', insecure: '보안 연결을 지원하는 브라우저에서 열어 주세요.',
       portrait: '챙이 넓은 검은 모자가 눈을 가리고, 은빛 새틴과 손가락의 반지에 빛이 감돈다.',
@@ -652,6 +663,7 @@ return exports; })().init(engine);
     ja: {
       title: '海月の作品一覧', subtitle: '閲覧用パスワードを入力して、作品一覧をご覧ください。', language: '言語',
       qqContact: 'QQの連絡先',
+      freeLookbook: '無料会員向けコーデ集',
       code: '閲覧用パスワード', placeholder: '閲覧用パスワードを入力してください', show: 'パスワードを表示', hide: 'パスワードを隠す', enter: '作品一覧を開く', checking: 'パスワードを確認中…', opening: '作品一覧を読み込み中…',
       incorrect: 'パスワードが違います。もう一度入力してください。', unavailable: '作品一覧を読み込めませんでした。もう一度お試しください。', insecure: '安全な接続に対応するブラウザで開いてください。',
       portrait: 'つばの広い黒い帽子が目元を隠し、銀色のサテンと指輪がほのかに光っている。',
@@ -736,7 +748,7 @@ return exports; })().init(engine);
       }
       if (response.status !== 404 && response.status !== 410) throw new Error('Unavailable');
     }
-    const response = await fetch('catalog-locked.bin?v=1d7484f1e52986599aaa', fetchOptions);
+    const response = await fetch('catalog-locked.bin?v=1f20f82782d214c1d085', fetchOptions);
     if (!response.ok) throw new Error('Unavailable');
     const data = new Uint8Array(await response.arrayBuffer());
     const boundary = data.subarray(0, 2048).indexOf(10);
