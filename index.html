@@ -1757,7 +1757,7 @@ html.reading,html.reading body { overflow:hidden; }
     root.lang = menu.value;
     const members = find('.members');
     members.textContent = {'zh-CN':'月光图鉴',en:'Album',ko:'도감',ja:'図鑑'}[menu.value];
-    members.href = members.origin + '/?lang=' + menu.value;
+    members.href = memberURL(false,false);
     invitation.translate(menu.value);
     renderCloset(copy);
     document.title = copy.title;
@@ -1879,8 +1879,8 @@ html.reading,html.reading body { overflow:hidden; }
   find('#more').addEventListener('click', showStudio);
   find('.scroll-cue').addEventListener('click', showStudio);
 
-  // Both index variants and the WebP packs are public and versioned together.
-  let packKey, pending;
+  // Only the homepage shoe previews are loaded on this origin.
+  let packKey;
   async function read(file) {
     const signal = typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(18000) : undefined;
     const response = await fetch(file, {credentials:'omit', referrerPolicy:'no-referrer', signal});
@@ -1892,23 +1892,6 @@ html.reading,html.reading body { overflow:hidden; }
     }
     return crypto.subtle.decrypt({name:'AES-GCM', iv:data.subarray(0,12)}, packKey, data.subarray(12));
   }
-  async function load() {
-    if (typeof DecompressionStream === 'function' && Blob.prototype.stream) {
-      try {
-        const packed = await read(release.compact);
-        return await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-      } catch { /* Retry the uncompressed version on older webviews and during a cache refresh. */ }
-    }
-    return new TextDecoder().decode(await read('catalog-locked.bin?v=' + release.version));
-  }
-  function prepare() {
-    if (!pending) {
-      pending = load();
-      pending.catch(() => { pending = null; });
-    }
-    return pending;
-  }
-  const lookUrls = [];
   async function showLooks() {
     if (release.looks.length < 3) { studio.classList.add('no-looks'); return; }
     const packs = new Map();
@@ -1918,7 +1901,6 @@ html.reading,html.reading body { overflow:hidden; }
         const data = await packs.get(file);
         if (!fan.isConnected) return;
         const url = URL.createObjectURL(new Blob([data.slice(start,start+size)], {type:'image/webp'}));
-        lookUrls.push(url);
         fan.children[i].querySelector('img').src = url;
       }));
     } catch { studio.classList.add('no-looks'); }
@@ -1931,60 +1913,39 @@ html.reading,html.reading body { overflow:hidden; }
     observer.observe(fan);
   } else { showLooks(); }
 
-  async function enter(button) {
-    if (busy) return;
-    busy = button;
-    button.setAttribute('aria-busy', 'true');
-    find('#notice').textContent = '';
-    render();
-    let html;
-    try {
-      html = await prepare();
-      if (!html.startsWith('<!doctype html>')) throw new Error('Invalid catalog');
-    } catch {
-      pending = null;
-      busy = null;
-      button.removeAttribute('aria-busy');
-      render();
-      notify(words[menu.value].error);
-      return;
+  // Use a top-level navigation. The account cookie stays on the member site.
+  function memberURL(catalog, shoes) {
+    const url = new URL(catalog ? '/catalog/' : '/', find('.members').origin);
+    url.searchParams.set('lang', menu.value);
+    if (shoes) url.searchParams.set('shoes','picker');
+    if (catalog && !shoes && /^#[a-zA-Z0-9_-]{1,40}$/.test(location.hash)) url.hash = location.hash;
+    // Send only old visitor shoe numbers in the fragment, never account details.
+    if (!url.hash) {
+      const saved = new Set();
+      try {
+        for (let i=0; i<localStorage.length; i++) {
+          const key=localStorage.key(i);
+          const match=key?.match(/^seamoon-shoe-favorite-shoe-([1-9]\d?)\.webp$/);
+          if (match && localStorage.getItem(key)==='1') saved.add(match[1]==='69'?'65':match[1]);
+        }
+      } catch {}
+      if (saved.size) url.hash='pairs='+[...saved].join(',');
     }
-    const custom = button.id === 'choose';
-    const language = menu.value;
-    const address = new URL(location.href);
-    if (custom) address.hash = '';
-    cancelAnimationFrame(frame);
-    invitation.stop();
-    albumObserver?.disconnect();
-    observer?.disconnect();
-    reduce.removeEventListener?.('change',refresh);
-    lookUrls.forEach(url => URL.revokeObjectURL(url));
-    clearTimeout(noticeTimer);
-    pending = null;
-    // Preserve old work and category bookmarks and let Back return to the introduction.
-    try {
-      history.replaceState({seamoonIntro:true}, '');
-      history.pushState(null, '', address);
-    } catch {}
-    window.scrollTo(0,0);
-    document.open();
-    if (location.href !== address.href) history.replaceState(null, '', address);
-    document.write(html);
-    document.close();
-    window.addEventListener('popstate', event => {
-      if (event.state?.seamoonIntro) location.reload();
-    });
-    // Carry the choice through even in an in-app browser with disabled storage.
-    const picker = find('#language');
-    if (picker && picker.value !== language) {
-      picker.value = language;
-      picker.dispatchEvent(new Event('change'));
-    }
-    if (custom) find('.custom-entry')?.click();
+    return url.href;
   }
   all('[data-open-catalog]').forEach(button => {
-    button.addEventListener('click', () => enter(button));
-    for (const event of ['focus','pointerenter','pointerdown']) button.addEventListener(event, prepare);
+    button.addEventListener('click', () => {
+      busy=button;
+      button.setAttribute('aria-busy','true');
+      render();
+      location.assign(memberURL(true,button.id==='choose'));
+    });
+  });
+  window.addEventListener('pageshow',()=>{
+    if (!busy) return;
+    busy.removeAttribute('aria-busy');
+    busy=null;
+    render();
   });
 })();
 </script>
