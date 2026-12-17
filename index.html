@@ -1076,7 +1076,7 @@ html.reading,html.reading body { overflow:hidden; }
         </svg>SeaMoon
       </div>
       <div class="nav">
-        <a class="members" rel="noreferrer" href="https://seamoon-moon-album.wizgirl.chatgpt.site/">月光图鉴</a>
+        <a class="members" rel="noreferrer" href="https://47.57.245.18/">月光图鉴</a>
         <a class="patreon" href="https://www.patreon.com/cw/seamoonsama" rel="external noreferrer" translate="no">Patreon
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg>
         </a>
@@ -1968,7 +1968,10 @@ html.reading,html.reading body { overflow:hidden; }
     window.scrollTo(0,0);
     document.open();
     if (location.href !== address.href) history.replaceState(null, '', address);
-    document.write(html);
+    // Old catalog packs contain the previous account origin. Only rewrite
+    // the guest links block, leaving the catalog and all media URLs intact.
+    document.write(html.replace(/<script data-member-links>[\s\S]*?<\/script>/,
+      block=>block.replace(/const hub='https:\/\/[^']+';/,()=> 'const hub='+JSON.stringify(accountHost)+';')));
     document.close();
     window.addEventListener('popstate', event => {
       if (event.state?.seamoonIntro) location.reload();
@@ -2016,7 +2019,7 @@ html.reading,html.reading body { overflow:hidden; }
   function messageFor(code) {
     return (accessCopy[document.documentElement.lang] || accessCopy['zh-CN'])[code];
   }
-  function guestMessage(code) {
+  function guestMessage(code, direct) {
     document.getElementById('guest-message')?.remove();
     const toast = document.createElement('div');
     toast.id = 'guest-message';
@@ -2024,7 +2027,20 @@ html.reading,html.reading body { overflow:hidden; }
     toast.style.cssText = 'position:fixed;inset:auto auto max(22px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);z-index:10000;pointer-events:none;width:max-content;max-width:min(90vw,420px);background:#22202af7;border:1px solid #e6d4ff33;color:#fff4f8;text-align:center;font:14px/1.6 system-ui;padding:11px 18px;border-radius:18px;box-shadow:0 7px 30px #0004;box-sizing:border-box';
     (document.querySelector('dialog[open]') || document.body).append(toast);
     toast.textContent = messageFor(code);
-    setTimeout(()=>toast.remove(),code ? 4200 : 5800);
+    // A browser can block a cross-origin check but allow a regular link.
+    if (direct && new URL(direct).origin === accountHost) {
+      const link=document.createElement('a');
+      link.href=direct;
+      link.rel='noreferrer';
+      const labels={'zh-CN':'直接打开登录 / 注册',en:'Open sign-in / registration',ko:'로그인 / 가입 페이지 열기',ja:'ログイン・登録画面を開く'};
+      link.textContent=labels[document.documentElement.lang] || labels['zh-CN'];
+      link.style.cssText='display:block;pointer-events:auto;color:#ffe0ad;font-weight:600;line-height:44px;text-decoration:underline;text-underline-offset:4px';
+      toast.append(link);
+    }
+    const delay=direct ? 12000 : (code ? 4200 : 5800);
+    let dismiss=setTimeout(()=>toast.remove(),delay);
+    toast.addEventListener('focusin',()=>clearTimeout(dismiss));
+    toast.addEventListener('focusout',()=>{dismiss=setTimeout(()=>toast.remove(),delay);});
   }
   function guardGuestLinks() {
     const protectedLinks = document.querySelectorAll('.member-open, .guest-sync a');
@@ -2039,7 +2055,7 @@ html.reading,html.reading body { overflow:hidden; }
       link.removeAttribute('aria-busy');
       checking=false;
       if(online)location.assign(href);
-      else guestMessage(0);
+      else guestMessage(0,href);
     });
   }
   function resetEntry() {
@@ -2065,7 +2081,7 @@ html.reading,html.reading body { overflow:hidden; }
     }
     if (album) {
       resetEntry();
-      guestMessage(0);
+      guestMessage(0,url);
       return;
     }
     try { await openGuest(button); }
