@@ -133,6 +133,8 @@ h1 span, h2 span, .lede span { display:block; }
   line-height:1.55; padding:10px 20px; border-radius:18px; text-align:center;
 }
 #notice:empty { display:none; }
+.access-help { display:block; color:#efcede; font:inherit; font-size:13px; line-height:1.5; min-height:42px; padding:8px 0; background:transparent; border:none; cursor:pointer; text-align:start; text-decoration:underline; text-underline-offset:4px; }
+.members[aria-busy=true] { opacity:.65; cursor:progress; }
 #studio .eyebrow::before { content:""; height:1px; width:32px; background:linear-gradient(90deg, #fff1, #ffb4d4); }
 h2 { font-size:clamp(47px,5.1vw,86px); }
 #studio .lede { max-width:22em; font-size:clamp(16px,1.32vw,21px); }
@@ -1879,7 +1881,7 @@ html.reading,html.reading body { overflow:hidden; }
   find('#more').addEventListener('click', showStudio);
   find('.scroll-cue').addEventListener('click', showStudio);
 
-  // Only the homepage shoe previews are loaded on this origin.
+  // The existing public packs are used for the homepage and guest fallback.
   let packKey;
   async function read(file) {
     const signal = typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(18000) : undefined;
@@ -1892,6 +1894,16 @@ html.reading,html.reading body { overflow:hidden; }
     }
     return crypto.subtle.decrypt({name:'AES-GCM', iv:data.subarray(0,12)}, packKey, data.subarray(12));
   }
+  async function load() {
+    if (typeof DecompressionStream === 'function' && Blob.prototype.stream) {
+      try {
+        const packed = await read(release.compact);
+        return await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      } catch { /* Retry the uncompressed version on older webviews and during a cache refresh. */ }
+    }
+    return new TextDecoder().decode(await read('catalog-locked.bin?v=' + release.version));
+  }
+  const lookUrls = [];
   async function showLooks() {
     if (release.looks.length < 3) { studio.classList.add('no-looks'); return; }
     const packs = new Map();
@@ -1901,6 +1913,7 @@ html.reading,html.reading body { overflow:hidden; }
         const data = await packs.get(file);
         if (!fan.isConnected) return;
         const url = URL.createObjectURL(new Blob([data.slice(start,start+size)], {type:'image/webp'}));
+        lookUrls.push(url);
         fan.children[i].querySelector('img').src = url;
       }));
     } catch { studio.classList.add('no-looks'); }
@@ -1933,20 +1946,159 @@ html.reading,html.reading body { overflow:hidden; }
     }
     return url.href;
   }
-  all('[data-open-catalog]').forEach(button => {
-    button.addEventListener('click', () => {
-      busy=button;
-      button.setAttribute('aria-busy','true');
-      render();
-      location.assign(memberURL(true,button.id==='choose'));
+  async function openGuest(button) {
+    const html=await load();
+    if (!html.startsWith('<!doctype html>') || !html.includes('data-member-links')) throw Error('Invalid catalog');
+    const custom = button.id === 'choose';
+    const language = menu.value;
+    const address = new URL(location.href);
+    if (custom) address.hash = '';
+    cancelAnimationFrame(frame);
+    invitation.stop();
+    albumObserver?.disconnect();
+    observer?.disconnect();
+    reduce.removeEventListener?.('change',refresh);
+    lookUrls.forEach(url => URL.revokeObjectURL(url));
+    clearTimeout(noticeTimer);
+    // Preserve old work and category bookmarks and let Back return to the introduction.
+    try {
+      history.replaceState({seamoonIntro:true}, '');
+      history.pushState(null, '', address);
+    } catch {}
+    window.scrollTo(0,0);
+    document.open();
+    if (location.href !== address.href) history.replaceState(null, '', address);
+    document.write(html);
+    document.close();
+    window.addEventListener('popstate', event => {
+      if (event.state?.seamoonIntro) location.reload();
     });
-  });
-  window.addEventListener('pageshow',()=>{
-    if (!busy) return;
-    busy.removeAttribute('aria-busy');
+    // Carry the choice through even in an in-app browser with disabled storage.
+    const picker = find('#language');
+    if (picker && picker.value !== language) {
+      picker.value = language;
+      picker.dispatchEvent(new Event('change'));
+    }
+    guardGuestLinks();
+    if (custom) find('.custom-entry')?.click();
+    guestMessage(1);
+  }
+  // Verify the actual logged-out destination. A block page (even HTTP 200)
+  // must never be mistaken for a working login. Never send cookies here.
+  const accountHost = find('.members').origin;
+  const accessCopy = {
+    'zh-CN': ['暂时连不上账号服务。仍可浏览目录、选鞋，登录后才能领卡和同步收藏。', '访客浏览 · 收藏暂存本机，登录后可同步。', '登录页被拦截？先浏览目录', '登录页被拦截？先选鞋'],
+    en: ['Account service unavailable. You can browse and choose shoes. Sign in to claim cards or sync favorites.', 'Guest view · Favorites are saved on this device. Sign in to sync.', 'Sign-in page blocked? Browse as guest', 'Sign-in page blocked? Choose shoes'],
+    ko: ['계정 서비스에 연결할 수 없습니다. 작품과 신발을 볼 수 있지만 카드 수령과 동기화는 로그인이 필요합니다.', '게스트 모드 · 찜은 이 기기에 저장됩니다. 로그인 후 동기화할 수 있습니다.', '로그인 페이지가 차단됐나요? 작품 보기', '로그인 페이지가 차단됐나요? 신발 선택'],
+    ja: ['アカウントに接続できません。作品の閲覧と靴選びは可能です。カードの受け取りと同期にはログインが必要です。','ゲスト閲覧中。お気に入りはこの端末に保存され、ログイン後に同期できます。','ログイン画面が開かない場合は作品一覧へ','ログイン画面が開かない場合は靴選びへ']
+  };
+  async function canSignIn(href) {
+    let timer;
+    const abort = new AbortController();
+    try {
+      const dest = new URL(href);
+      if (dest.origin !== accountHost) return false;
+      dest.hash = '';
+      const request = fetch(dest.href, {
+        mode:'cors', credentials:'omit', redirect:'error', cache:'no-store',
+        referrerPolicy:'no-referrer', signal:abort.signal
+      }).then(async r => {
+        if (!r.ok || !r.headers.get('content-type')?.includes('text/html')) return false;
+        const html = await r.text();
+        return html.includes('<form id="auth"') && html.includes('src="/door.js"');
+      });
+      return await Promise.race([request, new Promise(resolve => {
+        timer = setTimeout(() => {resolve(false);abort.abort();}, 4200);
+      })]);
+    } catch { return false; }
+    finally { clearTimeout(timer); }
+  }
+  function messageFor(code) {
+    return (accessCopy[document.documentElement.lang] || accessCopy['zh-CN'])[code];
+  }
+  function guestMessage(code) {
+    document.getElementById('guest-message')?.remove();
+    const toast = document.createElement('div');
+    toast.id = 'guest-message';
+    toast.setAttribute('role','status');
+    toast.style.cssText = 'position:fixed;inset:auto auto max(22px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);z-index:10000;pointer-events:none;width:max-content;max-width:min(90vw,420px);background:#22202af7;border:1px solid #e6d4ff33;color:#fff4f8;text-align:center;font:14px/1.6 system-ui;padding:11px 18px;border-radius:18px;box-shadow:0 7px 30px #0004;box-sizing:border-box';
+    (document.querySelector('dialog[open]') || document.body).append(toast);
+    toast.textContent = messageFor(code);
+    setTimeout(()=>toast.remove(),code ? 4200 : 5800);
+  }
+  function guardGuestLinks() {
+    const protectedLinks = document.querySelectorAll('.member-open, .guest-sync a');
+    let checking=false;
+    for (const link of protectedLinks) link.addEventListener('click',async event=>{
+      event.preventDefault();
+      if(checking)return;
+      checking=true;
+      link.setAttribute('aria-busy','true');
+      const href=link.href;
+      const online=await canSignIn(href);
+      link.removeAttribute('aria-busy');
+      checking=false;
+      if(online)location.assign(href);
+      else guestMessage(0);
+    });
+  }
+  function resetEntry() {
+    busy?.removeAttribute('aria-busy');
     busy=null;
     render();
+  }
+  async function enter(button, guestRequested=false) {
+    if (busy) return;
+    busy=button;
+    button.setAttribute('aria-busy','true');
+    find('#notice').textContent='';
+    render();
+    const album=button.matches('.members');
+    const shoes=button.id==='choose';
+    const url=memberURL(!album, shoes);
+    if (!guestRequested && await canSignIn(url)) {
+      // On some phones the web filter blocks only top-level navigation.
+      // If the buyer presses Back, let them report that case on the same page.
+      if(!album)try{history.replaceState({...history.state,accountAttempt:{time:Date.now(),shoes}},'');}catch{}
+      location.assign(url);
+      return;
+    }
+    if (album) {
+      resetEntry();
+      guestMessage(0);
+      return;
+    }
+    try { await openGuest(button); }
+    catch {
+      resetEntry();
+      notify(words[menu.value].error);
+    }
+  }
+  all('[data-open-catalog],.members').forEach(button => {
+    button.addEventListener('click',e=>{e.preventDefault();enter(button);});
   });
+  window.addEventListener('pageshow',event=>{
+    if (busy) resetEntry();
+    const last=history.state?.accountAttempt;
+    if (!last) return;
+    try {
+      const state={...history.state};
+      delete state.accountAttempt;
+      history.replaceState(state,'');
+    } catch {}
+    if (Date.now()-last.time>600000 || (!event.persisted && performance.getEntriesByType('navigation')[0]?.type!=='back_forward'))return;
+    const target=find(last.shoes?'#choose':'#enter');
+    find('.access-help')?.remove();
+    const help=document.createElement('button');
+    help.type='button';
+    help.className='access-help';
+    const translate=()=>{help.textContent=messageFor(last.shoes?3:2);};
+    translate();
+    menu.addEventListener('change',translate);
+    target.parentElement.after(help);
+    help.addEventListener('click',()=>enter(target,true));
+  });
+
 })();
 </script>
 </body>
