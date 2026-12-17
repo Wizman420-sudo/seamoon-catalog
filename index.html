@@ -133,11 +133,6 @@ h1 span, h2 span, .lede span { display:block; }
   line-height:1.55; padding:10px 20px; border-radius:18px; text-align:center;
 }
 #notice:empty { display:none; }
-#studio {
-  position:relative; min-height:min(930px,90vh); display:grid; grid-template-columns:1.12fr 1fr;
-  align-items:center; gap:6vw; padding-block:115px; overflow:hidden;
-  background:radial-gradient(ellipse 52% 63% at 27% 54%,#302328,transparent 85%);
-}
 #studio .eyebrow::before { content:""; height:1px; width:32px; background:linear-gradient(90deg, #fff1, #ffb4d4); }
 h2 { font-size:clamp(47px,5.1vw,86px); }
 #studio .lede { max-width:22em; font-size:clamp(16px,1.32vw,21px); }
@@ -155,7 +150,6 @@ h2 { font-size:clamp(47px,5.1vw,86px); }
 .fan > :last-child img { object-position:left top; transform:scale(1.33) rotate(10deg); transform-origin:38% 48%; }
 .fan img:not([src]) { visibility:hidden; }
 .no-looks .fan { display:none; }
-#studio.no-looks { display:flex; justify-content:center; }
 footer { position:relative; gap:16px; padding-block:28px max(28px,env(safe-area-inset-bottom)); color:#a5a3b0; font-size:13px; line-height:1.7; }
 footer::before { content:""; height:1px; position:absolute; top:0; inset-inline:var(--gutter); background:#ffffff24; }
 footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
@@ -228,11 +222,6 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
   .copy { gap:6px; }
   .copy + .copy::before { margin:0 8px 0 14px; }
   .copy .icon { font-size:14px; }
-  #studio {
-    min-height:auto; padding-block:clamp(76px,12vh,130px) 86px; display:flex; flex-direction:column; gap:36px;
-    text-align:center; background:radial-gradient(ellipse 80% 42% at 50% 34%,#392633,transparent);
-  }
-  .fan { width:min(84vw,480px); }
   #studio .eyebrow { justify-content:center; font-size:13px; }
   #studio .eyebrow::after { content:""; width:32px; height:1px; background:linear-gradient(90deg,#ffb4d4,#fff1); }
   h2 { font-size:clamp(37px,9.6vw,64px); }
@@ -279,7 +268,6 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
   .bar { min-height:52px; padding-bottom:4px; }
   .contacts { font-size:12px; }
   .motion { width:34px; height:34px; }
-  #studio { gap:5vw; padding-block:42px; min-height:100vh; }
   h2 { font-size:36px; }
   #studio .lede { font-size:14px; margin-top:10px; }
 }
@@ -469,44 +457,109 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
   .bar .contacts,.bar .motion { flex:none; }
   .scroll-cue { position:static; transform:none; white-space:normal; min-width:0; text-wrap:balance; }
 }
-/* A portfolio strip between the shoe picker and the invitation. */
+/* Shortcut from the custom shoe picker. */
 #invite-link {
   min-height:44px; margin-top:18px; display:inline-flex; align-items:center; justify-content:center;
   gap:9px; color:#d6bfcb; font-size:13px; letter-spacing:.06em; line-height:1.4;
 }
 #invite-link svg { width:17px; height:17px; stroke:currentColor; stroke-width:1.45; fill:none; }
 #invite-link:hover { color:#fff; }
-.wardrobe {
-  position:relative; isolation:isolate; padding:0 0 clamp(20px,4vw,76px);
-  background:radial-gradient(ellipse 44% 50% at 51% 48%,#3e272945,transparent);
-  overflow:hidden;
+/* Portraits stay in the flow of the page. Keep their frames independent of the scroll animation. */
+.look-story,#studio {
+  display:grid; grid-template-columns:1.12fr 1fr; gap:6vw; align-items:center;
+  min-height:min(calc(var(--page) * .95),960px);
+  position:relative; overflow:hidden; padding-block:clamp(66px,10vh,128px);
 }
-.wardrobe figcaption,.epigraph { display:flex; align-items:center; gap:18px; }
-.wardrobe figcaption {
-  justify-content:center; margin:0 0 clamp(18px,2.5vw,40px);
-  font-size:14px; color:#efcfd8; letter-spacing:.24em;
+.look-story .lede,#studio .lede { white-space:pre-line; text-wrap:balance; }
+#everyday { background:radial-gradient(ellipse 45% 50% at 28% 50%,#352532,transparent); }
+#preloved { background:radial-gradient(ellipse 46% 52% at 28% 50%,#43292a99,transparent); }
+.look-copy { padding-block:22px; }
+.look-copy h2 {
+  font:550 clamp(42px,5.1vw,86px)/1.25 "Baskerville","Iowan Old Style","Songti SC","STSong","Hiragino Mincho ProN","AppleMyungjo",serif;
+  letter-spacing:.045em; margin:.24em 0 0 -.035em; text-wrap:balance;
 }
-.wardrobe figcaption::before,.wardrobe figcaption::after,.epigraph::after,.epigraph::before {
-  content:""; width:62px; height:1px; background:linear-gradient(90deg,transparent,#eabac9a8);
+.look-copy h2:lang(en) { font-style:italic; letter-spacing:-.02em; }
+.look-copy .eyebrow::before {
+  content:""; width:42px; height:1px; background:linear-gradient(90deg,transparent,currentColor);
 }
-.wardrobe figcaption::after,.epigraph::after { transform:rotate(180deg); }
-.prints {
-  --spread:1; --lift:0px; width:min(84vw,1080px); margin:auto; display:grid;
-  grid-template-columns:1fr 1.22fr 1fr; gap:clamp(12px,2vw,30px); align-items:center;
-  padding-block:10px; perspective:1400px;
+.look-copy .lede { font-size:clamp(16px,1.32vw,21px); max-width:21em; margin-top:16px; }
+#preloved .eyebrow { color:#eac6bb; }
+#preloved .shine { background-image:linear-gradient(110deg,#ffe3ce 8%,#fff7f2 32%,#f6bab8 95%); }
+#view-closet { margin-top:28px; gap:12px; background:linear-gradient(110deg,#fff8f4,#ffe1dc); }
+#view-closet .icon { stroke-width:1.45; }
+#view-closet:hover .icon { transform:translateY(-1px); }
+.look-frame {
+  width:min(68%,calc(var(--page) * .48),440px); aspect-ratio:3 / 4;
+  position:relative; justify-self:center; isolation:isolate;
 }
-.prints > div {
-  position:relative; overflow:hidden; border-radius:4px; background:#171216;
-  aspect-ratio:3/4; box-shadow:0 12px 60px #0009; transition:translate .18s ease-out;
+.look-window { position:relative; overflow:hidden; aspect-ratio:3/4; background:#1b141a; box-shadow:0 18px 50px #0006; }
+.look-window img {
+  width:100%; height:100%; display:block; object-fit:cover; filter:saturate(.84);
+  transform:scale(calc(1 + .085 * var(--approach,0))) translateY(calc(-3% * var(--approach,0)));
 }
-.prints img { display:block; height:100%; width:100%; object-fit:cover; filter:saturate(.84); }
-.prints > :first-child { translate:calc((1 - var(--spread)) * 14%) calc(-9% + var(--lift)); }
-.prints > :nth-child(2) { translate:0 calc(var(--lift) * -.35); z-index:1; }
-.prints > :last-child { translate:calc((var(--spread) - 1) * 14%) calc(9% - var(--lift)); }
-.prints > div::after {
-  content:""; position:absolute; inset:0; box-shadow:0 0 0 1px #ffe8d63d inset; border-radius:inherit;
-  background:linear-gradient(112deg,#ffeeec15,transparent 40%,#1c0d1717);
+.look-window::after { content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 1px #ffeaf534; }
+.look-frame::before { content:""; position:absolute; inset:-3.25% -4.33%; border:1px solid #ffc8ea50; }
+.look-star {
+  position:absolute; top:6%; right:-9.7%; width:11%; color:#ffdeef; filter:drop-shadow(0 0 8px #ffb0db99);
 }
+#everyday .look-frame { rotate:-4deg; }
+#everyday .look-frame::before { transform:rotate(8deg); }
+#everyday .look-window { border-radius:3px; }
+#everyday .look-window::after { background:linear-gradient(165deg,transparent 66%,#1709179c); }
+.autograph {
+  position:absolute; bottom:1%; right:-14%; color:#fffaf7;
+  font:italic clamp(42px,min(5.45vw,8vh),90px)/1 "Snell Roundhand","Apple Chancery",Baskerville,cursive;
+  rotate:-6deg; text-shadow:0 2px 14px #1f102a80; pointer-events:none;
+}
+#preloved .look-frame { --arch:50% 50% 4px 4px / 37.5% 37.5% 4px 4px; }
+#preloved .look-window { border-radius:var(--arch); }
+#preloved .look-window::after { background:linear-gradient(170deg,#371f2322,transparent 50%,#44173015); }
+#preloved .look-frame::before { border-color:#ebbf9e70; border-radius:var(--arch); }
+#preloved .look-star { top:16%; right:auto; left:-3.7%; color:#ffe3bf; }
+#studio {
+  grid-template-columns:1fr 1.22fr; gap:4vw;
+  background:radial-gradient(ellipse 42% 53% at 70% 50%,#332736,transparent);
+  padding-block:clamp(64px,10vh,130px);
+}
+.studio-copy { grid-area:1 / 1; margin-left:3.2vw; }
+.shoe-scene { position:relative; grid-area:1 / 2; width:100%; max-width:730px; justify-self:center; aspect-ratio:1.16; }
+.shoe-scene .look-window { width:62%; position:absolute; right:3%; top:0; border-radius:10px; }
+.shoe-scene .fan { position:absolute; bottom:0; left:-1%; width:56%; }
+.no-looks .shoe-scene .look-window { right:19%; }
+.epigraph { display:flex; align-items:center; gap:18px; }
+.epigraph::after,.epigraph::before { content:""; width:62px; height:1px; }
+.epigraph::after { transform:rotate(180deg); }
+@media (max-width:1080px) {
+  .studio-copy { margin-left:0; }
+  #studio { grid-template-columns:1fr 1.05fr; }
+}
+@media (max-width:759px) and (orientation:portrait), (max-aspect-ratio:9/10), (max-width:560px) {
+  #everyday,#preloved,#studio {
+    display:flex; flex-direction:column; justify-content:center; gap:clamp(28px,5vh,44px); text-align:center;
+    padding-block:clamp(46px,7vh,82px);
+    background:radial-gradient(ellipse 75% 46% at 50% 34%,#382735,transparent);
+  }
+  #preloved { background:radial-gradient(ellipse 75% 50% at 50% 34%,#43292a99,transparent); }
+  .look-frame { width:min(59vw,calc(var(--page) * .37),388px); }
+  .look-copy { padding:10px 0 0; }
+  .look-copy h2 { margin:10px auto 0; font-size:clamp(36px,9vw,60px); }
+  .look-copy .lede { margin:12px auto 0; max-width:22em; font-size:15px; }
+  .look-copy .eyebrow { justify-content:center; font-size:13px; }
+  .look-copy .eyebrow::before,.look-copy .eyebrow::after { content:""; width:30px; height:1px; background:linear-gradient(90deg,transparent,currentColor); }
+  .look-copy .eyebrow::after { transform:rotate(180deg); }
+  #view-closet { margin:22px auto 0; }
+  .autograph { font-size:clamp(38px,11vw,70px); }
+  .shoe-scene { width:min(91vw,580px); }
+  .shoe-scene .look-window { right:0; }
+  .shoe-scene .fan { left:0; width:59%; }
+}
+@media (min-width:561px) and (max-height:480px) and (orientation:landscape) {
+  .look-story,#studio { padding-block:42px; }
+  .look-copy h2 { font-size:36px; }
+  .look-copy .lede { font-size:14px; }
+  .shoe-scene { max-width:94vh; }
+}
+
 /* Low moon over a dark sea. The portrait and its lights share the source image coordinates. */
 #invitation,#letterbox {
   --ivory:#ffe9ce; --metal:#f1bf9b;
@@ -628,23 +681,16 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
 }
 @media (hover:hover) {
   #unseal:hover { transform:translateY(-3px); box-shadow:0 0 0 1px #fff2dbaa,0 10px 36px -5px #fb946251; }
-  .prints img { transition:scale 1.1s cubic-bezier(.22,.7,.25,1); }
-  .prints > div:hover img { scale:1.04; }
 }
 @media(max-width:1050px) {
   .address { margin-left:0; }
   #invitation-title { font-size:4.9vw; }
-  .prints { width:88vw; }
   .epigraph { font-size:14px; gap:10px; }
   .salute { margin-top:12px; }
   #unseal { font-size:16px; min-height:52px; padding-inline:27px; }
 }
 @media (max-width:759px) and (orientation:portrait), (max-aspect-ratio:9/10), (max-width:560px) {
-  #studio { padding-bottom:50px; }
   #invite-link { margin-top:14px; }
-  .wardrobe figcaption { font-size:12px; }
-  .prints { width:97%; gap:1.55vw; grid-template-columns:1fr 1.25fr 1fr; }
-  .prints > div { border-radius:2px; }
   #invitation {
     --xmoon:50%; --picture:min(90vw,calc(var(--page) * .51),542px);
     --horizon:calc(var(--picture) * 1.21); min-height:auto;
@@ -680,7 +726,7 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
   #unseal { margin-top:18px; min-height:44px; font-size:14px; }
   .conditions { margin-top:15px; font-size:12px; }
 }
-.still .prints > div,.still .prints img,.still #unseal { transition:none; }
+.still #unseal { transition:none; }
 
 /* A single sheet of stationery. Use the same seven buttons as an index on narrow screens. */
 html.reading,html.reading body { overflow:hidden; }
@@ -707,16 +753,21 @@ html.reading,html.reading body { overflow:hidden; }
 }
 .fold { position:absolute; right:0; top:-4px; }
 .fold svg { width:21px; height:21px; }
-.folio-grid { display:grid; grid-template-columns:minmax(260px, .92fr) minmax(0,1.4fr); gap:var(--rim); min-height:0; }
-#degrees { display:grid; grid-template-rows:repeat(7,minmax(52px,1fr)); min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+.folio-grid {
+  display:grid; grid-template-columns:minmax(260px, .92fr) minmax(0,1.4fr);
+  grid-template-rows:minmax(0,1fr); gap:var(--rim); min-height:0;
+}
+#degrees { display:grid; grid-template-rows:repeat(7,minmax(max-content,1fr)); min-height:0; overflow-y:auto; overscroll-behavior:contain; }
 #degrees button {
-  display:grid; grid-template-columns:32px 1fr auto; align-items:center; gap:7px; position:relative;
-  border-bottom:1px solid #f1cfc21f; padding:11px 13px; font-size:15px; text-align:left;
+  display:grid; grid-template-columns:27px minmax(0,1fr) auto; align-items:center; gap:8px; position:relative;
+  border-bottom:1px solid #f1cfc21f; padding:9px 10px; font-size:15px; text-align:left; min-height:48px;
   line-height:1.35; color:#d1c0bd; transition:background .25s, color .25s;
 }
 #degrees button:last-child { border-bottom-color:transparent; }
 #degrees i { font:16px/1 var(--type); text-align:center; color:#d1a98c; }
-#degrees b { font-size:15px; font-weight:500; font-variant-numeric:tabular-nums; }
+#degrees span { overflow-wrap:anywhere; text-wrap:balance; }
+#degrees b { font-size:15px; white-space:nowrap; color:#e5c2a7; font-weight:500; font-variant-numeric:tabular-nums; }
+#degrees small { font-size:.79em; font-weight:400; }
 #degrees button[aria-pressed=true] {
   color:var(--ivory); background:linear-gradient(94deg,#f5b68b25,#ffc99e09);
   box-shadow:inset 2px 0 #f9cfad;
@@ -793,14 +844,18 @@ html.reading,html.reading body { overflow:hidden; }
   #credit { margin-top:4px; font-size:13px; }
   .fold { top:1px; }
   .folio-grid { display:flex; flex-direction:column; gap:14px; }
-  #degrees { grid-template-columns:repeat(7,minmax(0,1fr)); grid-template-rows:1fr; flex:none; }
-  #degrees button {
-    display:flex; flex-direction:column; gap:6px; justify-content:center; text-align:center;
-    min-height:57px; border:none; border-bottom:1px solid #efc4a82b; padding:5px 0;
+  #degrees {
+    grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:none;
+    flex:none; max-height:39vh; max-height:39dvh; gap:0 10px; border-top:1px solid #efc4a82b;
   }
-  #degrees span { display:none; }
-  #degrees b { font-size:clamp(12px,3.5vw,15px); }
-  #degrees i { font-size:13px; }
+  #degrees button {
+    display:flex; flex-direction:column; gap:2px; justify-content:center; text-align:center;
+    min-height:47px; font-size:14px; line-height:1.28; border-bottom:1px solid #efc4a82b; padding:5px 2px;
+  }
+  #degrees button:last-child { grid-column:1 / -1; flex-direction:row; gap:12px; min-height:44px; }
+  #degrees b { font-size:13px; }
+  #degrees small { font-size:11px; }
+  #degrees i { display:none; }
   #degrees button[aria-pressed=true] { box-shadow:inset 0 -2px #ffd5ab; background:linear-gradient(0deg,#eea87429,transparent); }
   .paper-shell { height:clamp(360px,55vh,480px); }
   .paper { padding:10px 24px; }
@@ -815,12 +870,23 @@ html.reading,html.reading body { overflow:hidden; }
   .folio-nav { padding:14px 0; justify-content:space-between; gap:8px; }
   .folio-nav span { font-size:12px; }
 }
-@media (max-width:360px) {
+@media (max-width:360px), (max-height:670px) {
   .folio-nav { padding-block:8px; }
   .paper { padding:7px 21px; }
   #degree-title { font-size:21px; }
   #letter-title { font-size:21px; }
   .benefits li { padding-left:13px; font-size:14px; }
+  #degrees button { padding-block:4px; font-size:13px; min-height:44px; }
+}
+@media (max-height:625px) and (min-width:560px) {
+  #letterbox { width:min(96vw,900px); --rim:14px; }
+  .folio-grid { display:grid; grid-template-columns:minmax(184px,36%) minmax(0,1fr); }
+  #degrees { grid-template-columns:1fr; max-height:none; }
+  #degrees button,#degrees button:last-child {
+    flex-direction:row; justify-content:space-between; text-align:left;
+    padding:6px 8px; gap:8px; min-height:42px;
+  }
+  #degrees button[aria-pressed=true] { box-shadow:inset 2px 0 #ffd5ab; }
 }
 @media (max-height:490px) {
   #letterbox { --rim:12px; }
@@ -830,16 +896,21 @@ html.reading,html.reading body { overflow:hidden; }
   #credit { font-size:11px; margin-top:0; }
   .fold { top:-6px; }
   .folio-grid { gap:6px; }
-  #degrees button { min-height:41px; gap:2px; padding:3px 0; }
-  #degrees i { font-size:11px; }
+  #degrees button,#degrees button:last-child { min-height:38px; padding-block:4px; }
   .folio-nav { padding:3px 0; }
   .folio-nav button { height:36px; width:40px; }
-  .folio-top { float:right; height:0; }
+  .folio-top { height:0; align-items:flex-start; justify-content:flex-end; }
   #degree-title { font-size:19px; margin:0; padding-right:66px; }
   .folio-no { display:none; }
   .wax { width:49px; }
   .rate b { font-size:21px; }
   .benefits li { font-size:14px; line-height:1.5; }
+  .benefits li + li { margin-top:4px; }
+  .benefits ul { margin-top:10px; padding-top:10px; }
+  .signed { padding-top:9px; font-size:22px; }
+}
+@media (min-width:560px) and (max-height:380px) {
+  #degrees button,#degrees button:last-child { min-height:30px; padding:3px 5px; gap:4px; }
 }
 @media (forced-colors:active) {
   #invitation-title { color:CanvasText; }
@@ -914,7 +985,7 @@ html.reading,html.reading body { overflow:hidden; }
       <h1 id="welcome"><span data-copy="hi">嗨，我是</span><span class="shine" data-copy="name">海月。</span></h1>
       <p class="lede"><span data-copy="about"></span><span data-copy="personal"></span></p>
       <div class="actions">
-        <button id="enter" class="enter" type="button"><span data-copy="enter">进入目录</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="enter" class="enter" data-open-catalog type="button"><span data-copy="enter">进入目录</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         <button id="more" class="more" type="button" aria-controls="studio"><span data-copy="more">了解定制</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
       </div>
       <noscript>请开启 JavaScript 后进入目录。</noscript>
@@ -925,8 +996,8 @@ html.reading,html.reading body { overflow:hidden; }
         <button type="button" class="copy"><bdi dir="ltr">1399629903</bdi><svg class="icon" aria-hidden="true"><use href="#duplicate"/></svg></button>
         <button type="button" class="copy"><bdi dir="ltr">3909593198</bdi><svg class="icon" aria-hidden="true"><use href="#duplicate"/></svg></button>
       </div>
-      <button class="scroll-cue" type="button" aria-controls="studio">
-        <span data-copy="down">下滑看定制与闲置</span>
+      <button class="scroll-cue" type="button" aria-controls="everyday">
+        <span data-copy="down">下滑看更多</span>
         <svg viewBox="0 0 56 34" aria-hidden="true">
           <defs><linearGradient id="feather" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc9e1" stop-opacity="0"/><stop offset="1" stop-color="#ffdfec"/></linearGradient></defs>
           <path class="tail" d="M28 0v20"/>
@@ -940,14 +1011,33 @@ html.reading,html.reading body { overflow:hidden; }
       </button>
     </div>
   </section>
+  <section class="wrapper look-story" id="everyday" aria-labelledby="everyday-title">
+    <figure class="look-frame">
+      <div class="look-window">
+        <img data-look="0" alt="粉灰格裙与黑色丝袜" width="620" height="827" src="portal-plaid-41f629a3.webp" loading="lazy" decoding="async">
+      </div>
+      <svg class="look-star" aria-hidden="true" viewBox="0 0 60 60"><use href="#star"/></svg>
+      <span class="autograph" aria-hidden="true" translate="no">SeaMoon</span>
+    </figure>
+    <div class="look-copy">
+      <p class="eyebrow" data-copy="offCamera"></p>
+      <h2 id="everyday-title" tabindex="-1" class="shine" data-invite="wardrobe">日常穿搭</h2>
+      <p class="lede" data-copy="findLooks"></p>
+    </div>
+  </section>
   <section class="wrapper" id="studio" aria-labelledby="custom-title">
-    <figure class="fan" aria-hidden="true"><span><img alt=""></span><span><img alt=""></span><span><img alt=""></span></figure>
-    <div>
+    <div class="shoe-scene">
+      <div class="look-window">
+        <img data-look="1" alt="牛仔短裤与黑色帆布鞋" width="620" height="827" src="portal-canvas-57302ab6.webp" loading="lazy" decoding="async">
+      </div>
+      <figure class="fan" aria-hidden="true"><span><img alt=""></span><span><img alt=""></span><span><img alt=""></span></figure>
+    </div>
+    <div class="studio-copy">
       <p class="eyebrow" data-copy="studio">私人定制</p>
       <h2 id="custom-title" tabindex="-1"><span data-copy="shoes"></span><span class="shine" data-copy="pick"></span></h2>
       <p class="lede" data-copy="how"></p>
       <div class="actions shoe-actions">
-        <button id="choose" class="enter" type="button"><span data-copy="choose">挑选鞋款</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="choose" class="enter" data-open-catalog type="button"><span data-copy="choose">挑选鞋款</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         <button type="button" id="show-closet" aria-haspopup="dialog" aria-controls="closet"><svg class="icon" aria-hidden="true"><use href="#carry"/></svg><span data-copy="closet">我的闲置</span></button>
       </div>
       <button type="button" id="invite-link" aria-controls="invitation">
@@ -957,14 +1047,22 @@ html.reading,html.reading body { overflow:hidden; }
     </div>
   </section>
 
-  <figure class="wardrobe">
-    <figcaption><span data-invite="wardrobe">日常穿搭</span></figcaption>
-    <div class="prints">
-      <div><img alt="粉灰格裙与黑色丝袜" width="620" height="827" src="portal-plaid-41f629a3.webp" loading="lazy" decoding="async"></div>
-      <div><img alt="牛仔短裤与黑色帆布鞋" width="620" height="827" src="portal-canvas-57302ab6.webp" loading="lazy" decoding="async"></div>
-      <div><img alt="黑白长袜与牛仔短裤" width="620" height="827" src="portal-contrast-28f63d12.webp" loading="lazy" decoding="async"></div>
+  <section id="preloved" class="wrapper look-story" aria-labelledby="preloved-title">
+    <figure class="look-frame">
+      <div class="look-window">
+        <img data-look="2" alt="黑白长袜与牛仔短裤" width="620" height="827" src="portal-contrast-28f63d12.webp" loading="lazy" decoding="async">
+      </div>
+      <svg aria-hidden="true" class="look-star" viewBox="0 0 60 60"><use href="#star"/></svg>
+    </figure>
+    <div class="look-copy">
+      <p class="eyebrow" data-copy="closetIntro"></p>
+      <h2 id="preloved-title" class="shine" data-copy="closet"></h2>
+      <p class="lede" data-copy="closetNote"></p>
+      <button type="button" class="enter" id="view-closet" aria-haspopup="dialog" aria-controls="closet">
+        <svg class="icon" aria-hidden="true"><use href="#carry"/></svg><span data-copy="viewList"></span>
+      </button>
     </div>
-  </figure>
+  </section>
 
   <section id="invitation" class="wrapper" aria-labelledby="invitation-title">
     <div class="night" aria-hidden="true">
@@ -1124,7 +1222,8 @@ html.reading,html.reading body { overflow:hidden; }
       title:'海月 SeaMoon · 原创视频与私人定制', creator:'原创视频 · 私人定制',
       hi:'嗨，我是', name:'海月。', about:'这里收录了我拍的 {videos} 支视频。', personal:'你也可以挑一双鞋，让我为你单独拍一支。',
       enter:'进入目录', more:'了解定制', studio:'私人定制', shoes:'{shoes} 双鞋，', pick:'这次你来选。',
-      how:'在目录里可以去抖音看我的作品预览，去小红书选穿搭。挑好鞋款，写下你想看的剧情和时长，把定制清单发给我就好。',
+      offCamera:'镜头之外', findLooks:'我在小红书分享穿搭，在抖音发预览。\n两个主页都在视频目录里。',
+      how:'挑好鞋款，写下想看的剧情和时长，\n把定制清单发给我就好。',
       choose:'挑选鞋款', copy:'复制 QQ 号', copied:'已复制 QQ 号', manual:'长按号码即可复制',
       copyright:'作品仅供购买者本人观看，请勿转发、搬运或转售。',
       pause:'暂停动效', play:'播放动效', opening:'正在进入…', error:'目录加载失败，请再点一次试试。'
@@ -1133,7 +1232,8 @@ html.reading,html.reading body { overflow:hidden; }
       title:'SeaMoon · Original & custom videos', creator:'Original & custom videos',
       hi:'Hi, I’m ', name:'SeaMoon.', about:'Explore the {videos} videos I’ve made so far.', personal:'Or pick a pair of shoes and I’ll film one just for you.',
       enter:'Open catalog', more:'Custom videos', studio:'Custom videos', shoes:'{shoes} pairs.', pick:'Your choice.',
-      how:'In the catalog, open Douyin for previews or RedNote for outfits. Pick your shoes, describe the scene and length you have in mind, then send me your request.',
+      offCamera:'Off camera', findLooks:'I share outfits on RedNote and video previews on Douyin. You’ll find both profiles in the catalog.',
+      how:'Pick your shoes, describe the scene and length you have in mind, then send me your request.',
       choose:'Choose shoes', copy:'Copy QQ number', copied:'Copied QQ number', manual:'Press and hold the number to copy it.',
       copyright:'For the buyer’s personal viewing only. Please don’t share, repost or resell my work.',
       pause:'Pause effects', play:'Play effects', opening:'Opening…', error:'Couldn’t load the catalog. Tap again to retry.'
@@ -1142,7 +1242,8 @@ html.reading,html.reading body { overflow:hidden; }
       title:'씨문 SeaMoon · 오리지널 영상과 맞춤 제작', creator:'오리지널 영상 · 맞춤 제작',
       hi:'저는 ', name:'씨문이에요.', about:'제가 촬영한 영상 {videos}편을 모아 뒀어요.', personal:'신발을 골라 주시면 원하시는 영상도 따로 찍어 드려요.',
       enter:'작품 보기', more:'맞춤 제작', studio:'맞춤 제작', shoes:'신발 {shoes}켤레,', pick:'직접 골라 보세요.',
-      how:'목록에서 더우인으로 이동해 영상을 미리 보거나 샤오홍슈에서 의상을 골라 보세요. 신발을 고르고 원하는 장면과 길이를 적은 뒤 요청서를 보내 주세요.',
+      offCamera:'카메라 밖에서', findLooks:'샤오홍슈에는 일상 코디를, 더우인에는 영상 미리보기를 올려요. 작품 목록에서 두 계정을 모두 찾을 수 있어요.',
+      how:'신발을 고르고 원하는 장면과 길이를 적은 뒤 요청서를 보내 주세요.',
       choose:'신발 고르기', copy:'QQ 번호 복사', copied:'복사한 QQ 번호', manual:'번호를 길게 눌러 복사해 주세요.',
       copyright:'작품은 구매자 본인만 감상해 주세요. 공유, 무단 게시 및 재판매를 금합니다.',
       pause:'효과 일시 정지', play:'효과 재생', opening:'여는 중…', error:'목록을 열 수 없어요. 다시 눌러 주세요.'
@@ -1151,7 +1252,8 @@ html.reading,html.reading body { overflow:hidden; }
       title:'海月 SeaMoon · オリジナル動画とオーダー制作', creator:'オリジナル動画 · オーダー制作',
       hi:'こんにちは、', name:'海月です。', about:'これまでに撮った動画を{videos}本集めました。', personal:'選んだ靴で、あなただけの一本を撮ります。',
       enter:'作品一覧', more:'オーダー', studio:'オーダー制作', shoes:'{shoes}足から、', pick:'好きな一足を。',
-      how:'作品一覧から抖音で動画をプレビューしたり、小紅書で衣装を選んだりできます。靴を選び、ご希望のシーンと長さを記入して、依頼内容を私に送ってください。',
+      offCamera:'カメラの向こう側', findLooks:'普段のコーデは小紅書に、動画の予告編は抖音に載せています。どちらも作品一覧からご覧いただけます。',
+      how:'靴を選び、ご希望のシーンと長さを記入して、依頼内容を私に送ってください。',
       choose:'靴を選ぶ', copy:'QQ番号をコピー', copied:'コピーしたQQ番号', manual:'番号を長押ししてコピーしてください。',
       copyright:'ご購入者本人のみご覧いただけます。共有・無断転載・転売はご遠慮ください。',
       pause:'動きを止める', play:'動きを再生', opening:'読み込み中…', error:'読み込めませんでした。もう一度お試しください。'
@@ -1171,7 +1273,8 @@ html.reading,html.reading body { overflow:hidden; }
   // Prices are in yuan, independent of the video catalog and its cart.
   const closetText = {
     'zh-CN': {
-      closet:'我的闲置', down:'下滑看定制与闲置', closeCloset:'关闭闲置目录',
+      closet:'我的闲置', down:'下滑看更多', closeCloset:'关闭闲置目录',
+      closetIntro:'衣橱一角', closetNote:'袜子、鞋子和贴身衣物，都是我的个人闲置。', viewList:'查看闲置清单',
       statementLabel:'声明', statement:'这只是闲置物品', openContact:'QQ 咨询',
       socks:'袜子', shoesForSale:'鞋子', intimates:'贴身衣物',
       names:['短丝','棉袜','长筒棉袜','过膝长筒丝袜','马油／字母连裤丝袜（各色）','普通连裤丝袜（各色）','高跟鞋','普通鞋','棉／蕾丝内裤、内衣','把定制踩踏的食物寄给你，避免浪费'],
@@ -1180,7 +1283,8 @@ html.reading,html.reading body { overflow:hidden; }
       dealNote:'单件不议价，多件可小议。', styleInfo:'选款说明', selectStyle:'付定金或门槛费后可选款，把款式编号发给我即可。'
     },
     en: {
-      closet:'My closet', down:'Scroll for custom videos & resale', closeCloset:'Close my closet',
+      closet:'My closet', down:'Scroll to explore', closeCloset:'Close my closet',
+      closetIntro:'From my wardrobe', closetNote:'A selection of my pre-owned hosiery, shoes and underwear.', viewList:'View items',
       statementLabel:'Note', statement:'These are just my pre-owned items.', openContact:'QQ',
       socks:'Socks & hosiery', shoesForSale:'Shoes', intimates:'Underwear',
       names:['Ankle stockings','Cotton socks','Knee-high cotton socks','Over-the-knee stockings','Horse-oil finish / letter-pattern tights (assorted colors)','Classic tights (assorted colors)','High heels','Other shoes','Cotton or lace briefs and bras','To avoid waste, I can send you the food stepped on during your custom shoot.'],
@@ -1189,7 +1293,8 @@ html.reading,html.reading body { overflow:hidden; }
       dealNote:'Single-item prices are fixed. Small discounts may be negotiated for multiple items.', styleInfo:'Choosing a style', selectStyle:'After paying the deposit or access fee, send me the style number you want.'
     },
     ko: {
-      closet:'내 중고 물품', down:'맞춤 영상과 중고 물품 보기', closeCloset:'중고 물품 목록 닫기',
+      closet:'내 중고 물품', down:'아래로 스크롤해 더 보기', closeCloset:'중고 물품 목록 닫기',
+      closetIntro:'옷장 한편', closetNote:'제가 소장하던 양말과 스타킹, 신발, 속옷을 모았어요.', viewList:'물품 목록 보기',
       statementLabel:'안내', statement:'개인이 사용하던 중고 물품입니다.', openContact:'QQ 문의',
       socks:'양말과 스타킹', shoesForSale:'신발', intimates:'속옷',
       names:['발목 스타킹','면 양말','면 니삭스','오버니 스타킹','마유／레터링 팬티스타킹 (여러 색상)','일반 팬티스타킹 (여러 색상)','하이힐','일반 신발','면／레이스 팬티와 브라','낭비를 줄이기 위해 맞춤 촬영 때 밟은 음식을 보내 드려요.'],
@@ -1198,7 +1303,8 @@ html.reading,html.reading body { overflow:hidden; }
       dealNote:'한 개는 정가이며, 여러 개 구매 시 약간의 가격 조정이 가능해요.', styleInfo:'상품 선택', selectStyle:'예약금이나 이용료를 결제한 후 원하는 상품 번호를 보내 주세요.'
     },
     ja: {
-      closet:'私物一覧', down:'下へスクロール・オーダーと私物', closeCloset:'私物一覧を閉じる',
+      closet:'私物一覧', down:'下にスクロール', closeCloset:'私物一覧を閉じる',
+      closetIntro:'クローゼットから', closetNote:'私が使っていた靴下やストッキング、靴、インナーをまとめました。', viewList:'リストを見る',
       statementLabel:'ご案内', statement:'ここにあるのは私の中古品だけです。', openContact:'QQ で相談',
       socks:'ソックス・ストッキング', shoesForSale:'靴', intimates:'インナー',
       names:['ショートストッキング','綿ソックス','綿のハイソックス','ニーハイストッキング','馬油加工・ロゴ柄パンスト（各色）','通常のパンスト（各色）','ハイヒール','その他の靴','綿・レースのショーツ、ブラ','無駄を減らすため、オーダー撮影で踏んだ食べ物をお送りします。'],
@@ -1208,7 +1314,8 @@ html.reading,html.reading body { overflow:hidden; }
     }
   };
   for (const lang of Object.keys(words)) Object.assign(words[lang], closetText[lang]);
-  const closet = find('#closet'), closetButton = find('#show-closet');
+  const closet = find('#closet');
+  let closetButton;
   const sections = [
     ['socks', [158,158,188,176,188,188]],
     ['shoesForSale', [576,376], 'shoeNote'],
@@ -1251,9 +1358,10 @@ html.reading,html.reading body { overflow:hidden; }
     root.classList.remove('closet-open');
     refresh();
     find('.closet-toast').textContent = '';
-    closetButton.focus({preventScroll:true});
+    closetButton?.focus({preventScroll:true});
   }
-  closetButton.addEventListener('click', () => {
+  all('[aria-controls="closet"]').forEach(button => button.addEventListener('click', () => {
+    closetButton = button;
     root.classList.add('closet-open');
     if (typeof closet.showModal === 'function') closet.showModal();
     else {
@@ -1262,19 +1370,22 @@ html.reading,html.reading body { overflow:hidden; }
     }
     find('.closet-body').scrollTop = 0;
     refresh();
-  });
+  }));
   find('.closet-close').addEventListener('click', closeCloset);
   closet.addEventListener('click',e => { if (e.target === closet) closeCloset(); });
   closet.addEventListener('cancel', e => { e.preventDefault(); closeCloset(); });
   closet.addEventListener('keydown',e => {
     if (e.key === 'Escape') { e.preventDefault(); closeCloset(); }
   });
-  find('.scroll-cue').addEventListener('click',() => find('#more').click());
+  find('.scroll-cue').addEventListener('click',() => {
+    find('#everyday-title').focus({preventScroll:true});
+    find('#everyday').scrollIntoView({block:'start', behavior:paused || reduce.matches ? 'auto' : 'smooth'});
+  });
 
-  const invitation = initInvitation({"prices":[99,188,299,520,888,1314,1999],"zh-CN":{"next":"下滑看认主邀请","wardrobe":"日常穿搭","photos":["粉灰格裙与黑色丝袜","牛仔短裤与黑色帆布鞋","黑白长袜与牛仔短裤"],"vow":"认主","invitation":"成为海月的奴隶","salute":"你的新名字，由我来取。","open":"开启邀请函","consent":"仅限 18 岁以上，双方自愿，随时可停止。","heading":"认主邀请函","credit":"认主可抵扣线下费用","unit":"金币","levels":"认主等级","close":"收起邀请函","prev":"上一页","nextPage":"下一页","flip":"点选等级或左右翻页","readOn":"继续阅读","pages":[["小狗认主","由海月赐名。","不定期领取任务，完成后由海月打分。","填写喜好表，签署《海月 Sama 认主协议》。"],["专属小狗","包含「小狗认主」的全部权益。","每周领取最新完整版视频，含音频。"],["专属小狗队长","包含「专属小狗」的全部权益。","与海月主人一对一视频调教，或一对一连麦调教，二选一。"],["专属小狗大队长","包含「专属小狗队长」的全部权益。","每月视频调教。","24 小时高强度监管。"],["海月家奴坐垫","包含「专属小狗大队长」的全部权益。","获得主人闲置三件套。","优先参与线下旅游。"],["海月家奴队长","包含以上全部权益。","所有羞辱音频和视频，包含后续更新。"],["海月线下专属奴隶","包含「海月家奴队长」的全部权益。","所有羞辱音频和视频终身更新。","赠送一次线下一对一真人调教，内容和时长可私聊协商。","线下调教专属照片和视频留念，可私人永久保存。","终身享有线下见面优先权。主人旅游或出行时，可申请额外侍奉。"]]},"en":{"next":"Scroll to the invitation","wardrobe":"Everyday looks","photos":["Pink plaid skirt and black tights","Denim shorts and black canvas sneakers","Black and white stockings with denim shorts"],"vow":"A personal invitation","invitation":"Become SeaMoon’s slave","salute":"I’ll choose your new name.","open":"Open invitation","consent":"18+ only. Both parties must consent and can stop at any time.","heading":"SeaMoon’s invitation","credit":"Your fee can be credited toward an in-person meeting.","unit":"coins","levels":"Tiers","close":"Close invitation","prev":"Previous page","nextPage":"Next page","flip":"Choose a tier or turn the page","readOn":"Read more","pages":[["Pup","SeaMoon gives you a name.","Occasional tasks, scored by SeaMoon when you finish.","Fill in your preferences and sign the SeaMoon Sama agreement."],["Personal pup","Everything in Pup.","Receive the latest full-length video with audio every week."],["Pup captain","Everything in Personal pup.","Choose a one-on-one training session with Mistress SeaMoon by video or voice call."],["Pup commander","Everything in Pup captain.","Monthly video training.","Intensive 24-hour supervision."],["SeaMoon’s cushion","Everything in Pup commander.","A set of three pre-owned items from SeaMoon.","Priority for trips together."],["Household captain","All the benefits above.","All humiliation audio and videos, including updates."],["SeaMoon’s exclusive in-person slave","Everything in Household captain.","Lifetime updates to all humiliation audio and videos.","One complimentary private in-person training session. Agree on the activities and length in private.","Personal photos and videos of the session to keep permanently for private use.","Lifetime priority for in-person meetings. You can also ask to serve SeaMoon when she travels."]]},"ko":{"next":"아래로 내려 초대장 보기","wardrobe":"오늘의 코디","photos":["핑크 체크 스커트와 검은 스타킹","데님 반바지와 검은 캔버스화","흑백 롱삭스와 데님 반바지"],"vow":"주인님을 모시는 초대","invitation":"씨문의 노예가 되기","salute":"새 이름은 내가 지어 줄게요.","open":"초대장 열기","consent":"만 18세 이상만 참여할 수 있어요. 서로 동의해야 하며 언제든 멈출 수 있어요.","heading":"씨문의 초대장","credit":"가입 비용은 오프라인 만남 비용에서 차감할 수 있어요.","unit":"코인","levels":"등급","close":"초대장 닫기","prev":"이전 페이지","nextPage":"다음 페이지","flip":"등급을 고르거나 좌우로 넘겨 보세요","readOn":"더 읽기","pages":[["강아지 입문","씨문이 이름을 지어 줘요.","가끔 주어지는 과제를 마치면 씨문이 점수를 매겨요.","취향 설문지를 작성하고 씨문 Sama와 주종 관계 동의서에 서명해요."],["전속 강아지","강아지 입문의 모든 혜택을 포함해요.","매주 오디오가 포함된 최신 풀 버전 영상을 받아요."],["전속 강아지 대장","전속 강아지의 모든 혜택을 포함해요.","씨문 주인님과 일대일 영상 통화 또는 음성 통화 중 하나를 골라 조교를 받아요."],["전속 강아지 총대장","전속 강아지 대장의 모든 혜택을 포함해요.","매월 영상 조교를 받아요.","24시간 집중 관리를 받아요."],["씨문의 인간 방석","전속 강아지 총대장의 모든 혜택을 포함해요.","주인님이 쓰던 물건 세 가지를 한 세트로 받아요.","오프라인 여행에 우선 참여할 수 있어요."],["씨문의 가노 대장","위의 모든 혜택을 포함해요.","모든 모욕 오디오와 영상, 이후 업데이트까지 받아요."],["씨문의 오프라인 전속 노예","씨문의 가노 대장 혜택을 모두 포함해요.","모든 모욕 오디오와 영상을 평생 업데이트로 받아요.","오프라인 일대일 조교 1회가 포함돼요. 내용과 시간은 개별 상담으로 정해요.","오프라인 조교 기념 사진과 영상을 개인용으로 영구 보관할 수 있어요.","오프라인 만남 평생 우선권이 있어요. 주인님이 여행하거나 외출할 때 추가로 모실 기회를 신청할 수 있어요."]]},"ja":{"next":"下にスクロールして招待状へ","wardrobe":"いつものコーデ","photos":["ピンクのチェック柄スカートと黒のストッキング","デニムのショートパンツと黒のスニーカー","白黒のロングソックスとデニムのショートパンツ"],"vow":"主従の契り","invitation":"海月の奴隷になる","salute":"新しい名前は、私がつけます。","open":"招待状を開く","consent":"18歳以上限定。双方の同意が必要で、いつでも中止できます。","heading":"海月の招待状","credit":"お支払い分は対面時の料金に充当できます。","unit":"コイン","levels":"ランク","close":"招待状を閉じる","prev":"前のページ","nextPage":"次のページ","flip":"ランクを選ぶか、左右にめくってください","readOn":"続きを読む","pages":[["子犬の契り","海月があなたに名前をつけます。","不定期に出される課題を終えると、海月が採点します。","好みのアンケートに記入し、海月様との主従契約書に署名します。"],["専属の子犬","「子犬の契り」の全特典を含みます。","毎週、音声付きの最新フル動画をお届けします。"],["専属子犬隊長","「専属の子犬」の全特典を含みます。","海月様との一対一の調教を、ビデオ通話または音声通話から選べます。"],["専属子犬大隊長","「専属子犬隊長」の全特典を含みます。","毎月のビデオ調教。","24時間の徹底管理。"],["海月の人間座布団","「専属子犬大隊長」の全特典を含みます。","ご主人様の私物3点セット。","対面での旅行に優先的に参加できます。"],["海月の家奴隊長","上記の全特典を含みます。","すべての辱め音声と動画を、今後の更新分も含めてお届けします。"],["海月の対面専属奴隷","「海月の家奴隊長」の全特典を含みます。","すべての辱め音声と動画を生涯にわたり更新します。","一対一の対面調教を1回プレゼント。内容と時間は個別に相談できます。","対面調教の記念写真と動画は、個人用として永久に保存できます。","対面での面会に生涯優先権があります。ご主人様の旅行や外出時には追加のお仕えを申し込めます。"]]}});
+  const invitation = initInvitation({"prices":[99,188,299,520,888,1314,1999],"zh-CN":{"next":"下滑看认主邀请","wardrobe":"日常穿搭","photos":["粉灰格裙与黑色丝袜","牛仔短裤与黑色帆布鞋","黑白长袜与牛仔短裤"],"vow":"认主","invitation":"成为海月的奴隶","salute":"你的新名字，由我来取。","open":"开启邀请函","consent":"仅限 18 岁以上，双方自愿，随时可停止。","heading":"认主邀请函","credit":"认主可抵扣线下费用","unit":"金币","levels":"认主等级","close":"收起邀请函","prev":"上一页","nextPage":"下一页","flip":"点选等级或左右翻页","readOn":"继续阅读","pages":[["普通小狗","由海月赐名。","不定期领取任务，完成后由海月打分。","填写喜好表，签署《海月 Sama 认主协议》。"],["专属小狗","包含「普通小狗」的全部权益。","每周领取最新完整版视频，含音频。"],["专属小狗队长","包含「专属小狗」的全部权益。","与海月主人一对一视频调教，或一对一连麦调教，二选一。"],["专属小狗大队长","包含「专属小狗队长」的全部权益。","每月视频调教。","24 小时高强度监管。"],["海月家奴坐垫","包含「专属小狗大队长」的全部权益。","获得主人闲置三件套。","优先参与线下旅游。"],["海月家奴队长","包含以上全部权益。","所有羞辱音频和视频，包含后续更新。"],["海月线下专属奴隶","包含「海月家奴队长」的全部权益。","所有羞辱音频和视频终身更新。","赠送一次线下一对一真人调教，内容和时长可私聊协商。","线下调教专属照片和视频留念，可私人永久保存。","终身享有线下见面优先权。主人旅游或出行时，可申请额外侍奉。"]]},"en":{"next":"Scroll to the invitation","wardrobe":"Everyday looks","photos":["Pink plaid skirt and black tights","Denim shorts and black canvas sneakers","Black and white stockings with denim shorts"],"vow":"A personal invitation","invitation":"Become SeaMoon’s slave","salute":"I’ll choose your new name.","open":"Open invitation","consent":"18+ only. Both parties must consent and can stop at any time.","heading":"SeaMoon’s invitation","credit":"Your fee can be credited toward an in-person meeting.","unit":"coins","levels":"Tiers","close":"Close invitation","prev":"Previous page","nextPage":"Next page","flip":"Choose a tier or turn the page","readOn":"Read more","pages":[["Standard pup","SeaMoon gives you a name.","Occasional tasks, scored by SeaMoon when you finish.","Fill in your preferences and sign the SeaMoon Sama agreement."],["Personal pup","Everything in Standard pup.","Receive the latest full-length video with audio every week."],["Pup captain","Everything in Personal pup.","Choose a one-on-one training session with Mistress SeaMoon by video or voice call."],["Pup commander","Everything in Pup captain.","Monthly video training.","Intensive 24-hour supervision."],["SeaMoon’s cushion","Everything in Pup commander.","A set of three pre-owned items from SeaMoon.","Priority for trips together."],["Household captain","All the benefits above.","All humiliation audio and videos, including updates."],["SeaMoon’s exclusive in-person slave","Everything in Household captain.","Lifetime updates to all humiliation audio and videos.","One complimentary private in-person training session. Agree on the activities and length in private.","Personal photos and videos of the session to keep permanently for private use.","Lifetime priority for in-person meetings. You can also ask to serve SeaMoon when she travels."]]},"ko":{"next":"아래로 내려 초대장 보기","wardrobe":"오늘의 코디","photos":["핑크 체크 스커트와 검은 스타킹","데님 반바지와 검은 캔버스화","흑백 롱삭스와 데님 반바지"],"vow":"주인님을 모시는 초대","invitation":"씨문의 노예가 되기","salute":"새 이름은 내가 지어 줄게요.","open":"초대장 열기","consent":"만 18세 이상만 참여할 수 있어요. 서로 동의해야 하며 언제든 멈출 수 있어요.","heading":"씨문의 초대장","credit":"가입 비용은 오프라인 만남 비용에서 차감할 수 있어요.","unit":"코인","levels":"등급","close":"초대장 닫기","prev":"이전 페이지","nextPage":"다음 페이지","flip":"등급을 고르거나 좌우로 넘겨 보세요","readOn":"더 읽기","pages":[["일반 강아지","씨문이 이름을 지어 줘요.","가끔 주어지는 과제를 마치면 씨문이 점수를 매겨요.","취향 설문지를 작성하고 씨문 Sama와 주종 관계 동의서에 서명해요."],["전속 강아지","일반 강아지의 모든 혜택을 포함해요.","매주 오디오가 포함된 최신 풀 버전 영상을 받아요."],["전속 강아지 대장","전속 강아지의 모든 혜택을 포함해요.","씨문 주인님과 일대일 영상 통화 또는 음성 통화 중 하나를 골라 조교를 받아요."],["전속 강아지 총대장","전속 강아지 대장의 모든 혜택을 포함해요.","매월 영상 조교를 받아요.","24시간 집중 관리를 받아요."],["씨문의 인간 방석","전속 강아지 총대장의 모든 혜택을 포함해요.","주인님이 쓰던 물건 세 가지를 한 세트로 받아요.","오프라인 여행에 우선 참여할 수 있어요."],["씨문의 가노 대장","위의 모든 혜택을 포함해요.","모든 모욕 오디오와 영상, 이후 업데이트까지 받아요."],["씨문의 오프라인 전속 노예","씨문의 가노 대장 혜택을 모두 포함해요.","모든 모욕 오디오와 영상을 평생 업데이트로 받아요.","오프라인 일대일 조교 1회가 포함돼요. 내용과 시간은 개별 상담으로 정해요.","오프라인 조교 기념 사진과 영상을 개인용으로 영구 보관할 수 있어요.","오프라인 만남 평생 우선권이 있어요. 주인님이 여행하거나 외출할 때 추가로 모실 기회를 신청할 수 있어요."]]},"ja":{"next":"下にスクロールして招待状へ","wardrobe":"いつものコーデ","photos":["ピンクのチェック柄スカートと黒のストッキング","デニムのショートパンツと黒のスニーカー","白黒のロングソックスとデニムのショートパンツ"],"vow":"主従の契り","invitation":"海月の奴隷になる","salute":"新しい名前は、私がつけます。","open":"招待状を開く","consent":"18歳以上限定。双方の同意が必要で、いつでも中止できます。","heading":"海月の招待状","credit":"お支払い分は対面時の料金に充当できます。","unit":"コイン","levels":"ランク","close":"招待状を閉じる","prev":"前のページ","nextPage":"次のページ","flip":"ランクを選ぶか、左右にめくってください","readOn":"続きを読む","pages":[["普通の子犬","海月があなたに名前をつけます。","不定期に出される課題を終えると、海月が採点します。","好みのアンケートに記入し、海月様との主従契約書に署名します。"],["専属の子犬","「普通の子犬」の全特典を含みます。","毎週、音声付きの最新フル動画をお届けします。"],["専属子犬隊長","「専属の子犬」の全特典を含みます。","海月様との一対一の調教を、ビデオ通話または音声通話から選べます。"],["専属子犬大隊長","「専属子犬隊長」の全特典を含みます。","毎月のビデオ調教。","24時間の徹底管理。"],["海月の人間座布団","「専属子犬大隊長」の全特典を含みます。","ご主人様の私物3点セット。","対面での旅行に優先的に参加できます。"],["海月の家奴隊長","上記の全特典を含みます。","すべての辱め音声と動画を、今後の更新分も含めてお届けします。"],["海月の対面専属奴隷","「海月の家奴隊長」の全特典を含みます。","すべての辱め音声と動画を生涯にわたり更新します。","一対一の対面調教を1回プレゼント。内容と時間は個別に相談できます。","対面調教の記念写真と動画は、個人用として永久に保存できます。","対面での面会に生涯優先権があります。ご主人様の旅行や外出時には追加のお仕えを申し込めます。"]]}});
   // Everything in the invitation is local. Browsing a tier only changes the paper.
   function initInvitation(letters) {
-    const scene = find('#invitation'), prints = find('.prints');
+    const scene = find('#invitation');
     const dialog = find('#letterbox'), opener = find('#unseal'), fold = find('.fold');
     const degrees = find('#degrees'), paper = find('.paper');
     const prev = find('.prior'), next = find('.later');
@@ -1292,6 +1403,7 @@ html.reading,html.reading body { overflow:hidden; }
         label.textContent = value;
         b.appendChild(label);
       }
+      b.querySelector('b').appendChild(document.createElement('small'));
       b.addEventListener('click', () => show(index));
       degrees.appendChild(b);
       return b;
@@ -1348,13 +1460,14 @@ html.reading,html.reading body { overflow:hidden; }
       lang = language;
       const copy = letters[lang];
       all('[data-invite]').forEach(el => { el.textContent = copy[el.dataset.invite]; });
-      all('.prints img').forEach((img,i) => { img.alt = copy.photos[i]; });
+      all('img[data-look]').forEach(img => { img.alt = copy.photos[img.dataset.look]; });
       for (const [element,label] of [[prev,copy.prev],[next,copy.nextPage],[fold,copy.close],[degrees,copy.levels]]) {
         element.setAttribute('aria-label',label);
       }
       buttons.forEach((b,i) => {
         const title = copy.pages[i][0];
         b.querySelector('span').textContent = title;
+        b.querySelector('small').textContent = ' ' + copy.unit;
         b.setAttribute('aria-label',title + ' · ' + letters.prices[i] + ' ' + copy.unit);
       });
       show(current,false);
@@ -1448,11 +1561,7 @@ html.reading,html.reading body { overflow:hidden; }
       scene.classList.remove('lit');
     }
     function place(still) {
-      const frameBox = prints.getBoundingClientRect();
       const box = scene.getBoundingClientRect();
-      const p = still ? 1 : clamp((innerHeight-frameBox.top)/(innerHeight*.57));
-      prints.style.setProperty('--spread',p.toFixed(3));
-      prints.style.setProperty('--lift',((1-p)*Math.min(frameBox.height*.11,42)).toFixed(1)+'px');
       if (box.top >= innerHeight || box.bottom <= 0 || document.hidden || dialog.hasAttribute('open') || closet.hasAttribute('open')) {
         stop();
         return;
@@ -1534,10 +1643,16 @@ html.reading,html.reading body { overflow:hidden; }
       '%;width:' + size + 'px;height:' + size + 'px;animation-delay:-' + (i * 3.6 % 17) + 's;animation-duration:' + (7 + i % 8) + 's';
     dust.append(point);
   }
+  const looks = all('img[data-look]');
   let frame = 0;
   function place() {
     frame = 0;
     const still = paused || reduce.matches;
+    for (const img of looks) {
+      const {top,height} = img.parentElement.getBoundingClientRect();
+      const reveal = still ? 1 : Math.max(0,Math.min(1,(innerHeight-top)/Math.min(innerHeight*.58,height)));
+      img.style.setProperty('--approach',(1-reveal).toFixed(3));
+    }
     invitation.place(still);
     const pan = still ? 0 : Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / hero.offsetHeight));
     depth.style.setProperty('--zoom', 1 + .155 * pan);
@@ -1677,7 +1792,7 @@ html.reading,html.reading body { overflow:hidden; }
     }
     if (custom) find('.custom-entry')?.click();
   }
-  all('.enter').forEach(button => {
+  all('[data-open-catalog]').forEach(button => {
     button.addEventListener('click', () => enter(button));
     for (const event of ['focus','pointerenter','pointerdown']) button.addEventListener(event, prepare);
   });
