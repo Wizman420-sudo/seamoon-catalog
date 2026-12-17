@@ -553,25 +553,21 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
   #studio .fan { max-width:92vh; }
 }
 
-/* The album follows normal page scroll. Its short sticky interval is the unfolding distance. */
-#everyday { position:relative; }
-#everyday::after { content:""; display:block; height:min(calc(var(--page) * .74),840px); }
-.still #everyday::after { height:0; }
-@media (prefers-reduced-motion:reduce) { #everyday::after { height:0; } }
-.look-pin {
-  --spread:1; --print-width:min(27vw,calc(var(--page) * .406),462px);
-  position:sticky; top:0; overflow:hidden; isolation:isolate;
+/* Photos unfold in normal document flow, with no extra scroll distance. */
+#everyday {
+  --print-width:min(27vw,calc(var(--page) * .406),462px);
+  position:relative; overflow:hidden; isolation:isolate;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   min-height:var(--page); padding:clamp(16px,3vh,46px) var(--gutter);
   gap:clamp(22px,4.5vh,62px); text-align:center;
   background:radial-gradient(ellipse 52% 46% at 50% 52%,#3d2539,transparent);
 }
-.look-pin .look-copy { padding:0; position:relative; z-index:1; }
-.look-pin .look-copy h2 { margin:.12em auto 0; padding:0; font-size:clamp(38px,min(5.2vw,7.2vh),86px); }
-.look-pin .eyebrow { justify-content:center; font-size:clamp(12px,1vw,15px); }
-.look-pin .eyebrow::after { content:""; height:1px; width:42px; background:linear-gradient(90deg,currentColor,transparent); }
+#everyday .look-copy { padding:0; position:relative; z-index:1; }
+#everyday .look-copy h2 { margin:.12em auto 0; padding:0; font-size:clamp(38px,min(5.2vw,7.2vh),86px); }
+#everyday .eyebrow { justify-content:center; font-size:clamp(12px,1vw,15px); }
+#everyday .eyebrow::after { content:""; height:1px; width:42px; background:linear-gradient(90deg,currentColor,transparent); }
 .album {
-  width:var(--print-width); aspect-ratio:3/4; position:relative;
+  --spread:1; width:var(--print-width); aspect-ratio:3/4; position:relative;
   isolation:isolate; display:grid; place-items:center;
 }
 .album::before,.album::after {
@@ -611,7 +607,6 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
   display:grid; place-items:center; position:relative; width:100%;
   grid-template: minmax(44px,auto) auto / minmax(0,1fr); gap:9px;
 }
-.look-caption > :is(button, p) { grid-area:1 / 1; }
 .look-profiles {
   grid-row:2; display:flex; gap:clamp(8px,2.5vw,14px); max-width:100%; min-width:0;
 }
@@ -651,25 +646,17 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
 .look-caption .lede {
   margin:0; color:#dbccd8; font-size:clamp(14px,1.18vw,18px); max-width:37em; line-height:1.65;
   letter-spacing:.02em; text-wrap:balance; white-space:pre-line;
-  transform:translateY(calc((1 - var(--spread)) * 22px));
 }
-#unfold:not([hidden]) + .lede { opacity:0; pointer-events:none; }
-#unfold:not([hidden]) {
-  display:flex; position:relative; z-index:1; align-items:center; gap:7px;
-  color:#f0d8e6; letter-spacing:.08em; font-size:13px; min-height:44px; padding-inline:12px;
-}
-#unfold svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.45; stroke-linecap:round; stroke-linejoin:round; }
 @media (prefers-reduced-motion:no-preference) {
-  #unfold svg { animation:fall-arrow 2.35s ease-in-out infinite; }
-  html:not(.still) #unfold[hidden] + .lede { transition:opacity .24s ease-out; }
+  html:not(.still) .album .print { will-change:transform; }
 }
 @media (max-aspect-ratio:4/5), (max-width:540px) and (orientation:portrait) {
-  .look-pin {
+  #everyday {
     --print-width:min(44vw,calc(var(--page) * .23),calc((var(--page) - 218px) / 2.84),330px);
     gap:clamp(12px,2.4vh,40px); padding-block:clamp(10px,2.2vh,35px);
     background:radial-gradient(ellipse 80% 43% at 50% 51%,#402538,transparent);
   }
-  .look-pin .look-copy h2 { font-size:clamp(32px,min(10vw,5.65vh),62px); }
+  #everyday .look-copy h2 { font-size:clamp(32px,min(10vw,5.65vh),62px); }
   .album { aspect-ratio:3 / 8.52; }
   .album::before,.album::after { inset:22% -48%; }
   .plaid {
@@ -684,14 +671,12 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
   .look-caption .lede { font-size:clamp(13px,3.55vw,17px); line-height:1.5; }
 }
 @media (max-height:560px) and (orientation:landscape) {
-  .look-pin { --print-width:min(25vw,calc(var(--page) * .39)); gap:2.8vh; padding-block:8px; }
+  #everyday { --print-width:min(25vw,calc(var(--page) * .39)); gap:2.8vh; padding-block:8px; }
   #everyday .eyebrow { display:none; }
-  .look-pin .look-copy h2 { font-size:clamp(25px,8vh,39px); margin:0 auto; }
+  #everyday .look-copy h2 { font-size:clamp(25px,8vh,39px); margin:0 auto; }
   .look-caption { display:flex; align-items:center; justify-content:center; gap:20px; min-height:44px; }
-  #unfold:not([hidden]) + .lede { display:none; }
   .look-profiles { flex-shrink:0; }
   .look-caption .lede { font-size:12px; line-height:1.4; }
-  #unfold:not([hidden]) { gap:1px; font-size:12px; min-height:39px; }
 }
 
 /* Low moon over a dark sea. The portrait and its lights share the source image coordinates. */
@@ -1162,43 +1147,37 @@ html.reading,html.reading body { overflow:hidden; }
     </div>
   </section>
 
-  <section id="everyday" aria-labelledby="everyday-title">
-    <div class="look-pin wrapper">
-      <div class="look-copy">
-        <p class="eyebrow" data-copy="offCamera"></p>
-        <h2 id="everyday-title" tabindex="-1" class="shine" data-invite="wardrobe">日常穿搭</h2>
+  <section id="everyday" class="wrapper" aria-labelledby="everyday-title">
+    <div class="look-copy">
+      <p class="eyebrow" data-copy="offCamera"></p>
+      <h2 id="everyday-title" tabindex="-1" class="shine" data-invite="wardrobe">日常穿搭</h2>
+    </div>
+    <figure class="album" id="daily-looks">
+      <div class="print plaid">
+        <img data-look="0" alt="粉灰格裙与黑色丝袜" width="620" height="827" src="portal-plaid-41f629a3.webp" fetchpriority="low" decoding="async">
+        <span class="autograph" aria-hidden="true" translate="no">SeaMoon</span>
+        <svg class="look-star" aria-hidden="true" viewBox="0 0 60 60"><use href="#star"/></svg>
       </div>
-      <figure class="album" id="daily-looks">
-        <div class="print plaid">
-          <img data-look="0" alt="粉灰格裙与黑色丝袜" width="620" height="827" src="portal-plaid-41f629a3.webp" loading="lazy" decoding="async">
-          <span class="autograph" aria-hidden="true" translate="no">SeaMoon</span>
-          <svg class="look-star" aria-hidden="true" viewBox="0 0 60 60"><use href="#star"/></svg>
-        </div>
-        <div class="print canvas-look">
-          <img data-look="1" alt="牛仔短裤与黑色帆布鞋" width="620" height="827" src="portal-canvas-57302ab6.webp" loading="lazy" decoding="async">
-        </div>
-        <div class="print contrast-look">
-          <img data-look="2" alt="黑白长袜与牛仔短裤" width="620" height="827" src="portal-contrast-28f63d12.webp" loading="lazy" decoding="async">
-        </div>
-      </figure>
-      <div class="look-caption">
-        <button id="unfold" type="button" aria-controls="daily-looks" hidden>
-          <span data-copy="unfold">下滑展开</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6l8 7 8-7m-16 6 8 7 8-7"/></svg>
-        </button>
-        <p class="lede" data-copy="findLooks"></p>
-        <div class="look-profiles">
-          <a class="look-rednote" href="https://xhslink.cn/o/92HBRjKv1UA" rel="external noopener noreferrer" target="_blank">
-            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACxklEQVR42u2XTUhUURTHf2+IUtNRw+8MokjFhW4UrbAQJAkkFEMFNRcKlZVCmxIsg4gRMvrARBcl0RQlJJKQVsLkIjIyMU3TqSiIRM38GM0cnWlanCeD+hBaNLOZ/+aee+577/zuOfe+y1UAHNGpUYABSAP0/F9ZgA6gQhk2mRU1+GsgANdqGkjSqTN3dXDUmAadmnZ3KU3ngpqvJ70ON8sD4AFwO8AGTa+iwEAHvB+CnBNrx43XIGYnpOVDWLDYy/o+BgNmOJAC58thwQqXauFtP4z+gL0J8OkrjE2sAwCgUwRktRLjICEObjfBtAWKsuF4oXP8aSdcboDqs9L38YYrlfB7AcovQIMBHrVBZc2qEvj6wMkiyD64NmhpIeRmiH00X9rFRfH3foC2F+Lr6oH2TrDMQe0dmf3MLDS3g7cXpO6B641w66HGGggLEYD0fWsBig5DSR6EBEkKAY4VQHwsdHbBE5P4XvUIzDKA1Sr2vRYZX1qCeiN8+aYBEOgv7dSMxrllgQA9TExKGt8Nir/eqF2+mxehuxX0frA1FO5eFX/eIWiqg+2RWgDqkTCpBTADvptlTbzpg6gdMPgRhj5rA9j/gM3u7C8uySQcDoiLgeJcDYCIUGnV1blC4z8leGgQZKVLPWN3QUGWNkBZFSRngmUWRsbETs6EnFL1CPLV2IZz89L2Dq79YN8Q7E8Gmw1edsONRgG63/Jvm345huZ/oOUZpO6GkVE4V+ZMHcDj5xC8Bex2aKyRLTVghsR4edbbS54rzoWcDDhjgO7+lZFOl0BkuNgLVo0S2GxwqgompmBbOPyahwetzrJU10F+pizWiFABLj0idqC/1NfPV/qbNsp7DsQPMDIOKYlSEqMzc4ojOtXhOYw8AB4AdwNY3BjfolMviu5Shw6oUC+KuOFyWqFThk1mIAlodlE5LGqsJGXYZP4LgojjQK7PdlUAAAAASUVORK5CYII=" width="26" height="26" alt="">
-            <span data-copy="rednote">我的小红书</span>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg>
-          </a>
-          <a class="look-douyin" href="https://v.douyin.com/EcZOLVcOyJw/" rel="external noopener noreferrer" target="_blank">
-            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC30lEQVR42s2XT0hUURTGf2/UEl3MW1ggxHhJCCFCd1JIDi3aCDVBtAhD2whCgksXyUy7WpRKu6Aco228MKWF1Lx2rXKgWbTRGScIqqn3JjRhzDktZtSZ5jnOX+uDA49777nfd887995zIQMFhAALkEMwI8u5S35YxLlm7YgwqpooZefb5EQ5/iGqXknKFiOdkmh6O2Ozr8Sgt5woVC8glN6SXVjrYunXSvZ3UWvorej+Qby0lexS2whkEfI/LHWO+ggQEfHPPhY6PP9OgIiIkU6J+vZp391R+xz4Cz6tiWjbCZZPnsOgt6C/9gJiXx2be2jFR3tBe2Npme2G7jPQ4QG3G+YXYS3uPHbuDXbsM7p/ENTxA6duPJB4bDRjuhsdDaVpqKSL2NNnhEk6uoWDBnPBGfzeq6ju09CjIBwrU0CHB5YWQHnwag34G5rxatnhrlME6eQm7/d1DxInaD7Aa7bho51u3Og0lSggh3yqoZlx19GKU8IkgUli337nJKwReSkojMCN66A8DLuO7JHbGzCzANMvM996ax0FXB4AwJ+78it3wYxgkmCGFcJ2so4Czvfh0xpRWvbvmBEwIwSJF026SuFy2nq72Q7wNgLAHT7WJQcKBdhJ9OTPvOvVJEGMX867pcB/o0oBa/HMAbSDoQso/Ziz96UBh1MoVqWA+UVskbwIqKlbKFryx/X3weQECtfeL7M3IBx1jlbJBUmHR7xb6wXX6nJ0VdT9e5lrdWlBSNmip5IS+pHYGzT7WgSfDOEp50p3aBwblWXre4GIaHpbAr83ZXhrQ/zbmxJNb+d0fhFRIxLlYrk1hXOH98kjKRnWuogaqWT1xSuiQCBwMHnowy55gK5KqqriA8bVWbGmn4ssr4plWXvhNt6JeG+L4BPBJ+N0VlTSadnHgV4sSxUtBOiin7a83WCzxRxxplkpO/NzESpHsU6TKFpE0VKL9+GL/+JxuiPCOETi0A75H6GAdEqzlkwtAAAAAElFTkSuQmCC" width="26" height="26" alt="Douyin">
-            <span data-copy="douyin">关注我看作品预览</span>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg>
-          </a>
-        </div>
+      <div class="print canvas-look">
+        <img data-look="1" alt="牛仔短裤与黑色帆布鞋" width="620" height="827" src="portal-canvas-57302ab6.webp" fetchpriority="low" decoding="async">
+      </div>
+      <div class="print contrast-look">
+        <img data-look="2" alt="黑白长袜与牛仔短裤" width="620" height="827" src="portal-contrast-28f63d12.webp" fetchpriority="low" decoding="async">
+      </div>
+    </figure>
+    <div class="look-caption">
+      <p class="lede" data-copy="findLooks"></p>
+      <div class="look-profiles">
+        <a class="look-rednote" href="https://xhslink.cn/o/92HBRjKv1UA" rel="external noopener noreferrer" target="_blank">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACxklEQVR42u2XTUhUURTHf2+IUtNRw+8MokjFhW4UrbAQJAkkFEMFNRcKlZVCmxIsg4gRMvrARBcl0RQlJJKQVsLkIjIyMU3TqSiIRM38GM0cnWlanCeD+hBaNLOZ/+aee+577/zuOfe+y1UAHNGpUYABSAP0/F9ZgA6gQhk2mRU1+GsgANdqGkjSqTN3dXDUmAadmnZ3KU3ngpqvJ70ON8sD4AFwO8AGTa+iwEAHvB+CnBNrx43XIGYnpOVDWLDYy/o+BgNmOJAC58thwQqXauFtP4z+gL0J8OkrjE2sAwCgUwRktRLjICEObjfBtAWKsuF4oXP8aSdcboDqs9L38YYrlfB7AcovQIMBHrVBZc2qEvj6wMkiyD64NmhpIeRmiH00X9rFRfH3foC2F+Lr6oH2TrDMQe0dmf3MLDS3g7cXpO6B641w66HGGggLEYD0fWsBig5DSR6EBEkKAY4VQHwsdHbBE5P4XvUIzDKA1Sr2vRYZX1qCeiN8+aYBEOgv7dSMxrllgQA9TExKGt8Nir/eqF2+mxehuxX0frA1FO5eFX/eIWiqg+2RWgDqkTCpBTADvptlTbzpg6gdMPgRhj5rA9j/gM3u7C8uySQcDoiLgeJcDYCIUGnV1blC4z8leGgQZKVLPWN3QUGWNkBZFSRngmUWRsbETs6EnFL1CPLV2IZz89L2Dq79YN8Q7E8Gmw1edsONRgG63/Jvm345huZ/oOUZpO6GkVE4V+ZMHcDj5xC8Bex2aKyRLTVghsR4edbbS54rzoWcDDhjgO7+lZFOl0BkuNgLVo0S2GxwqgompmBbOPyahwetzrJU10F+pizWiFABLj0idqC/1NfPV/qbNsp7DsQPMDIOKYlSEqMzc4ojOtXhOYw8AB4AdwNY3BjfolMviu5Shw6oUC+KuOFyWqFThk1mIAlodlE5LGqsJGXYZP4LgojjQK7PdlUAAAAASUVORK5CYII=" width="26" height="26" alt="">
+          <span data-copy="rednote">我的小红书</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg>
+        </a>
+        <a class="look-douyin" href="https://v.douyin.com/EcZOLVcOyJw/" rel="external noopener noreferrer" target="_blank">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC30lEQVR42s2XT0hUURTGf2/UEl3MW1ggxHhJCCFCd1JIDi3aCDVBtAhD2whCgksXyUy7WpRKu6Aco228MKWF1Lx2rXKgWbTRGScIqqn3JjRhzDktZtSZ5jnOX+uDA49777nfd887995zIQMFhAALkEMwI8u5S35YxLlm7YgwqpooZefb5EQ5/iGqXknKFiOdkmh6O2Ozr8Sgt5woVC8glN6SXVjrYunXSvZ3UWvorej+Qby0lexS2whkEfI/LHWO+ggQEfHPPhY6PP9OgIiIkU6J+vZp391R+xz4Cz6tiWjbCZZPnsOgt6C/9gJiXx2be2jFR3tBe2Npme2G7jPQ4QG3G+YXYS3uPHbuDXbsM7p/ENTxA6duPJB4bDRjuhsdDaVpqKSL2NNnhEk6uoWDBnPBGfzeq6ju09CjIBwrU0CHB5YWQHnwag34G5rxatnhrlME6eQm7/d1DxInaD7Aa7bho51u3Og0lSggh3yqoZlx19GKU8IkgUli337nJKwReSkojMCN66A8DLuO7JHbGzCzANMvM996ax0FXB4AwJ+78it3wYxgkmCGFcJ2so4Czvfh0xpRWvbvmBEwIwSJF026SuFy2nq72Q7wNgLAHT7WJQcKBdhJ9OTPvOvVJEGMX867pcB/o0oBa/HMAbSDoQso/Ziz96UBh1MoVqWA+UVskbwIqKlbKFryx/X3weQECtfeL7M3IBx1jlbJBUmHR7xb6wXX6nJ0VdT9e5lrdWlBSNmip5IS+pHYGzT7WgSfDOEp50p3aBwblWXre4GIaHpbAr83ZXhrQ/zbmxJNb+d0fhFRIxLlYrk1hXOH98kjKRnWuogaqWT1xSuiQCBwMHnowy55gK5KqqriA8bVWbGmn4ssr4plWXvhNt6JeG+L4BPBJ+N0VlTSadnHgV4sSxUtBOiin7a83WCzxRxxplkpO/NzESpHsU6TKFpE0VKL9+GL/+JxuiPCOETi0A75H6GAdEqzlkwtAAAAAElFTkSuQmCC" width="26" height="26" alt="Douyin">
+          <span data-copy="douyin">关注我看作品预览</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg>
+        </a>
       </div>
     </div>
   </section>
@@ -1382,7 +1361,7 @@ html.reading,html.reading body { overflow:hidden; }
       title:'海月 SeaMoon · 原创视频与私人定制', creator:'原创视频 · 私人定制',
       hi:'嗨，我是', name:'海月。', about:'这里收录了我拍的 {videos} 支视频。', personal:'你也可以挑一双鞋，让我为你单独拍一支。',
       enter:'进入目录', more:'了解定制', studio:'私人定制', shoes:'{shoes} 双鞋，', pick:'这次你来选。',
-      seeLooks:'下滑看日常穿搭', offCamera:'镜头之外', unfold:'下滑展开', findLooks:'我在小红书分享穿搭，在抖音发预览。',
+      seeLooks:'下滑看日常穿搭', offCamera:'镜头之外', findLooks:'我在小红书分享穿搭，在抖音发预览。',
       rednote:'我的小红书', douyin:'关注我看作品预览',
       how:'挑好鞋款，写下想看的剧情和时长，\n把定制清单发给我就好。',
       choose:'挑选鞋款', copy:'复制 QQ 号', copied:'已复制 QQ 号', manual:'长按号码即可复制',
@@ -1393,7 +1372,7 @@ html.reading,html.reading body { overflow:hidden; }
       title:'SeaMoon · Original & custom videos', creator:'Original & custom videos',
       hi:'Hi, I’m ', name:'SeaMoon.', about:'Explore the {videos} videos I’ve made so far.', personal:'Or pick a pair of shoes and I’ll film one just for you.',
       enter:'Open catalog', more:'Custom videos', studio:'Custom videos', shoes:'{shoes} pairs.', pick:'Your choice.',
-      seeLooks:'Scroll for everyday looks', offCamera:'Off camera', unfold:'Scroll to unfold', findLooks:'I share outfits on RedNote and video previews on Douyin.',
+      seeLooks:'Scroll for everyday looks', offCamera:'Off camera', findLooks:'I share outfits on RedNote and video previews on Douyin.',
       rednote:'My RedNote', douyin:'Follow for video previews',
       how:'Pick your shoes, describe the scene and length you have in mind, then send me your request.',
       choose:'Choose shoes', copy:'Copy QQ number', copied:'Copied QQ number', manual:'Press and hold the number to copy it.',
@@ -1404,7 +1383,7 @@ html.reading,html.reading body { overflow:hidden; }
       title:'씨문 SeaMoon · 오리지널 영상과 맞춤 제작', creator:'오리지널 영상 · 맞춤 제작',
       hi:'저는 ', name:'씨문이에요.', about:'제가 촬영한 영상 {videos}편을 모아 뒀어요.', personal:'신발을 골라 주시면 원하시는 영상도 따로 찍어 드려요.',
       enter:'작품 보기', more:'맞춤 제작', studio:'맞춤 제작', shoes:'신발 {shoes}켤레,', pick:'직접 골라 보세요.',
-      seeLooks:'아래로 내려 일상 코디 보기', offCamera:'카메라 밖에서', unfold:'아래로 스크롤해 펼치기', findLooks:'샤오홍슈에는 코디를, 더우인에는 영상 미리보기를 올려요.',
+      seeLooks:'아래로 내려 일상 코디 보기', offCamera:'카메라 밖에서', findLooks:'샤오홍슈에는 코디를, 더우인에는 영상 미리보기를 올려요.',
       rednote:'내 샤오홍슈', douyin:'팔로우하고 영상 미리 보기',
       how:'신발을 고르고 원하는 장면과 길이를 적은 뒤 요청서를 보내 주세요.',
       choose:'신발 고르기', copy:'QQ 번호 복사', copied:'복사한 QQ 번호', manual:'번호를 길게 눌러 복사해 주세요.',
@@ -1415,7 +1394,7 @@ html.reading,html.reading body { overflow:hidden; }
       title:'海月 SeaMoon · オリジナル動画とオーダー制作', creator:'オリジナル動画 · オーダー制作',
       hi:'こんにちは、', name:'海月です。', about:'これまでに撮った動画を{videos}本集めました。', personal:'選んだ靴で、あなただけの一本を撮ります。',
       enter:'作品一覧', more:'オーダー', studio:'オーダー制作', shoes:'{shoes}足から、', pick:'好きな一足を。',
-      seeLooks:'下にスクロールして普段のコーデへ', offCamera:'カメラの向こう側', unfold:'下にスクロールして開く', findLooks:'コーデは小紅書で、動画の予告は抖音で紹介しています。',
+      seeLooks:'下にスクロールして普段のコーデへ', offCamera:'カメラの向こう側', findLooks:'コーデは小紅書で、動画の予告は抖音で紹介しています。',
       rednote:'私の小紅書', douyin:'フォローして予告編を見る',
       how:'靴を選び、ご希望のシーンと長さを記入して、依頼内容を私に送ってください。',
       choose:'靴を選ぶ', copy:'QQ番号をコピー', copied:'コピーしたQQ番号', manual:'番号を長押ししてコピーしてください。',
@@ -1716,13 +1695,16 @@ html.reading,html.reading body { overflow:hidden; }
     }
     function stop() {
       running = false;
-      if (rippleFrame) cancelAnimationFrame(rippleFrame);
-      scene.classList.remove('lit');
+      if (rippleFrame) {
+        cancelAnimationFrame(rippleFrame);
+        rippleFrame = 0;
+      }
+      if (scene.classList.contains('lit')) scene.classList.remove('lit');
     }
     function place(still) {
       const box = scene.getBoundingClientRect();
       if (box.top >= innerHeight || box.bottom <= 0 || document.hidden || dialog.hasAttribute('open') || closet.hasAttribute('open')) {
-        stop();
+        if (running || scene.classList.contains('lit')) stop();
         return;
       }
       const a = still ? 1 : clamp((innerHeight-box.top)/Math.min(innerHeight*.83,box.height*.84));
@@ -1770,6 +1752,7 @@ html.reading,html.reading body { overflow:hidden; }
     try { localStorage.setItem(preference, menu.value); } catch {}
     find('#notice').textContent = '';
     render();
+    refresh();
   });
   function notify(text) {
     clearTimeout(noticeTimer);
@@ -1802,46 +1785,47 @@ html.reading,html.reading body { overflow:hidden; }
       '%;width:' + size + 'px;height:' + size + 'px;animation-delay:-' + (i * 3.6 % 17) + 's;animation-duration:' + (7 + i % 8) + 's';
     dust.append(point);
   }
-  const everyday = find('#everyday'), pin = find('.look-pin'), unfold = find('#unfold');
+  const everyday = find('#everyday'), album = find('#daily-looks');
   const closetFrame = find('#preloved .look-frame');
   find('#looks-link').addEventListener('click', () => {
     find('#everyday-title').focus({preventScroll:true});
     everyday.scrollIntoView({block:'start', behavior:paused || reduce.matches ? 'auto' : 'smooth'});
   });
-  unfold.addEventListener('click', () => {
-    const box = everyday.getBoundingClientRect();
-    find('#everyday-title').focus({preventScroll:true});
-    window.scrollBy({top:box.bottom - pin.offsetHeight, behavior:paused || reduce.matches ? 'auto' : 'smooth'});
-  });
-  function spreadLooks(still) {
-    const box = everyday.getBoundingClientRect(), travel = box.height - pin.offsetHeight;
-    const fraction = still || travel < 1 ? 1 : Math.max(0,Math.min(1, .19 - box.top / travel));
-    const open = fraction * fraction * (3 - 2 * fraction);
-    const value = open.toFixed(4);
-    if (pin.style.getPropertyValue('--spread') !== value) {
-      pin.style.setProperty('--spread',value);
-      unfold.hidden = open >= .94;
-    }
-    const frame = closetFrame.getBoundingClientRect();
-    const arrival = still ? 1 : Math.max(0, Math.min(1,(innerHeight-frame.top)/(frame.height*.92)));
-    closetFrame.style.setProperty('--arrival',arrival.toFixed(3));
+  // Update only moving elements. Reading inline values does not require a style flush.
+  function setMotion(element, property, value) {
+    if (element.style.getPropertyValue(property) !== value) element.style.setProperty(property,value);
   }
+  const clamp01 = value => Math.max(0, Math.min(1, value));
   let frame = 0;
   function place() {
     frame = 0;
     const still = paused || reduce.matches;
-    spreadLooks(still);
+    // Measure before changing transforms. The album never holds or redirects the scroll.
+    const viewport = innerHeight;
+    const intro = hero.getBoundingClientRect();
+    const shoes = fan.getBoundingClientRect();
+    const looks = everyday.getBoundingClientRect();
+    const portrait = closetFrame.getBoundingClientRect();
     invitation.place(still);
-    const pan = still ? 0 : Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / hero.offsetHeight));
-    depth.style.setProperty('--zoom', 1 + .155 * pan);
-    depth.style.setProperty('--y', 20 * pan + '%');
-    const spread = still ? 1 : Math.max(0, Math.min(1, (innerHeight - fan.getBoundingClientRect().top) / (innerHeight * .61)));
-    const angle = (1 - (1 - spread) ** 3);
-    fan.style.setProperty('--right', 9 + 70 * angle + '%');
-    fan.style.setProperty('--left', -9 - 70 * angle + '%');
-    fan.style.setProperty('--tiltR', 15 * angle + 'deg');
-    fan.style.setProperty('--tiltL', -15 * angle + 'deg');
-    fan.style.setProperty('--lift', 6 - 10 * angle + '%');
+
+    // Open as the section travels from halfway up the screen to the top.
+    const distance = Math.max(1, Math.min(viewport, looks.height) * .5);
+    const fraction = still ? 1 : clamp01(1 - looks.top / distance);
+    const open = fraction * fraction * (3 - 2 * fraction);
+    setMotion(album, '--spread', open.toFixed(4));
+
+    const arrival = still ? 1 : clamp01((viewport - portrait.top) / (portrait.height * .92));
+    setMotion(closetFrame, '--arrival', arrival.toFixed(3));
+    const pan = still ? 0 : clamp01(-intro.top / intro.height);
+    setMotion(depth, '--zoom', String(1 + .155 * pan));
+    setMotion(depth, '--y', 20 * pan + '%');
+    const spread = still ? 1 : clamp01((viewport - shoes.top) / (viewport * .61));
+    const angle = 1 - (1 - spread) ** 3;
+    setMotion(fan, '--right', 9 + 70 * angle + '%');
+    setMotion(fan, '--left', -9 - 70 * angle + '%');
+    setMotion(fan, '--tiltR', 15 * angle + 'deg');
+    setMotion(fan, '--tiltL', -15 * angle + 'deg');
+    setMotion(fan, '--lift', 6 - 10 * angle + '%');
     if (still) depth.style.translate = 'none';
   }
   function refresh() { if (!frame) frame = requestAnimationFrame(place); }
