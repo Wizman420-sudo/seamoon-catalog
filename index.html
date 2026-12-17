@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#050508">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noimageindex">
-<meta name="description" content="我是海月，原创视频创作者。这里收录了我的原创视频，也可以挑选鞋款，定制你想看的故事。">
+<meta name="description" content="我是海月姐姐，原创视频创作者。这里收录了我的原创视频，也可以挑选鞋款，定制你想看的故事。">
 <link rel="icon" href="seamoon-mark.webp" type="image/webp">
 <link rel="preload" href="portal-noir.webp" as="image" type="image/webp" fetchpriority="high">
-<title>海月 SeaMoon · 原创视频与私人定制</title>
+<title>海月姐姐 SeaMoon · 原创视频与私人定制</title>
 <style>
 :root {
   color-scheme:dark;
@@ -1041,6 +1041,18 @@ html.reading,html.reading body { overflow:hidden; }
   #unseal,#degrees button[aria-pressed=true] { outline:2px solid ButtonText; outline-offset:-3px; }
 }
 
+/* Keep the full Chinese name together, including on narrow portrait screens. */
+.members {display:inline-flex;align-items:center;min-height:40px;white-space:nowrap;color:#f5d8e4}
+[lang=zh-CN] #welcome {font-size:clamp(39px,min(5.1vw,9vh),94px);white-space:nowrap}
+[lang=ja] #welcome {font-size:clamp(26px,3.1vw,64px)}
+@media(max-width:970px){.nav{gap:13px}}
+@media(max-width:759px) and (orientation:portrait), (max-aspect-ratio: 9/10), (max-width:560px) {
+  [lang=zh-CN] #welcome {font-size:min(10.45vw,6.5vh)}
+  [lang=ja] #welcome {font-size:min(6.05vw,4.7vh)}
+}
+@media(max-width:500px){.nav{gap:12px;font-size:12px}.language::before,.patreon .icon{display:none}.language{gap:4px}.brand{font-size:17px;gap:5px}.brand .mark{width:23px}}
+@media(max-width:390px){.nav{gap:9px}.brand .mark,.language .icon:first-child{display:none}.language{padding-right:12px}.brand{font-size:16px}}
+@media(max-width:350px){.nav{gap:7px;font-size:11px}.brand{font-size:14px}}
 </style>
 </head>
 <body>
@@ -1062,6 +1074,7 @@ html.reading,html.reading body { overflow:hidden; }
         </svg>SeaMoon
       </div>
       <div class="nav">
+        <a class="members" rel="noreferrer" href="https://seamoon-moon-album.wizgirl.chatgpt.site/">月光图鉴</a>
         <a class="patreon" href="https://www.patreon.com/cw/seamoonsama" rel="external noreferrer" translate="no">Patreon
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg>
         </a>
@@ -1106,7 +1119,7 @@ html.reading,html.reading body { overflow:hidden; }
     </div>
     <div class="intro">
       <p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 42 19"><path stroke="currentColor" stroke-width=".8" d="M0 9.5H33"/><use href="#star" width="16" height="19" x="26"/></svg><span data-copy="creator">原创视频 · 私人定制</span></p>
-      <h1 id="welcome"><span data-copy="hi">嗨，我是</span><span class="shine" data-copy="name">海月。</span></h1>
+      <h1 id="welcome"><span data-copy="hi">嗨，我是</span><span class="shine" data-copy="name">海月姐姐。</span></h1>
       <p class="lede"><span data-copy="about"></span><span data-copy="personal"></span></p>
       <div class="actions">
         <button id="enter" class="enter" data-open-catalog type="button"><span data-copy="enter">进入目录</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -1261,7 +1274,7 @@ html.reading,html.reading body { overflow:hidden; }
     </div>
     <div class="address">
       <p class="epigraph"><span data-invite="vow">认主</span></p>
-      <h2 id="invitation-title" tabindex="-1" data-invite="invitation">成为海月的奴隶</h2>
+      <h2 id="invitation-title" tabindex="-1" data-invite="invitation">成为海月姐姐的奴隶</h2>
       <p class="salute" data-invite="salute">你的新名字，由我来取。</p>
       <button type="button" id="unseal" aria-controls="letterbox" aria-haspopup="dialog">
         <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 4h24v17H2zM2 4l12 10L26 4M2 21l8-9m16 9-8-9"/><circle cx="14" cy="13" r="2.5"/></svg>
@@ -1360,11 +1373,11 @@ html.reading,html.reading body { overflow:hidden; }
 <div id="notice" role="status" aria-live="polite"></div>
 <script>
 (() => {
-  const release = {"videos":221,"shoes":64,"compact":"catalog-index-d201586331a9d3238e08.bin","version":"f3159db9a92073332585","key":"DxRPi0D8iA20Sjt+ObEtjxuYVKsQ9tNYu5qe+RNX55A=","looks":[["catalog-covers-6121a460abec6be5f89a.bin",79788,13358],["catalog-covers-974f1ab45be72941d574.bin",0,91562],["catalog-covers-641a968c4ed56a9ddddb.bin",90602,15208]]};
+  const release = {"videos":221,"shoes":64,"compact":"catalog-index-147a1e6e163526a41269.bin","version":"ca614c4eb0425c9128b3","key":"DxRPi0D8iA20Sjt+ObEtjxuYVKsQ9tNYu5qe+RNX55A=","looks":[["catalog-covers-6121a460abec6be5f89a.bin",79788,13358],["catalog-covers-974f1ab45be72941d574.bin",0,91562],["catalog-covers-641a968c4ed56a9ddddb.bin",90602,15208]]};
   const words = {
     'zh-CN': {
-      title:'海月 SeaMoon · 原创视频与私人定制', creator:'原创视频 · 私人定制',
-      hi:'嗨，我是', name:'海月。', about:'这里收录了我拍的 {videos} 支视频。', personal:'你也可以挑一双鞋，让我为你单独拍一支。',
+      title:'海月姐姐 SeaMoon · 原创视频与私人定制', creator:'原创视频 · 私人定制',
+      hi:'嗨，我是', name:'海月姐姐。', about:'这里收录了我拍的 {videos} 支视频。', personal:'你也可以挑一双鞋，让我为你单独拍一支。',
       enter:'进入目录', more:'了解定制', studio:'私人定制', shoes:'{shoes} 双鞋，', pick:'这次你来选。',
       seeLooks:'下滑看日常穿搭', offCamera:'镜头之外', findLooks:'我在小红书分享穿搭，在抖音发预览。',
       rednote:'我的小红书', douyin:'关注我看作品预览',
@@ -1396,8 +1409,8 @@ html.reading,html.reading body { overflow:hidden; }
       pause:'효과 일시 정지', play:'효과 재생', opening:'여는 중…', error:'목록을 열 수 없어요. 다시 눌러 주세요.'
     },
     ja: {
-      title:'海月 SeaMoon · オリジナル動画とオーダー制作', creator:'オリジナル動画 · オーダー制作',
-      hi:'こんにちは、', name:'海月です。', about:'これまでに撮った動画を{videos}本集めました。', personal:'選んだ靴で、あなただけの一本を撮ります。',
+      title:'海月お姉さん SeaMoon · オリジナル動画とオーダー制作', creator:'オリジナル動画 · オーダー制作',
+      hi:'こんにちは、', name:'海月お姉さんです。', about:'これまでに撮った動画を{videos}本集めました。', personal:'選んだ靴で、あなただけの一本を撮ります。',
       enter:'作品一覧', more:'オーダー', studio:'オーダー制作', shoes:'{shoes}足から、', pick:'好きな一足を。',
       seeLooks:'下にスクロールして普段のコーデへ', offCamera:'カメラの向こう側', findLooks:'コーデは小紅書で、動画の予告は抖音で紹介しています。',
       rednote:'私の小紅書', douyin:'フォローして予告編を見る',
@@ -1525,7 +1538,7 @@ html.reading,html.reading body { overflow:hidden; }
   closet.addEventListener('keydown',e => {
     if (e.key === 'Escape') { e.preventDefault(); closeCloset(); }
   });
-  const invitation = initInvitation({"prices":[99,188,299,520,888,1314,1999],"zh-CN":{"next":"下滑看认主邀请","wardrobe":"日常穿搭","photos":["粉灰格裙与黑色丝袜","牛仔短裤与黑色帆布鞋","黑白长袜与牛仔短裤","白色绒毯上的黑色丝袜和红底高跟鞋"],"vow":"认主","invitation":"成为海月的奴隶","salute":"你的新名字，由我来取。","open":"开启邀请函","consent":"仅限 18 岁以上，双方自愿，随时可停止。","heading":"认主邀请函","credit":"认主可抵扣线下费用","unit":"金币","levels":"认主等级","close":"收起邀请函","prev":"上一页","nextPage":"下一页","flip":"点选等级或左右翻页","readOn":"继续阅读","pages":[["普通小狗","由海月赐名。","不定期领取任务，完成后由海月打分。","填写喜好表，签署《海月 Sama 认主协议》。"],["专属小狗","包含「普通小狗」的全部权益。","每周领取最新完整版视频，含音频。"],["专属小狗队长","包含「专属小狗」的全部权益。","与海月主人一对一视频调教，或一对一连麦调教，二选一。"],["专属小狗大队长","包含「专属小狗队长」的全部权益。","每月视频调教。","24 小时高强度监管。"],["海月家奴坐垫","包含「专属小狗大队长」的全部权益。","获得主人闲置三件套。","优先参与线下旅游。"],["海月家奴队长","包含以上全部权益。","所有羞辱音频和视频，包含后续更新。"],["海月线下专属奴隶","包含「海月家奴队长」的全部权益。","所有羞辱音频和视频终身更新。","赠送一次线下一对一真人调教，内容和时长可私聊协商。","线下调教专属照片和视频留念，可私人永久保存。","终身享有线下见面优先权。主人旅游或出行时，可申请额外侍奉。"]]},"en":{"next":"Scroll to the invitation","wardrobe":"Everyday looks","photos":["Pink plaid skirt and black tights","Denim shorts and black canvas sneakers","Black and white stockings with denim shorts","Black tights and red-soled heels on a white rug"],"vow":"A personal invitation","invitation":"Become SeaMoon’s slave","salute":"I’ll choose your new name.","open":"Open invitation","consent":"18+ only. Both parties must consent and can stop at any time.","heading":"SeaMoon’s invitation","credit":"Your fee can be credited toward an in-person meeting.","unit":"coins","levels":"Tiers","close":"Close invitation","prev":"Previous page","nextPage":"Next page","flip":"Choose a tier or turn the page","readOn":"Read more","pages":[["Standard pup","SeaMoon gives you a name.","Occasional tasks, scored by SeaMoon when you finish.","Fill in your preferences and sign the SeaMoon Sama agreement."],["Personal pup","Everything in Standard pup.","Receive the latest full-length video with audio every week."],["Pup captain","Everything in Personal pup.","Choose a one-on-one training session with Mistress SeaMoon by video or voice call."],["Pup commander","Everything in Pup captain.","Monthly video training.","Intensive 24-hour supervision."],["SeaMoon’s cushion","Everything in Pup commander.","A set of three pre-owned items from SeaMoon.","Priority for trips together."],["Household captain","All the benefits above.","All humiliation audio and videos, including updates."],["SeaMoon’s exclusive in-person slave","Everything in Household captain.","Lifetime updates to all humiliation audio and videos.","One complimentary private in-person training session. Agree on the activities and length in private.","Personal photos and videos of the session to keep permanently for private use.","Lifetime priority for in-person meetings. You can also ask to serve SeaMoon when she travels."]]},"ko":{"next":"아래로 내려 초대장 보기","wardrobe":"오늘의 코디","photos":["핑크 체크 스커트와 검은 스타킹","데님 반바지와 검은 캔버스화","흑백 롱삭스와 데님 반바지","흰 러그 위의 검은 스타킹과 빨간 밑창의 하이힐"],"vow":"주인님을 모시는 초대","invitation":"씨문의 노예가 되기","salute":"새 이름은 내가 지어 줄게요.","open":"초대장 열기","consent":"만 18세 이상만 참여할 수 있어요. 서로 동의해야 하며 언제든 멈출 수 있어요.","heading":"씨문의 초대장","credit":"가입 비용은 오프라인 만남 비용에서 차감할 수 있어요.","unit":"코인","levels":"등급","close":"초대장 닫기","prev":"이전 페이지","nextPage":"다음 페이지","flip":"등급을 고르거나 좌우로 넘겨 보세요","readOn":"더 읽기","pages":[["일반 강아지","씨문이 이름을 지어 줘요.","가끔 주어지는 과제를 마치면 씨문이 점수를 매겨요.","취향 설문지를 작성하고 씨문 Sama와 주종 관계 동의서에 서명해요."],["전속 강아지","일반 강아지의 모든 혜택을 포함해요.","매주 오디오가 포함된 최신 풀 버전 영상을 받아요."],["전속 강아지 대장","전속 강아지의 모든 혜택을 포함해요.","씨문 주인님과 일대일 영상 통화 또는 음성 통화 중 하나를 골라 조교를 받아요."],["전속 강아지 총대장","전속 강아지 대장의 모든 혜택을 포함해요.","매월 영상 조교를 받아요.","24시간 집중 관리를 받아요."],["씨문의 인간 방석","전속 강아지 총대장의 모든 혜택을 포함해요.","주인님이 쓰던 물건 세 가지를 한 세트로 받아요.","오프라인 여행에 우선 참여할 수 있어요."],["씨문의 가노 대장","위의 모든 혜택을 포함해요.","모든 모욕 오디오와 영상, 이후 업데이트까지 받아요."],["씨문의 오프라인 전속 노예","씨문의 가노 대장 혜택을 모두 포함해요.","모든 모욕 오디오와 영상을 평생 업데이트로 받아요.","오프라인 일대일 조교 1회가 포함돼요. 내용과 시간은 개별 상담으로 정해요.","오프라인 조교 기념 사진과 영상을 개인용으로 영구 보관할 수 있어요.","오프라인 만남 평생 우선권이 있어요. 주인님이 여행하거나 외출할 때 추가로 모실 기회를 신청할 수 있어요."]]},"ja":{"next":"下にスクロールして招待状へ","wardrobe":"いつものコーデ","photos":["ピンクのチェック柄スカートと黒のストッキング","デニムのショートパンツと黒のスニーカー","白黒のロングソックスとデニムのショートパンツ","白いラグの上の黒いストッキングと赤い靴底のハイヒール"],"vow":"主従の契り","invitation":"海月の奴隷になる","salute":"新しい名前は、私がつけます。","open":"招待状を開く","consent":"18歳以上限定。双方の同意が必要で、いつでも中止できます。","heading":"海月の招待状","credit":"お支払い分は対面時の料金に充当できます。","unit":"コイン","levels":"ランク","close":"招待状を閉じる","prev":"前のページ","nextPage":"次のページ","flip":"ランクを選ぶか、左右にめくってください","readOn":"続きを読む","pages":[["普通の子犬","海月があなたに名前をつけます。","不定期に出される課題を終えると、海月が採点します。","好みのアンケートに記入し、海月様との主従契約書に署名します。"],["専属の子犬","「普通の子犬」の全特典を含みます。","毎週、音声付きの最新フル動画をお届けします。"],["専属子犬隊長","「専属の子犬」の全特典を含みます。","海月様との一対一の調教を、ビデオ通話または音声通話から選べます。"],["専属子犬大隊長","「専属子犬隊長」の全特典を含みます。","毎月のビデオ調教。","24時間の徹底管理。"],["海月の人間座布団","「専属子犬大隊長」の全特典を含みます。","ご主人様の私物3点セット。","対面での旅行に優先的に参加できます。"],["海月の家奴隊長","上記の全特典を含みます。","すべての辱め音声と動画を、今後の更新分も含めてお届けします。"],["海月の対面専属奴隷","「海月の家奴隊長」の全特典を含みます。","すべての辱め音声と動画を生涯にわたり更新します。","一対一の対面調教を1回プレゼント。内容と時間は個別に相談できます。","対面調教の記念写真と動画は、個人用として永久に保存できます。","対面での面会に生涯優先権があります。ご主人様の旅行や外出時には追加のお仕えを申し込めます。"]]}});
+  const invitation = initInvitation({"prices":[99,188,299,520,888,1314,1999],"zh-CN":{"next":"下滑看认主邀请","wardrobe":"日常穿搭","photos":["粉灰格裙与黑色丝袜","牛仔短裤与黑色帆布鞋","黑白长袜与牛仔短裤","白色绒毯上的黑色丝袜和红底高跟鞋"],"vow":"认主","invitation":"成为海月姐姐的奴隶","salute":"你的新名字，由我来取。","open":"开启邀请函","consent":"仅限 18 岁以上，双方自愿，随时可停止。","heading":"认主邀请函","credit":"认主可抵扣线下费用","unit":"金币","levels":"认主等级","close":"收起邀请函","prev":"上一页","nextPage":"下一页","flip":"点选等级或左右翻页","readOn":"继续阅读","pages":[["普通小狗","由海月姐姐赐名。","不定期领取任务，完成后由海月姐姐打分。","填写喜好表，签署《海月姐姐 认主协议》。"],["专属小狗","包含「普通小狗」的全部权益。","每周领取最新完整版视频，含音频。"],["专属小狗队长","包含「专属小狗」的全部权益。","与海月姐姐一对一视频调教，或一对一连麦调教，二选一。"],["专属小狗大队长","包含「专属小狗队长」的全部权益。","每月视频调教。","24 小时高强度监管。"],["海月姐姐家奴坐垫","包含「专属小狗大队长」的全部权益。","获得主人闲置三件套。","优先参与线下旅游。"],["海月姐姐家奴队长","包含以上全部权益。","所有羞辱音频和视频，包含后续更新。"],["海月姐姐线下专属奴隶","包含「海月姐姐家奴队长」的全部权益。","所有羞辱音频和视频终身更新。","赠送一次线下一对一真人调教，内容和时长可私聊协商。","线下调教专属照片和视频留念，可私人永久保存。","终身享有线下见面优先权。主人旅游或出行时，可申请额外侍奉。"]]},"en":{"next":"Scroll to the invitation","wardrobe":"Everyday looks","photos":["Pink plaid skirt and black tights","Denim shorts and black canvas sneakers","Black and white stockings with denim shorts","Black tights and red-soled heels on a white rug"],"vow":"A personal invitation","invitation":"Become SeaMoon’s slave","salute":"I’ll choose your new name.","open":"Open invitation","consent":"18+ only. Both parties must consent and can stop at any time.","heading":"SeaMoon’s invitation","credit":"Your fee can be credited toward an in-person meeting.","unit":"coins","levels":"Tiers","close":"Close invitation","prev":"Previous page","nextPage":"Next page","flip":"Choose a tier or turn the page","readOn":"Read more","pages":[["Standard pup","SeaMoon gives you a name.","Occasional tasks, scored by SeaMoon when you finish.","Fill in your preferences and sign the SeaMoon Sama agreement."],["Personal pup","Everything in Standard pup.","Receive the latest full-length video with audio every week."],["Pup captain","Everything in Personal pup.","Choose a one-on-one training session with Mistress SeaMoon by video or voice call."],["Pup commander","Everything in Pup captain.","Monthly video training.","Intensive 24-hour supervision."],["SeaMoon’s cushion","Everything in Pup commander.","A set of three pre-owned items from SeaMoon.","Priority for trips together."],["Household captain","All the benefits above.","All humiliation audio and videos, including updates."],["SeaMoon’s exclusive in-person slave","Everything in Household captain.","Lifetime updates to all humiliation audio and videos.","One complimentary private in-person training session. Agree on the activities and length in private.","Personal photos and videos of the session to keep permanently for private use.","Lifetime priority for in-person meetings. You can also ask to serve SeaMoon when she travels."]]},"ko":{"next":"아래로 내려 초대장 보기","wardrobe":"오늘의 코디","photos":["핑크 체크 스커트와 검은 스타킹","데님 반바지와 검은 캔버스화","흑백 롱삭스와 데님 반바지","흰 러그 위의 검은 스타킹과 빨간 밑창의 하이힐"],"vow":"주인님을 모시는 초대","invitation":"씨문의 노예가 되기","salute":"새 이름은 내가 지어 줄게요.","open":"초대장 열기","consent":"만 18세 이상만 참여할 수 있어요. 서로 동의해야 하며 언제든 멈출 수 있어요.","heading":"씨문의 초대장","credit":"가입 비용은 오프라인 만남 비용에서 차감할 수 있어요.","unit":"코인","levels":"등급","close":"초대장 닫기","prev":"이전 페이지","nextPage":"다음 페이지","flip":"등급을 고르거나 좌우로 넘겨 보세요","readOn":"더 읽기","pages":[["일반 강아지","씨문이 이름을 지어 줘요.","가끔 주어지는 과제를 마치면 씨문이 점수를 매겨요.","취향 설문지를 작성하고 씨문 Sama와 주종 관계 동의서에 서명해요."],["전속 강아지","일반 강아지의 모든 혜택을 포함해요.","매주 오디오가 포함된 최신 풀 버전 영상을 받아요."],["전속 강아지 대장","전속 강아지의 모든 혜택을 포함해요.","씨문 주인님과 일대일 영상 통화 또는 음성 통화 중 하나를 골라 조교를 받아요."],["전속 강아지 총대장","전속 강아지 대장의 모든 혜택을 포함해요.","매월 영상 조교를 받아요.","24시간 집중 관리를 받아요."],["씨문의 인간 방석","전속 강아지 총대장의 모든 혜택을 포함해요.","주인님이 쓰던 물건 세 가지를 한 세트로 받아요.","오프라인 여행에 우선 참여할 수 있어요."],["씨문의 가노 대장","위의 모든 혜택을 포함해요.","모든 모욕 오디오와 영상, 이후 업데이트까지 받아요."],["씨문의 오프라인 전속 노예","씨문의 가노 대장 혜택을 모두 포함해요.","모든 모욕 오디오와 영상을 평생 업데이트로 받아요.","오프라인 일대일 조교 1회가 포함돼요. 내용과 시간은 개별 상담으로 정해요.","오프라인 조교 기념 사진과 영상을 개인용으로 영구 보관할 수 있어요.","오프라인 만남 평생 우선권이 있어요. 주인님이 여행하거나 외출할 때 추가로 모실 기회를 신청할 수 있어요."]]},"ja":{"next":"下にスクロールして招待状へ","wardrobe":"いつものコーデ","photos":["ピンクのチェック柄スカートと黒のストッキング","デニムのショートパンツと黒のスニーカー","白黒のロングソックスとデニムのショートパンツ","白いラグの上の黒いストッキングと赤い靴底のハイヒール"],"vow":"主従の契り","invitation":"海月お姉さんの奴隷になる","salute":"新しい名前は、私がつけます。","open":"招待状を開く","consent":"18歳以上限定。双方の同意が必要で、いつでも中止できます。","heading":"海月お姉さんの招待状","credit":"お支払い分は対面時の料金に充当できます。","unit":"コイン","levels":"ランク","close":"招待状を閉じる","prev":"前のページ","nextPage":"次のページ","flip":"ランクを選ぶか、左右にめくってください","readOn":"続きを読む","pages":[["普通の子犬","海月お姉さんがあなたに名前をつけます。","不定期に出される課題を終えると、海月お姉さんが採点します。","好みのアンケートに記入し、海月お姉さんとの主従契約書に署名します。"],["専属の子犬","「普通の子犬」の全特典を含みます。","毎週、音声付きの最新フル動画をお届けします。"],["専属子犬隊長","「専属の子犬」の全特典を含みます。","海月お姉さんとの一対一の調教を、ビデオ通話または音声通話から選べます。"],["専属子犬大隊長","「専属子犬隊長」の全特典を含みます。","毎月のビデオ調教。","24時間の徹底管理。"],["海月お姉さんの人間座布団","「専属子犬大隊長」の全特典を含みます。","ご主人様の私物3点セット。","対面での旅行に優先的に参加できます。"],["海月お姉さんの家奴隊長","上記の全特典を含みます。","すべての辱め音声と動画を、今後の更新分も含めてお届けします。"],["海月お姉さんの対面専属奴隷","「海月お姉さんの家奴隊長」の全特典を含みます。","すべての辱め音声と動画を生涯にわたり更新します。","一対一の対面調教を1回プレゼント。内容と時間は個別に相談できます。","対面調教の記念写真と動画は、個人用として永久に保存できます。","対面での面会に生涯優先権があります。ご主人様の旅行や外出時には追加のお仕えを申し込めます。"]]}});
   // Everything in the invitation is local. Browsing a tier only changes the paper.
   function initInvitation(letters) {
     const scene = find('#invitation');
@@ -1742,6 +1755,9 @@ html.reading,html.reading body { overflow:hidden; }
   function render() {
     const copy = words[menu.value];
     root.lang = menu.value;
+    const members = find('.members');
+    members.textContent = {'zh-CN':'月光图鉴',en:'Album',ko:'도감',ja:'図鑑'}[menu.value];
+    members.href = members.origin + '/?lang=' + menu.value;
     invitation.translate(menu.value);
     renderCloset(copy);
     document.title = copy.title;
