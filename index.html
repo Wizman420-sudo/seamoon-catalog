@@ -469,6 +469,383 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
   .bar .contacts,.bar .motion { flex:none; }
   .scroll-cue { position:static; transform:none; white-space:normal; min-width:0; text-wrap:balance; }
 }
+/* A portfolio strip between the shoe picker and the invitation. */
+#invite-link {
+  min-height:44px; margin-top:18px; display:inline-flex; align-items:center; justify-content:center;
+  gap:9px; color:#d6bfcb; font-size:13px; letter-spacing:.06em; line-height:1.4;
+}
+#invite-link svg { width:17px; height:17px; stroke:currentColor; stroke-width:1.45; fill:none; }
+#invite-link:hover { color:#fff; }
+.wardrobe {
+  position:relative; isolation:isolate; padding:0 0 clamp(20px,4vw,76px);
+  background:radial-gradient(ellipse 44% 50% at 51% 48%,#3e272945,transparent);
+  overflow:hidden;
+}
+.wardrobe figcaption,.epigraph { display:flex; align-items:center; gap:18px; }
+.wardrobe figcaption {
+  justify-content:center; margin:0 0 clamp(18px,2.5vw,40px);
+  font-size:14px; color:#efcfd8; letter-spacing:.24em;
+}
+.wardrobe figcaption::before,.wardrobe figcaption::after,.epigraph::after,.epigraph::before {
+  content:""; width:62px; height:1px; background:linear-gradient(90deg,transparent,#eabac9a8);
+}
+.wardrobe figcaption::after,.epigraph::after { transform:rotate(180deg); }
+.prints {
+  --spread:1; --lift:0px; width:min(84vw,1080px); margin:auto; display:grid;
+  grid-template-columns:1fr 1.22fr 1fr; gap:clamp(12px,2vw,30px); align-items:center;
+  padding-block:10px; perspective:1400px;
+}
+.prints > div {
+  position:relative; overflow:hidden; border-radius:4px; background:#171216;
+  aspect-ratio:3/4; box-shadow:0 12px 60px #0009; transition:translate .18s ease-out;
+}
+.prints img { display:block; height:100%; width:100%; object-fit:cover; filter:saturate(.84); }
+.prints > :first-child { translate:calc((1 - var(--spread)) * 14%) calc(-9% + var(--lift)); }
+.prints > :nth-child(2) { translate:0 calc(var(--lift) * -.35); z-index:1; }
+.prints > :last-child { translate:calc((var(--spread) - 1) * 14%) calc(9% - var(--lift)); }
+.prints > div::after {
+  content:""; position:absolute; inset:0; box-shadow:0 0 0 1px #ffe8d63d inset; border-radius:inherit;
+  background:linear-gradient(112deg,#ffeeec15,transparent 40%,#1c0d1717);
+}
+/* Low moon over a dark sea. The portrait and its lights share the source image coordinates. */
+#invitation,#letterbox {
+  --ivory:#ffe9ce; --metal:#f1bf9b;
+  --type:"Baskerville","Iowan Old Style","Songti SC","STSong","Hiragino Mincho ProN","Noto Serif CJK SC","Noto Serif CJK JP","AppleMyungjo","Times New Roman",serif;
+}
+#invitation {
+  --xmoon:70%; --horizon:78%; --picture:min(46vw,calc(var(--page) * .607),790px);
+  position:relative; isolation:isolate; display:flex; align-items:center; overflow:hidden;
+  min-height:max(min(93vh,1180px),calc(var(--picture) * 1.53)); background:#050508;
+}
+.night {
+  position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+  background:radial-gradient(ellipse 50% 38% at var(--xmoon) var(--horizon),#6c1c25aa,transparent),
+             radial-gradient(ellipse 53% 54% at var(--xmoon) 51%,#461420 0%,#1a090f 51%,transparent 98%);
+}
+.night::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,#050508,transparent 14%,transparent 80%,#050508 100%),
+             linear-gradient(90deg,#050508a8,transparent 57%);
+}
+.nocturne {
+  position:absolute; top:var(--horizon); left:var(--xmoon); width:var(--picture); aspect-ratio:3/4;
+  transform:translate(-52%,calc(-86% + var(--moon-rise,0%)));
+}
+.halo { position:absolute; inset:-15% -27% 4%; background:radial-gradient(ellipse closest-side at 50% 48%,#ffb59773,#c4383d4f 44%,#9b112421 69%,transparent); }
+.nocturne img {
+  display:block; width:100%; height:100%; position:absolute; inset:0;
+  filter:contrast(1.14) sepia(.2) brightness(1.05);
+  --fade:radial-gradient(ellipse 50% 62% at 52% 46%,#000 20%,#000e 43%,#0008 65%,transparent 93%);
+  -webkit-mask-image:var(--fade),linear-gradient(transparent,#000 10%,#000 80%,transparent 89%);
+  mask-image:var(--fade),linear-gradient(transparent,#000 10%,#000 80%,transparent 89%);
+  -webkit-mask-composite:source-in; mask-composite:intersect;
+}
+.nocturne::after {
+  content:""; position:absolute; inset:0; mix-blend-mode:multiply;
+  background:radial-gradient(ellipse closest-side at 52% 52%,#fff7ed99,#f37a604d 60%,#ce404e12 86%,transparent);
+}
+.orrery { position:absolute; inset:0; width:100%; height:100%; z-index:1; overflow:visible; mix-blend-mode:screen; }
+.lunar-bow { transform-origin:316px 291px; transform:rotate(var(--swing,0deg)); }
+.strike { stroke-dasharray:1; stroke-dashoffset:var(--trace,0); }
+.radiance { filter:blur(8px); opacity:.66; }
+.starlight { color:#ffecd3; transform-origin:331px 361px; }
+.blade-glint { opacity:0; color:#fff4d4; filter:drop-shadow(0 0 6px #ffb361); }
+.moon-fire,.sword-fire {
+  position:absolute; top:19%; left:15.9%; transform:translate(-50%,-50%);
+  width:29%; aspect-ratio:1; mix-blend-mode:screen; z-index:2;
+  background:radial-gradient(ellipse closest-side,#fff7d9 1%,#ffc182a1 8%,#ff63185c 21%,#ec18411c 52%,transparent 95%);
+}
+.sword-fire { top:45.125%; left:55.17%; width:21%; }
+.moon-fire::after,.sword-fire::after { content:""; position:absolute; inset:0; transform:scale(3.9,.013); background:inherit; }
+.tide {
+  position:absolute; inset:var(--horizon) 0 0;
+  background:radial-gradient(ellipse 35% 70% at var(--xmoon) 0%,#a24c32aa,#2a0c16b8 55%,#09060bf2),
+             linear-gradient(#260e15,#050508);
+  mask-image:linear-gradient(0deg,transparent,black 61%,black 94%,transparent);
+  -webkit-mask-image:linear-gradient(0deg,transparent,black 61%,black 94%,transparent);
+}
+.tide canvas { display:block; width:100%; height:100%; }
+.embers { position:absolute; inset:7% 1% 22%; }
+.embers i { position:absolute; border-radius:100%; background:#ffddb5; box-shadow:0 0 6px #ff8140b8; }
+.address {
+  width:48%; max-width:760px; position:relative; padding:90px 0; margin-left:3.2vw;
+  transform:translateY(var(--arrive,0px)); text-shadow:0 2px 24px #0d0506;
+}
+.epigraph { font-size:16px; color:var(--metal); letter-spacing:.34em; }
+.epigraph::after { display:none; }
+.epigraph::before,.epigraph::after { background:linear-gradient(90deg,#eda56e08,#ffc59a); }
+#invitation-title {
+  font-family:var(--type); color:#ffe8d2; font-size:clamp(42px,4.9vw,82px); line-height:1.35;
+  font-weight:600; letter-spacing:.05em; text-wrap:balance; margin:.34em 0 0 -.03em;
+}
+#invitation-title:focus { outline:none; }
+@supports (-webkit-background-clip:text) or (background-clip:text) {
+  #invitation-title {
+    background:linear-gradient(108deg,#f5c197 2%,#fffbf5 33%,#ffdfcc 60%,#f5ae81 91%);
+    -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none;
+  }
+}
+.salute { color:#e5c8c1; line-height:1.65; font-size:clamp(16px,1.32vw,21px); margin-top:18px; letter-spacing:.09em; }
+#unseal {
+  position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center;
+  gap:14px; padding:0 35px; margin-top:clamp(26px,4vh,50px); min-height:56px;
+  background:linear-gradient(110deg,#f1c9a9,#fff3e4 45%,#f2c8aa 95%); color:#381719;
+  font-size:17px; letter-spacing:.055em; font-weight:600; border-radius:50px;
+  box-shadow:0 0 0 1px #fff3db61,0 9px 36px -9px #ff9b6342; transition:transform .35s,box-shadow .35s;
+}
+#unseal svg { width:23px; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.45; fill:none; }
+#unseal span,#unseal svg { position:relative; z-index:1; }
+#unseal circle { fill:#57181a; }
+#unseal::after {
+  content:""; position:absolute; inset:0; background:linear-gradient(105deg,transparent 25%,#fff9 50%,transparent 75%);
+  transform:translateX(-110%); pointer-events:none;
+}
+#unseal:active { transform:scale(.965); }
+.conditions {
+  margin-top:23px; color:#b6a3a4; font-size:13px; line-height:1.68; letter-spacing:.02em; text-wrap:balance;
+}
+:lang(en) .epigraph,:lang(ko) .epigraph { letter-spacing:.09em; }
+:lang(en) .salute,:lang(ko) .salute { letter-spacing:.015em; }
+#invitation-title:lang(en) { font-weight:500; letter-spacing:-.025em; font-size:clamp(42px,5.5vw,87px); line-height:1.03; }
+#invitation-title:lang(ja), #invitation-title:lang(ko) { font-size:clamp(34px,4.05vw,68px); letter-spacing:.025em; }
+@keyframes moonbeam { from { transform:scale(.63); opacity:.6; } to { transform:scale(1.16); opacity:1; } }
+@keyframes deep-glow { from { opacity:.56; } to { opacity:.95; } }
+@keyframes fleck { to { transform:translate(12px,-28px); opacity:.12; } }
+@keyframes glissade { 0%,67% { transform:translateX(-115%); } 93%,100% { transform:translateX(115%); } }
+@keyframes arrow-drop { 0%,100% { translate:0 -2px; } 50% { translate:0 3px; } }
+@keyframes along-blade {
+  0% { opacity:0; transform:none; }
+  7%,25% { opacity:1; }
+  36%,100% { opacity:0; transform:translate(17px,295px); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.still) #invite-link svg { animation:arrow-drop 2s ease-in-out infinite; }
+  .lit .starlight { animation:moonbeam 2.8s ease-in-out infinite alternate; }
+  .lit .blade-glint { animation:along-blade 5.8s cubic-bezier(.54,.02,.29,1) infinite; }
+  .lit .moon-fire,.lit .sword-fire { animation:deep-glow 2s ease-in-out infinite alternate; }
+  .lit .embers i { animation:fleck 5s infinite alternate ease-in-out; }
+  .lit #unseal::after { animation:glissade 6.4s cubic-bezier(.22,.67,.36,.94) infinite; }
+}
+@media (hover:hover) {
+  #unseal:hover { transform:translateY(-3px); box-shadow:0 0 0 1px #fff2dbaa,0 10px 36px -5px #fb946251; }
+  .prints img { transition:scale 1.1s cubic-bezier(.22,.7,.25,1); }
+  .prints > div:hover img { scale:1.04; }
+}
+@media(max-width:1050px) {
+  .address { margin-left:0; }
+  #invitation-title { font-size:4.9vw; }
+  .prints { width:88vw; }
+  .epigraph { font-size:14px; gap:10px; }
+  .salute { margin-top:12px; }
+  #unseal { font-size:16px; min-height:52px; padding-inline:27px; }
+}
+@media (max-width:759px) and (orientation:portrait), (max-aspect-ratio:9/10), (max-width:560px) {
+  #studio { padding-bottom:50px; }
+  #invite-link { margin-top:14px; }
+  .wardrobe figcaption { font-size:12px; }
+  .prints { width:97%; gap:1.55vw; grid-template-columns:1fr 1.25fr 1fr; }
+  .prints > div { border-radius:2px; }
+  #invitation {
+    --xmoon:50%; --picture:min(90vw,calc(var(--page) * .51),542px);
+    --horizon:calc(var(--picture) * 1.21); min-height:auto;
+    flex-direction:column; padding:calc(var(--horizon) + clamp(44px,8vh,80px)) var(--gutter) clamp(32px,5.5vh,80px);
+  }
+  .night::after { background:linear-gradient(#050508,transparent 11%,transparent calc(var(--horizon) - 8px),#050508 95%); }
+  .night { background:radial-gradient(ellipse 76% 38% at 50% calc(var(--horizon) * .53),#5a1c24,#230d12 67%,transparent); }
+  .tide { height:calc(var(--picture) * .51); }
+  .address { padding:0; width:100%; text-align:center; }
+  .epigraph { justify-content:center; gap:15px; font-size:14px; }
+  .epigraph::after { display:block; }
+  #invitation-title { margin-top:13px; font-size:clamp(32px,9.3vw,60px); }
+  #invitation-title:lang(ja),#invitation-title:lang(ko) { font-size:clamp(26px,7.9vw,51px); }
+  #invitation-title:lang(en) { font-size:clamp(32px,9.2vw,62px); }
+  .salute { font-size:15px; }
+  #unseal { min-height:50px; margin-top:26px; }
+  .conditions { font-size:12px; margin:18px auto 0; max-width:30em; }
+}
+@media(max-width:560px) and (max-height:750px) {
+  #invitation {
+    --picture:min(89vw,calc(var(--page) * .445)); padding-block:calc(var(--horizon) + 32px) 30px;
+  }
+  #invitation-title { margin-top:9px; }
+  .salute { margin-top:6px; }
+  #unseal { margin-top:17px; min-height:46px; }
+  .conditions { margin-top:13px; }
+}
+@media(min-width:561px) and (max-height:540px) and (orientation:landscape) {
+  #invitation { --picture:min(40vw,59vh); min-height:94vh; }
+  .address { padding-block:38px; }
+  #invitation-title:lang(en) { font-size:5.4vw; }
+  #invitation-title:lang(ja), #invitation-title:lang(ko) { font-size:4.25vw; }
+  #unseal { margin-top:18px; min-height:44px; font-size:14px; }
+  .conditions { margin-top:15px; font-size:12px; }
+}
+.still .prints > div,.still .prints img,.still #unseal { transition:none; }
+
+/* A single sheet of stationery. Use the same seven buttons as an index on narrow screens. */
+html.reading,html.reading body { overflow:hidden; }
+#letterbox {
+  --rim:clamp(18px,3.2vw,38px);
+  margin:auto; position:fixed; inset:0; z-index:10; width:min(930px,94vw);
+  max-width:none; max-height:none; padding:0; color:#fff4e7; background:#180d11;
+  border:1px solid #f2c29e4a; border-radius:25px; overflow:hidden; box-shadow:0 36px 144px #000c;
+}
+#letterbox:not([open]) { display:none; }
+#letterbox::backdrop { background:#080407cf; -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); }
+.folio {
+  display:flex; flex-direction:column; max-height:93vh; max-height:min(93dvh,940px);
+  padding:var(--rim) var(--rim) 0; background:radial-gradient(ellipse 84% 104% at 93% 0%,#64223088,transparent),
+  linear-gradient(118deg,#26141a,#140d11 38%,#1e1016);
+}
+.folio-head { position:relative; flex:none; padding-right:52px; margin-bottom:24px; }
+#letter-title { font:600 clamp(26px,3vw,34px)/1.27 var(--type); margin:0; letter-spacing:.08em; }
+#letter-title:lang(en) { letter-spacing:.01em; }
+#credit { font-size:14px; line-height:1.55; color:var(--metal); margin-top:7px; }
+.fold,.folio-nav button {
+  display:grid; place-items:center; width:44px; height:44px; flex-shrink:0;
+  font-size:22px; color:#ffebd9; border-radius:50%; border:1px solid #efcdb039;
+}
+.fold { position:absolute; right:0; top:-4px; }
+.fold svg { width:21px; height:21px; }
+.folio-grid { display:grid; grid-template-columns:minmax(260px, .92fr) minmax(0,1.4fr); gap:var(--rim); min-height:0; }
+#degrees { display:grid; grid-template-rows:repeat(7,minmax(52px,1fr)); min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+#degrees button {
+  display:grid; grid-template-columns:32px 1fr auto; align-items:center; gap:7px; position:relative;
+  border-bottom:1px solid #f1cfc21f; padding:11px 13px; font-size:15px; text-align:left;
+  line-height:1.35; color:#d1c0bd; transition:background .25s, color .25s;
+}
+#degrees button:last-child { border-bottom-color:transparent; }
+#degrees i { font:16px/1 var(--type); text-align:center; color:#d1a98c; }
+#degrees b { font-size:15px; font-weight:500; font-variant-numeric:tabular-nums; }
+#degrees button[aria-pressed=true] {
+  color:var(--ivory); background:linear-gradient(94deg,#f5b68b25,#ffc99e09);
+  box-shadow:inset 2px 0 #f9cfad;
+}
+#degrees button[aria-pressed=true] i,#degrees button[aria-pressed=true] b { color:#ffdaac; }
+#degrees button:focus-visible,.paper:focus-visible { outline-color:#f0a579; outline-offset:-3px; }
+.paper-shell {
+  position:relative; isolation:isolate; display:flex; min-height:0; height:clamp(400px,62vh,506px); max-height:100%;
+  perspective:1000px; padding:14px 0; border-radius:5px; color:#3a211f;
+  background:radial-gradient(ellipse 90% 86% at 34% 30%,#fff9ec,#f9edda 59%,#e9d2b7 115%);
+  box-shadow:0 12px 35px #0703055c,0 0 0 1px #fff5e980 inset,0 0 24px #9c673d20 inset;
+}
+.paper {
+  position:relative; overflow-y:auto; overscroll-behavior:contain; width:100%;
+  display:flex; flex-direction:column; padding:clamp(13px,1.35vw,24px) clamp(27px,3vw,40px);
+  touch-action:pan-y pinch-zoom; scroll-behavior:auto;
+  scrollbar-width:thin; scrollbar-color:#96533666 transparent;
+}
+.paper > * { flex-shrink:0; }
+.paper-shell::after {
+  content:""; position:absolute; inset:9px; border:1px solid #9d653e57; pointer-events:none;
+  outline:1px solid #9d653e36; outline-offset:3px;
+}
+.paper-shell::before {
+  content:""; position:absolute; pointer-events:none; inset:0; z-index:-1;
+  background:repeating-radial-gradient(ellipse 69% 55% at 95% 120%,transparent 0 4px,#9a5c391f 4.5px 5px);
+  -webkit-mask-image:radial-gradient(ellipse 63% 46% at 94% 104%,black,transparent);
+  mask-image:radial-gradient(ellipse 63% 46% at 94% 104%,black,transparent);
+}
+.folio-top { display:flex; align-items:flex-start; justify-content:space-between; height:50px; }
+.wax { width:71px; transform:rotate(-12deg) translate(5px,-9px); filter:drop-shadow(1px 4px 2px #6b2b1b55); }
+.folio-no {
+  font:italic 16px/1.5 var(--type); letter-spacing:.1em; color:#86543c;
+  display:flex; align-items:center; gap:12px;
+}
+.folio-no::after { content:""; width:52px; height:1px; background:#9e795a77; }
+#degree-title {
+  margin:7px 0 0; font:600 clamp(25px,2.66vw,34px)/1.28 var(--type);
+  letter-spacing:.05em; padding-right:26px; text-wrap:balance;
+}
+#degree-title:lang(en) { letter-spacing:0; }
+.rate { font-size:14px; color:#8d352a; display:flex; align-items:baseline; gap:6px; margin-top:5px; }
+.rate b { font:500 30px/1.15 var(--type); font-variant-numeric:lining-nums; }
+.benefits ul { padding:16px 0 0; border-top:1px solid #9d653e52; margin:16px 0 0; list-style:none; }
+.benefits li { padding-left:17px; position:relative; font-size:15px; line-height:1.65; }
+.benefits li + li { margin-top:8px; }
+.benefits li::before { content:""; width:5px; height:5px; background:#9f5737; position:absolute; top:.68em; left:2px; transform:rotate(45deg); }
+.signed { text-align:right; font:italic 27px/1.2 "Snell Roundhand","Apple Chancery","Baskerville",cursive; color:#74352a; margin:auto 4px 0; padding-top:18px; }
+.folio-nav { flex:none; display:flex; align-items:center; justify-content:flex-end; gap:20px; padding-block:20px; }
+.folio-nav span { color:#dac4be; line-height:1.45; font-size:13px; text-align:center; text-wrap:balance; }
+.prior svg { transform:rotate(180deg); }
+.folio-nav button { font-size:19px; }
+#read-on:not([hidden]) {
+  display:inline-flex; align-items:center; width:auto; gap:7px; font-size:15px; color:var(--ivory);
+  padding-inline:11px; border:0; border-radius:7px;
+}
+#read-on span { color:inherit; }
+#read-on[hidden] { display:none; }
+.folio-nav button:active,.fold:active { background:#f4c3a326; }
+@keyframes reveal-letter { from { opacity:0; transform:translateY(24px) scale(.97); } to { opacity:1; transform:none; } }
+@keyframes read-letter { from { opacity:.18; transform:rotateY(var(--turn,14deg)) translateX(var(--leaf,15px)); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.still) #letterbox[open] { animation:reveal-letter .45s cubic-bezier(.2,.75,.22,1); }
+  html:not(.still) #letterbox[open] .paper { animation:read-letter .5s cubic-bezier(.16,.68,.19,1); }
+}
+@media (hover:hover) {
+  .fold:hover,.folio-nav button:hover,#degrees button:hover { background-color:#f0b18e17; color:#fff4dd; }
+}
+@media (max-width:800px), (max-height:625px) {
+  #letterbox { --rim:clamp(12px,3.8vw,24px); width:min(96vw,560px); border-radius:20px; }
+  .folio { max-height:94vh; max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .folio-head { padding:4px 49px 0 4px; margin-bottom:11px; }
+  #letter-title { font-size:24px; letter-spacing:.04em; }
+  #credit { margin-top:4px; font-size:13px; }
+  .fold { top:1px; }
+  .folio-grid { display:flex; flex-direction:column; gap:14px; }
+  #degrees { grid-template-columns:repeat(7,minmax(0,1fr)); grid-template-rows:1fr; flex:none; }
+  #degrees button {
+    display:flex; flex-direction:column; gap:6px; justify-content:center; text-align:center;
+    min-height:57px; border:none; border-bottom:1px solid #efc4a82b; padding:5px 0;
+  }
+  #degrees span { display:none; }
+  #degrees b { font-size:clamp(12px,3.5vw,15px); }
+  #degrees i { font-size:13px; }
+  #degrees button[aria-pressed=true] { box-shadow:inset 0 -2px #ffd5ab; background:linear-gradient(0deg,#eea87429,transparent); }
+  .paper-shell { height:clamp(360px,55vh,480px); }
+  .paper { padding:10px 24px; }
+  .folio-top { height:42px; }
+  .wax { width:60px; }
+  #degree-title { font-size:24px; margin-top:6px; }
+  .rate b { font-size:27px; }
+  .benefits li { font-size:14.5px; }
+  .benefits li + li { margin-top:6px; }
+  .benefits ul { margin-top:13px; padding-top:13px; }
+  .signed { padding-top:17px; font-size:24px; }
+  .folio-nav { padding:14px 0; justify-content:space-between; gap:8px; }
+  .folio-nav span { font-size:12px; }
+}
+@media (max-width:360px) {
+  .folio-nav { padding-block:8px; }
+  .paper { padding:7px 21px; }
+  #degree-title { font-size:21px; }
+  #letter-title { font-size:21px; }
+  .benefits li { padding-left:13px; font-size:14px; }
+}
+@media (max-height:490px) {
+  #letterbox { --rim:12px; }
+  .folio { max-height:96vh; max-height:96dvh; }
+  .folio-head { display:flex; align-items:center; flex-wrap:wrap; gap:0 12px; min-height:38px; padding-block:0; margin:0 0 3px; }
+  #letter-title { font-size:19px; }
+  #credit { font-size:11px; margin-top:0; }
+  .fold { top:-6px; }
+  .folio-grid { gap:6px; }
+  #degrees button { min-height:41px; gap:2px; padding:3px 0; }
+  #degrees i { font-size:11px; }
+  .folio-nav { padding:3px 0; }
+  .folio-nav button { height:36px; width:40px; }
+  .folio-top { float:right; height:0; }
+  #degree-title { font-size:19px; margin:0; padding-right:66px; }
+  .folio-no { display:none; }
+  .wax { width:49px; }
+  .rate b { font-size:21px; }
+  .benefits li { font-size:14px; line-height:1.5; }
+}
+@media (forced-colors:active) {
+  #invitation-title { color:CanvasText; }
+  #unseal,#degrees button[aria-pressed=true] { outline:2px solid ButtonText; outline-offset:-3px; }
+}
+
 </style>
 </head>
 <body>
@@ -573,8 +950,139 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
         <button id="choose" class="enter" type="button"><span data-copy="choose">挑选鞋款</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         <button type="button" id="show-closet" aria-haspopup="dialog" aria-controls="closet"><svg class="icon" aria-hidden="true"><use href="#carry"/></svg><span data-copy="closet">我的闲置</span></button>
       </div>
+      <button type="button" id="invite-link" aria-controls="invitation">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7.5 12 15l8-7.5M8 16l4 3.5 4-3.5"/></svg>
+        <span data-invite="next">下滑看认主邀请</span>
+      </button>
     </div>
   </section>
+
+  <figure class="wardrobe">
+    <figcaption><span data-invite="wardrobe">日常穿搭</span></figcaption>
+    <div class="prints">
+      <div><img alt="粉灰格裙与黑色丝袜" width="620" height="827" src="portal-plaid-41f629a3.webp" loading="lazy" decoding="async"></div>
+      <div><img alt="牛仔短裤与黑色帆布鞋" width="620" height="827" src="portal-canvas-57302ab6.webp" loading="lazy" decoding="async"></div>
+      <div><img alt="黑白长袜与牛仔短裤" width="620" height="827" src="portal-contrast-28f63d12.webp" loading="lazy" decoding="async"></div>
+    </div>
+  </figure>
+
+  <section id="invitation" class="wrapper" aria-labelledby="invitation-title">
+    <div class="night" aria-hidden="true">
+      <div class="nocturne">
+        <div class="halo"></div>
+        <img width="900" height="1201" src="portal-nocturne-50c89820.webp" decoding="async" loading="lazy" alt="">
+        <svg class="orrery" viewBox="0 0 600 800" fill="none">
+          <defs>
+            <linearGradient id="gold-rim" x1="0" y1=".08" x2=".76" y2=".88">
+              <stop stop-color="#ffd7b3" stop-opacity="0"/><stop offset=".16" stop-color="#ffb991" stop-opacity=".5"/>
+              <stop offset=".27" stop-color="#fff0da"/><stop offset=".55" stop-color="#ff9e80" stop-opacity=".42"/>
+              <stop offset=".77" stop-color="#ffc69f" stop-opacity=".65"/><stop offset="1" stop-color="#ffd9cd" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="edge-light" x1="0" y1=".16" x2=".26" y2="1">
+              <stop stop-color="#ffefc7" stop-opacity="0"/><stop offset=".42" stop-color="white"/>
+              <stop offset=".52" stop-color="white"/><stop offset="1" stop-color="#ffba92" stop-opacity="0"/>
+            </linearGradient>
+            <path id="lunar-arc" pathLength="1" d="M248 532A250 250 0 1 1 386 530"/>
+            <path id="blade" d="M331 361 348 656"/>
+          </defs>
+          <g class="lunar-bow" stroke="url(#gold-rim)">
+            <use href="#lunar-arc" stroke-width="12" class="radiance"/>
+            <use href="#lunar-arc" stroke-width="1.25" class="strike"/>
+            <circle cx="316" cy="291" r="266" opacity=".67" stroke-width=".75"/>
+            <path d="M55 146a294 294 0 0 0 27 328M566 131a295 295 0 0 1 28 263" opacity=".65"/>
+            <circle cx="316" cy="291" r="277" stroke-dasharray="1 8" opacity=".6" stroke-width="2"/>
+            <path d="m95 176-5-20-18-6 19-4 5-19 5 20 18 5-19 5Z" fill="#ffdcba" stroke="none"/>
+            <g fill="#ffdab7" stroke="none">
+              <circle cx="177" cy="83" r="3.3"/><circle cx="59" cy="360" r="2.5"/>
+              <circle cx="567" cy="204" r="4.6"/><circle cx="506" cy="478" r="2.5"/>
+            </g>
+            <circle cx="567" cy="204" r="10.5"/>
+          </g>
+          <g class="twin-rays" stroke="url(#edge-light)">
+            <use href="#blade" stroke-width="10" class="radiance"/>
+            <use href="#blade" stroke-width="1.6"/>
+          </g>
+          <g class="starlight">
+            <path d="M271 361h120" stroke="#ffe2cb" stroke-width=".7"/>
+            <use href="#star" x="311" y="341" width="40" height="40"/>
+          </g>
+          <g class="blade-glint">
+            <path d="M313 361h36" stroke="#fff4e6" stroke-width=".9"/>
+            <use href="#star" x="321" y="351" width="20" height="20"/>
+          </g>
+        </svg>
+        <div class="moon-fire"></div>
+        <div class="sword-fire"></div>
+      </div>
+      <div class="tide"><canvas width="2" height="2"></canvas></div>
+      <div class="embers"></div>
+    </div>
+    <div class="address">
+      <p class="epigraph"><span data-invite="vow">认主</span></p>
+      <h2 id="invitation-title" tabindex="-1" data-invite="invitation">成为海月的奴隶</h2>
+      <p class="salute" data-invite="salute">你的新名字，由我来取。</p>
+      <button type="button" id="unseal" aria-controls="letterbox" aria-haspopup="dialog">
+        <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 4h24v17H2zM2 4l12 10L26 4M2 21l8-9m16 9-8-9"/><circle cx="14" cy="13" r="2.5"/></svg>
+        <span data-invite="open">开启邀请函</span>
+      </button>
+      <p class="conditions" data-invite="consent"></p>
+    </div>
+  </section>
+
+  <dialog id="letterbox" aria-labelledby="letter-title" aria-describedby="credit">
+    <div class="folio">
+      <div class="folio-head">
+        <h2 id="letter-title" data-invite="heading"></h2>
+        <p id="credit" data-invite="credit"></p>
+        <button class="fold" type="button" autofocus>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <div class="folio-grid">
+        <div id="degrees" role="group"></div>
+        <div class="paper-shell">
+          <article class="paper" aria-labelledby="degree-title" tabindex="0">
+            <div class="folio-top">
+              <span class="folio-no" aria-hidden="true"></span>
+              <svg class="wax" viewBox="0 0 96 96" aria-hidden="true">
+                <defs>
+                  <linearGradient id="wax-colour" x1=".1" y1=".08" x2=".7" y2=".96">
+                    <stop stop-color="#9e362d"/><stop offset=".17" stop-color="#fe9d81"/><stop offset=".24" stop-color="#9e1f23"/>
+                    <stop offset=".6" stop-color="#590411"/><stop offset=".76" stop-color="#bd4540"/><stop offset=".94" stop-color="#5b070c"/>
+                  </linearGradient>
+                  <radialGradient id="wax-inset" cx=".5" cy=".8" r=".82">
+                    <stop stop-color="#be4141"/><stop offset=".87" stop-color="#7b0f1c"/><stop offset="1" stop-color="#420511"/>
+                  </radialGradient>
+                </defs>
+                <path fill="url(#wax-colour)" d="M39 5Q52 0 63 7C76 8 86 18 90 31Q97 39 92 55C94 64 83 82 71 85Q57 96 45 92C29 92 20 85 16 80Q3 72 5 57C-2 41 7 22 20 16Q24 6 39 5Z"/>
+                <circle cx="48" cy="48" r="36" fill="url(#wax-inset)" stroke="#630a14" stroke-width="2"/>
+                <g stroke="#f8c299" fill="none"><circle cx="48" cy="48" r="34" opacity=".72"/><circle cx="48" cy="48" r="30" stroke-dasharray="1 3"/></g>
+                <g fill="#ffdbad" transform="translate(24 24) scale(1.2) rotate(10 20 20)">
+                  <path d="M24 3A17.5 17.5 0 1 0 37 25C27 37 11 30 12 16 12 10 17 5 24 3Z"/>
+                  <use href="#star" width="21" height="21" x="17" y="4"/>
+                </g>
+              </svg>
+            </div>
+            <div class="benefits" aria-live="polite" aria-atomic="true">
+              <h3 id="degree-title"></h3>
+              <p class="rate"><b></b> <span data-invite="unit"></span></p>
+              <ul></ul>
+            </div>
+            <p class="signed" translate="no">SeaMoon</p>
+          </article>
+        </div>
+      </div>
+      <div class="folio-nav">
+        <button type="button" class="prior"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <span data-invite="flip"></span>
+        <button type="button" id="read-on" hidden>
+          <span data-invite="readOn"></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+        </button>
+        <button type="button" class="later"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </dialog>
 </main>
 <footer class="wrapper"><b translate="no">© SeaMoon</b><span data-copy="copyright"></span></footer>
 <dialog id="closet" aria-labelledby="closet-title" aria-describedby="closet-statement">
@@ -741,6 +1249,7 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
     if (typeof closet.close === 'function') closet.close();
     else closet.removeAttribute('open');
     root.classList.remove('closet-open');
+    refresh();
     find('.closet-toast').textContent = '';
     closetButton.focus({preventScroll:true});
   }
@@ -752,6 +1261,7 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
       find('.closet-close').focus({preventScroll:true});
     }
     find('.closet-body').scrollTop = 0;
+    refresh();
   });
   find('.closet-close').addEventListener('click', closeCloset);
   closet.addEventListener('click',e => { if (e.target === closet) closeCloset(); });
@@ -761,9 +1271,223 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
   });
   find('.scroll-cue').addEventListener('click',() => find('#more').click());
 
+  const invitation = initInvitation({"prices":[99,188,299,520,888,1314,1999],"zh-CN":{"next":"下滑看认主邀请","wardrobe":"日常穿搭","photos":["粉灰格裙与黑色丝袜","牛仔短裤与黑色帆布鞋","黑白长袜与牛仔短裤"],"vow":"认主","invitation":"成为海月的奴隶","salute":"你的新名字，由我来取。","open":"开启邀请函","consent":"仅限 18 岁以上，双方自愿，随时可停止。","heading":"认主邀请函","credit":"认主可抵扣线下费用","unit":"金币","levels":"认主等级","close":"收起邀请函","prev":"上一页","nextPage":"下一页","flip":"点选等级或左右翻页","readOn":"继续阅读","pages":[["小狗认主","由海月赐名。","不定期领取任务，完成后由海月打分。","填写喜好表，签署《海月 Sama 认主协议》。"],["专属小狗","包含「小狗认主」的全部权益。","每周领取最新完整版视频，含音频。"],["专属小狗队长","包含「专属小狗」的全部权益。","与海月主人一对一视频调教，或一对一连麦调教，二选一。"],["专属小狗大队长","包含「专属小狗队长」的全部权益。","每月视频调教。","24 小时高强度监管。"],["海月家奴坐垫","包含「专属小狗大队长」的全部权益。","获得主人闲置三件套。","优先参与线下旅游。"],["海月家奴队长","包含以上全部权益。","所有羞辱音频和视频，包含后续更新。"],["海月线下专属奴隶","包含「海月家奴队长」的全部权益。","所有羞辱音频和视频终身更新。","赠送一次线下一对一真人调教，内容和时长可私聊协商。","线下调教专属照片和视频留念，可私人永久保存。","终身享有线下见面优先权。主人旅游或出行时，可申请额外侍奉。"]]},"en":{"next":"Scroll to the invitation","wardrobe":"Everyday looks","photos":["Pink plaid skirt and black tights","Denim shorts and black canvas sneakers","Black and white stockings with denim shorts"],"vow":"A personal invitation","invitation":"Become SeaMoon’s slave","salute":"I’ll choose your new name.","open":"Open invitation","consent":"18+ only. Both parties must consent and can stop at any time.","heading":"SeaMoon’s invitation","credit":"Your fee can be credited toward an in-person meeting.","unit":"coins","levels":"Tiers","close":"Close invitation","prev":"Previous page","nextPage":"Next page","flip":"Choose a tier or turn the page","readOn":"Read more","pages":[["Pup","SeaMoon gives you a name.","Occasional tasks, scored by SeaMoon when you finish.","Fill in your preferences and sign the SeaMoon Sama agreement."],["Personal pup","Everything in Pup.","Receive the latest full-length video with audio every week."],["Pup captain","Everything in Personal pup.","Choose a one-on-one training session with Mistress SeaMoon by video or voice call."],["Pup commander","Everything in Pup captain.","Monthly video training.","Intensive 24-hour supervision."],["SeaMoon’s cushion","Everything in Pup commander.","A set of three pre-owned items from SeaMoon.","Priority for trips together."],["Household captain","All the benefits above.","All humiliation audio and videos, including updates."],["SeaMoon’s exclusive in-person slave","Everything in Household captain.","Lifetime updates to all humiliation audio and videos.","One complimentary private in-person training session. Agree on the activities and length in private.","Personal photos and videos of the session to keep permanently for private use.","Lifetime priority for in-person meetings. You can also ask to serve SeaMoon when she travels."]]},"ko":{"next":"아래로 내려 초대장 보기","wardrobe":"오늘의 코디","photos":["핑크 체크 스커트와 검은 스타킹","데님 반바지와 검은 캔버스화","흑백 롱삭스와 데님 반바지"],"vow":"주인님을 모시는 초대","invitation":"씨문의 노예가 되기","salute":"새 이름은 내가 지어 줄게요.","open":"초대장 열기","consent":"만 18세 이상만 참여할 수 있어요. 서로 동의해야 하며 언제든 멈출 수 있어요.","heading":"씨문의 초대장","credit":"가입 비용은 오프라인 만남 비용에서 차감할 수 있어요.","unit":"코인","levels":"등급","close":"초대장 닫기","prev":"이전 페이지","nextPage":"다음 페이지","flip":"등급을 고르거나 좌우로 넘겨 보세요","readOn":"더 읽기","pages":[["강아지 입문","씨문이 이름을 지어 줘요.","가끔 주어지는 과제를 마치면 씨문이 점수를 매겨요.","취향 설문지를 작성하고 씨문 Sama와 주종 관계 동의서에 서명해요."],["전속 강아지","강아지 입문의 모든 혜택을 포함해요.","매주 오디오가 포함된 최신 풀 버전 영상을 받아요."],["전속 강아지 대장","전속 강아지의 모든 혜택을 포함해요.","씨문 주인님과 일대일 영상 통화 또는 음성 통화 중 하나를 골라 조교를 받아요."],["전속 강아지 총대장","전속 강아지 대장의 모든 혜택을 포함해요.","매월 영상 조교를 받아요.","24시간 집중 관리를 받아요."],["씨문의 인간 방석","전속 강아지 총대장의 모든 혜택을 포함해요.","주인님이 쓰던 물건 세 가지를 한 세트로 받아요.","오프라인 여행에 우선 참여할 수 있어요."],["씨문의 가노 대장","위의 모든 혜택을 포함해요.","모든 모욕 오디오와 영상, 이후 업데이트까지 받아요."],["씨문의 오프라인 전속 노예","씨문의 가노 대장 혜택을 모두 포함해요.","모든 모욕 오디오와 영상을 평생 업데이트로 받아요.","오프라인 일대일 조교 1회가 포함돼요. 내용과 시간은 개별 상담으로 정해요.","오프라인 조교 기념 사진과 영상을 개인용으로 영구 보관할 수 있어요.","오프라인 만남 평생 우선권이 있어요. 주인님이 여행하거나 외출할 때 추가로 모실 기회를 신청할 수 있어요."]]},"ja":{"next":"下にスクロールして招待状へ","wardrobe":"いつものコーデ","photos":["ピンクのチェック柄スカートと黒のストッキング","デニムのショートパンツと黒のスニーカー","白黒のロングソックスとデニムのショートパンツ"],"vow":"主従の契り","invitation":"海月の奴隷になる","salute":"新しい名前は、私がつけます。","open":"招待状を開く","consent":"18歳以上限定。双方の同意が必要で、いつでも中止できます。","heading":"海月の招待状","credit":"お支払い分は対面時の料金に充当できます。","unit":"コイン","levels":"ランク","close":"招待状を閉じる","prev":"前のページ","nextPage":"次のページ","flip":"ランクを選ぶか、左右にめくってください","readOn":"続きを読む","pages":[["子犬の契り","海月があなたに名前をつけます。","不定期に出される課題を終えると、海月が採点します。","好みのアンケートに記入し、海月様との主従契約書に署名します。"],["専属の子犬","「子犬の契り」の全特典を含みます。","毎週、音声付きの最新フル動画をお届けします。"],["専属子犬隊長","「専属の子犬」の全特典を含みます。","海月様との一対一の調教を、ビデオ通話または音声通話から選べます。"],["専属子犬大隊長","「専属子犬隊長」の全特典を含みます。","毎月のビデオ調教。","24時間の徹底管理。"],["海月の人間座布団","「専属子犬大隊長」の全特典を含みます。","ご主人様の私物3点セット。","対面での旅行に優先的に参加できます。"],["海月の家奴隊長","上記の全特典を含みます。","すべての辱め音声と動画を、今後の更新分も含めてお届けします。"],["海月の対面専属奴隷","「海月の家奴隊長」の全特典を含みます。","すべての辱め音声と動画を生涯にわたり更新します。","一対一の対面調教を1回プレゼント。内容と時間は個別に相談できます。","対面調教の記念写真と動画は、個人用として永久に保存できます。","対面での面会に生涯優先権があります。ご主人様の旅行や外出時には追加のお仕えを申し込めます。"]]}});
+  // Everything in the invitation is local. Browsing a tier only changes the paper.
+  function initInvitation(letters) {
+    const scene = find('#invitation'), prints = find('.prints');
+    const dialog = find('#letterbox'), opener = find('#unseal'), fold = find('.fold');
+    const degrees = find('#degrees'), paper = find('.paper');
+    const prev = find('.prior'), next = find('.later');
+    const readOn = find('#read-on'), flipHint = find('[data-invite=flip]');
+    const count = letters.prices.length;
+    const numerals = ['I','II','III','IV','V','VI','VII'];
+    const serial = n => String(n).padStart(2, '0');
+    let current = 0, lang, touch;
+    const buttons = letters.prices.map((price, index) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-controls', 'degree-title');
+      for (const [tag,value] of [['i',numerals[index]],['span',''],['b',price]]) {
+        const label = document.createElement(tag);
+        label.textContent = value;
+        b.appendChild(label);
+      }
+      b.addEventListener('click', () => show(index));
+      degrees.appendChild(b);
+      return b;
+    });
+    // If a long page needs a vertical scroll, don't let its last lines go unnoticed.
+    function hint() {
+      if (!dialog.hasAttribute('open')) return;
+      const lastLine = paper.querySelector('.benefits');
+      const more = lastLine.offsetTop + lastLine.offsetHeight > paper.scrollTop + paper.clientHeight + 1;
+      readOn.hidden = !more;
+      flipHint.hidden = more;
+    }
+    readOn.addEventListener('click',() => {
+      paper.focus({preventScroll:true});
+      paper.scrollBy({top:Math.max(48,paper.clientHeight-42),behavior:paused || reduce.matches ? 'auto' : 'smooth'});
+    });
+    paper.addEventListener('scroll',hint,{passive:true});
+    window.addEventListener('resize',hint);
+    function show(newIndex, animate = true) {
+      const id = (newIndex + count) % count;
+      const direction = newIndex > current ? 1 : -1;
+      const turn = animate && id !== current && !paused && !reduce.matches && dialog.open;
+      current = id;
+      const [heading, ...perks] = letters[lang].pages[id];
+      buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(i === id)));
+      find('.folio-no').textContent = serial(id+1) + ' / ' + serial(count);
+      find('#degree-title').textContent = heading;
+      find('.rate b').textContent = letters.prices[id];
+      const list = find('.benefits ul');
+      list.replaceChildren(...perks.map(perk => {
+        const li = document.createElement('li');
+        li.textContent = perk;
+        return li;
+      }));
+      paper.scrollTop = 0;
+      hint();
+      if (turn && paper.animate) {
+        paper.getAnimations().forEach(animation => animation.cancel());
+        paper.animate([
+          {opacity:.37,transform:'translateX('+ direction*14 +'px) rotateY('+ direction*10 +'deg)'},
+          {opacity:1,transform:'none'}
+        ], {duration:390,easing:'cubic-bezier(.16,.71,.19,1)'});
+      }
+      if (degrees.scrollHeight > degrees.clientHeight) {
+        const top = buttons[id].getBoundingClientRect().top - degrees.getBoundingClientRect().top;
+        if (top < 0) degrees.scrollTop += top;
+        else if (top + buttons[id].offsetHeight > degrees.clientHeight) {
+          degrees.scrollTop += top + buttons[id].offsetHeight - degrees.clientHeight;
+        }
+      }
+    }
+    function translate(language) {
+      if (lang === language) return;
+      lang = language;
+      const copy = letters[lang];
+      all('[data-invite]').forEach(el => { el.textContent = copy[el.dataset.invite]; });
+      all('.prints img').forEach((img,i) => { img.alt = copy.photos[i]; });
+      for (const [element,label] of [[prev,copy.prev],[next,copy.nextPage],[fold,copy.close],[degrees,copy.levels]]) {
+        element.setAttribute('aria-label',label);
+      }
+      buttons.forEach((b,i) => {
+        const title = copy.pages[i][0];
+        b.querySelector('span').textContent = title;
+        b.setAttribute('aria-label',title + ' · ' + letters.prices[i] + ' ' + copy.unit);
+      });
+      show(current,false);
+    }
+    find('#invite-link').addEventListener('click', () => {
+      find('#invitation-title').focus({preventScroll:true});
+      const top = scene.getBoundingClientRect().top;
+      // Read the layout position, independent of any pending reveal transform.
+      const address = find('.address');
+      const end = top + address.offsetTop + find('.conditions').offsetTop + find('.conditions').offsetHeight + 22;
+      window.scrollBy({top:Math.max(top, end - innerHeight),behavior:paused || reduce.matches ? 'auto' : 'smooth'});
+    });
+    function closeInvitation() {
+      if (!dialog.hasAttribute('open')) return;
+      if (dialog.close) dialog.close();
+      else dialog.removeAttribute('open');
+      root.classList.remove('reading');
+      opener.focus({preventScroll:true});
+      refresh();
+    }
+    opener.addEventListener('click', () => {
+      root.classList.add('reading');
+      if (dialog.showModal) dialog.showModal();
+      else { dialog.setAttribute('open',''); fold.focus({preventScroll:true}); }
+      show(current,false);
+      refresh();
+    });
+    fold.addEventListener('click',closeInvitation);
+    dialog.addEventListener('cancel', event => { event.preventDefault(); closeInvitation(); });
+    dialog.addEventListener('click', event => { if (event.target === dialog) closeInvitation(); });
+    dialog.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      if (event.key === 'Escape') { event.preventDefault(); closeInvitation(); return; }
+      const byKey = {ArrowLeft:current-1, ArrowRight:current+1};
+      if (degrees.contains(event.target)) Object.assign(byKey,{ArrowUp:current-1, ArrowDown:current+1, Home:0, End:count-1});
+      if (!Number.isInteger(byKey[event.key])) return;
+      event.preventDefault();
+      show(byKey[event.key]);
+      if (degrees.contains(event.target)) buttons[current].focus({preventScroll:true});
+    });
+    prev.addEventListener('click', () => show(current-1));
+    next.addEventListener('click', () => show(current+1));
+    paper.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+    paper.addEventListener('touchcancel', () => { touch = null; }, {passive:true});
+    paper.addEventListener('touchend', e => {
+      if (!touch || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touch.clientX, dy = e.changedTouches[0].clientY - touch.clientY;
+      touch = null;
+      if (Math.abs(dx) > Math.max(45,Math.abs(dy)*1.55)) show(current + (dx < 0 ? 1 : -1));
+    }, {passive:true});
+
+    // The horizon reflects the rising light in perspective. Keep the effect asleep offscreen.
+    const sea = find('.tide canvas');
+    const clamp = n => Math.max(0, Math.min(1,n));
+    let water, width, height, light, rippleFrame, last = 0, running = false;
+    let seed = 1349;
+    function random() { seed = (Math.imul(seed,1664525) + 1013904223) >>> 0; return seed/4294967296; }
+    const ripples = Array.from({length:1100}, () => [random(),random() ** 1.7,random()*6.283,random()]);
+    for (let i=0;i<54;i++) {
+      const fleck=document.createElement('i'), size=random()*1.9+.6;
+      fleck.style.cssText='top:' + random()*100 + '%;left:' + random()*100 + '%;width:' + size + 'px;height:' + size +
+        'px;opacity:' + (.38+random()*.58) + ';animation-delay:-' + random()*12 + 's;animation-duration:'+(5+random()*8)+'s';
+      find('.embers').appendChild(fleck);
+    }
+    function draw(time) {
+      water.clearRect(0,0,width,height);
+      for (const [u,v,phase,noise] of ripples) {
+        const y = v * height, depth = .09 + v;
+        const x = light + (u-.5) * Math.min(width,height*5) * (.41 + depth * 1.15);
+        const theta = time * (.82 + noise*.94) + phase;
+        const crest = Math.sin(theta + 5*v);
+        const gap = (x-light)/(height*.26 + v*height*.65);
+        const strength = Math.exp(-gap*gap) * (.18 + .76*noise);
+        water.fillStyle = noise > .7 ? '#ffe6c8' : '#ff9967';
+        water.globalAlpha = (.078 + strength*.8) * (.55 + .45*crest) * (1-v);
+        const w = (2+depth*13)*(.22+noise);
+        const left = x + depth*5*Math.cos(theta), top = y + depth*2*crest;
+        water.beginPath();
+        water.ellipse(left,top,w,.26+depth*.91,crest*.05,0,Math.PI*2);
+        water.fill();
+      }
+    }
+    function ripple(now) {
+      if (!running) return;
+      if (now-last >= 40) { last = now; draw(now/1000); }
+      rippleFrame = requestAnimationFrame(ripple);
+    }
+    function stop() {
+      running = false;
+      if (rippleFrame) cancelAnimationFrame(rippleFrame);
+      scene.classList.remove('lit');
+    }
+    function place(still) {
+      const frameBox = prints.getBoundingClientRect();
+      const box = scene.getBoundingClientRect();
+      const p = still ? 1 : clamp((innerHeight-frameBox.top)/(innerHeight*.57));
+      prints.style.setProperty('--spread',p.toFixed(3));
+      prints.style.setProperty('--lift',((1-p)*Math.min(frameBox.height*.11,42)).toFixed(1)+'px');
+      if (box.top >= innerHeight || box.bottom <= 0 || document.hidden || dialog.hasAttribute('open') || closet.hasAttribute('open')) {
+        stop();
+        return;
+      }
+      const a = still ? 1 : clamp((innerHeight-box.top)/Math.min(innerHeight*.83,box.height*.84));
+      const step = (1-a)**2;
+      scene.style.setProperty('--moon-rise', (step*13).toFixed(2)+'%');
+      scene.style.setProperty('--trace', step.toFixed(3));
+      scene.style.setProperty('--swing',(-step*30).toFixed(2)+'deg');
+      scene.style.setProperty('--arrive',(step*54).toFixed(2)+'px');
+      scene.classList.toggle('lit',!still);
+      if (water === undefined) water = sea.getContext('2d');
+      if (!water) return;
+      const rect = sea.getBoundingClientRect(), fire = find('.sword-fire').getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      light = fire.left + fire.width/2 - rect.left;
+      const ratio = Math.min(2,devicePixelRatio||1,2200/rect.width);
+      if (width !== rect.width || height !== rect.height || sea.width !== Math.round(rect.width*ratio)) {
+        width = rect.width; height = rect.height;
+        sea.width = Math.round(width*ratio); sea.height = Math.round(height*ratio);
+        water.setTransform(ratio,0,0,ratio,0,0);
+        water.globalCompositeOperation = 'lighter';
+      }
+      if (still) { stop(); draw(1.5); }
+      else if (!running) { running = true; rippleFrame = requestAnimationFrame(ripple); }
+    }
+    document.addEventListener('visibilitychange',refresh);
+    return {translate, place, stop};
+  }
+
+
   function render() {
     const copy = words[menu.value];
     root.lang = menu.value;
+    invitation.translate(menu.value);
     renderCloset(copy);
     document.title = copy.title;
     motion.setAttribute('aria-label', copy[paused ? 'play' : 'pause']);
@@ -814,6 +1538,7 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
   function place() {
     frame = 0;
     const still = paused || reduce.matches;
+    invitation.place(still);
     const pan = still ? 0 : Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / hero.offsetHeight));
     depth.style.setProperty('--zoom', 1 + .155 * pan);
     depth.style.setProperty('--y', 20 * pan + '%');
@@ -845,8 +1570,8 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
   find('#more').addEventListener('click', () => {
     find('#custom-title').focus({preventScroll:true});
     // Keep both actions above the home indicator on shorter phones.
-    const bottom = find('.shoe-actions').getBoundingClientRect().bottom;
-    const distance = Math.max(studio.getBoundingClientRect().top, bottom + 38 - innerHeight);
+    const bottom = find('#invite-link').getBoundingClientRect().bottom;
+    const distance = Math.max(studio.getBoundingClientRect().top, bottom + 14 - innerHeight);
     window.scrollTo({top:window.scrollY + distance, behavior:paused || reduce.matches ? 'auto' : 'smooth'});
   });
 
@@ -925,6 +1650,7 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
     const address = new URL(location.href);
     if (custom) address.hash = '';
     cancelAnimationFrame(frame);
+    invitation.stop();
     observer?.disconnect();
     reduce.removeEventListener?.('change',refresh);
     lookUrls.forEach(url => URL.revokeObjectURL(url));
