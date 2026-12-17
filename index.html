@@ -2,819 +2,650 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#09090a">
+<meta name="theme-color" content="#050508">
 <meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex,noimageindex">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="description" content="我是海月，原创视频创作者。这里收录了我的原创视频，也可以挑选鞋款，定制你想看的故事。">
 <link rel="icon" href="seamoon-mark.webp" type="image/webp">
 <link rel="preload" href="portal-noir.webp" as="image" type="image/webp" fetchpriority="high">
-<title>海月目录</title>
+<title>海月 SeaMoon · 原创视频与私人定制</title>
 <style>
 :root {
-  color-scheme: dark;
-  --art: url("portal-noir.webp");
-  --ink: #09090a;
-  --paper: #e6e1da;
-  --muted: #c4beb8;
-  --screen: 100vh;
-  background: var(--ink); color: var(--paper);
-  font-family: Georgia, "Songti SC", STSong, "Noto Serif CJK SC", "Yu Mincho", Batang, serif;
+  color-scheme:dark;
+  --black:#050508;
+  --silver:#c4c3cf;
+  --accent:#fec9df;
+  --gutter:max(6vw, (100vw - 1440px) / 2);
+  --page:100vh;
+  background:var(--black); color:#f8f8fa;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+  -webkit-font-smoothing:antialiased;
 }
-@supports (height: 100dvh) { :root { --screen: 100dvh; } }
-* { box-sizing: border-box; }
-body, figure, h1, h2, p, form { margin: 0; }
-button, input, select { font: inherit; color: inherit; }
-button, select { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 2px solid #f1ece4; outline-offset: 3px; }
-.shell {
-  --height: var(--visible-height, var(--screen));
-  height: var(--height); min-height: var(--height); overflow-y: auto;
-  display: flex; flex-direction: column;
-  background: var(--ink);
+@supports (height:100svh) { :root { --page:100svh; } }
+* { box-sizing:border-box; }
+body, h1, h2, p, figure { margin:0; }
+a, button, select { color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+button, select { appearance:none; -webkit-appearance:none; font:inherit; cursor:pointer; padding:0; border:0; background:none; }
+button:disabled { cursor:progress; }
+:focus-visible { outline:2px solid #ffcce0; outline-offset:5px; }
+svg { display:block; flex-shrink:0; }
+.symbols { position:absolute; width:0; height:0; overflow:hidden; }
+.icon { width:1em; height:1em; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+.wrapper { padding-left:max(var(--gutter),env(safe-area-inset-left)); padding-right:max(var(--gutter),env(safe-area-inset-right)); }
+.hero {
+  position:relative; isolation:isolate; display:flex; flex-direction:column; overflow:hidden;
+  min-height:var(--page); background:radial-gradient(ellipse 75% 100% at 85% 43%, #241d2b 0%,#0d0b12 62%,transparent 88%);
 }
-.masthead {
-  display: flex; align-items: center; justify-content: space-between; flex: none;
-  min-height: clamp(44px, 9.55vw, 66px);
-  padding: env(safe-area-inset-top, 0px) max(5.8%, env(safe-area-inset-right, 0px)) 0 max(7.1%, env(safe-area-inset-left, 0px));
-  background: #09090a;
+header, .bar, .brand, .nav, .language, .patreon, .actions, .enter, .more, .contacts, .copy, footer {
+  display:flex; align-items:center;
 }
-/* The supplied design provides the wordmark, portrait and silver ornaments in one image. */
-.brand {
-  display: block; width: clamp(121px, 34.44vw, 201px); aspect-ratio: 324 / 76;
-  background: var(--art) 10.6969% .7519% / 290.4321% 2200% no-repeat;
-  mix-blend-mode: lighten;
-}
-.language { position: relative; display: flex; align-items: center; }
-.language::after {
-  content: ""; position: absolute; right: 1px; top: calc(50% - 5px);
-  width: 7px; height: 7px; border: solid #dedbd6; border-width: 0 1.3px 1.3px 0;
-  transform: rotate(45deg); pointer-events: none;
-}
-select {
-  appearance: none; -webkit-appearance: none; border: 0; border-radius: 2px;
-  min-height: 44px; padding: 0 18px 0 5px; max-width: 9em;
-  font-size: clamp(15px, 3.7vw, 19px); text-align: right; text-align-last: right;
-  background: transparent; cursor: pointer;
-}
-option { color: var(--paper); background: var(--ink); }
-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
-.scene {
-  position: relative; flex: 0 1 auto; overflow: hidden; min-height: clamp(168px, 44vw, 320px);
-  height: min(88.7354vw, calc(var(--height) * .53));
-  background: #101011;
-}
-.portrait {
-  position: absolute; top: 0; left: 0; width: 100%;
-  aspect-ratio: 941 / 835;
-  background: var(--art) 50% 10.6332% / 100% 200.2395% no-repeat;
-}
+header, .bar, footer { justify-content:space-between; }
+header { position:relative; z-index:2; padding-top:max(18px,env(safe-area-inset-top)); padding-bottom:18px; }
+.brand { gap:10px; font-weight:650; font-size:23px; line-height:1; letter-spacing:-.045em; }
+.mark { width:32px; height:32px; }
+.nav { gap:24px; font-size:14px; font-weight:500; color:#f2f0f5; }
+.patreon { gap:6px; min-height:44px; }
+.patreon .icon { font-size:15px; }
+.language { position:relative; gap:6px; min-height:44px; padding-right:19px; }
+.language:focus-within { outline:2px solid #ffcce0; outline-offset:2px; border-radius:4px; }
+.language::before { content:""; height:15px; width:1px; background:#ffffff40; margin-right:17px; }
+.language svg { font-size:18px; pointer-events:none; }
+.language .chevron { position:absolute; width:14px; right:0; }
+select { position:absolute; inset:0; width:100%; height:100%; opacity:0; font-size:16px; }
+option { background:var(--black); }
+.scene { position:absolute; z-index:-1; pointer-events:none; inset:0; overflow:hidden; }
 .scene::after {
-  content: ""; pointer-events: none; position: absolute; inset: auto 0 -1px;
-  height: min(13vw, 74px); background: linear-gradient(transparent, #111112);
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(0deg,#050508,transparent 21%,transparent 85%,#0505086b),
+             linear-gradient(90deg,#050508 2%,#050508a6 25%,transparent 54%);
 }
-.details {
-  position: relative; isolation: isolate; flex: 1 0 auto; display: flex; flex-direction: column;
-  justify-content: space-between; gap: clamp(9px, 1.5vh, 16px); min-width: 0;
-  padding: 0 0 max(6px, env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(180deg, #111112, #141314 40%, #09090a 83%);
+.moon {
+  position:absolute; width:min(69vw,calc(var(--page) * 1.22),1250px);
+  aspect-ratio:941/820; top:50%; left:calc(50% + min(24vw,386px)); transform:translate(-50%,-50%);
 }
-.details::before {
-  content: ""; pointer-events: none; position: absolute; z-index: -1; inset: 0;
-  background: var(--art) 95.0556% 65.8888% / 712.8788% 777.6744% no-repeat;
-  opacity: .27; mask-image: linear-gradient(transparent, black 18%, black 56%, transparent 96%);
+.depth { position:absolute; inset:0; transform:translate3d(var(--x,0px),var(--y,0px),0) scale(var(--zoom,1)); }
+.sky { position:absolute; inset:-10%; background:radial-gradient(ellipse closest-side, #423244 14%,#342539 58%,transparent 95%); }
+.portrait {
+  position:absolute; inset:0; background:url(portal-noir.webp) 50% 12.7% / 100% auto no-repeat;
+  -webkit-mask-image:radial-gradient(ellipse 50% 55% at 51% 48%,black 47%,#000e 63%,transparent 96%);
+  mask-image:radial-gradient(ellipse 50% 55% at 51% 48%,black 47%,#000e 63%,transparent 96%);
+  filter:contrast(1.06) brightness(1.18);
 }
-.intro, .private { text-align: center; }
-.intro { padding-inline: 5%; }
-.moon-rule {
-  width: min(72%, 340px); aspect-ratio: 615 / 59; margin: 0 auto;
-  background: var(--art) 50% 95.7223% / 153.0081% 2833.8983% no-repeat;
-  mix-blend-mode: lighten;
+.veil { position:absolute; inset:0; background:linear-gradient(115deg,#c495ff12,transparent 42%,#ff99c00c 58%,transparent 72%); mix-blend-mode:screen; }
+.eclipse { position:absolute; inset:0; left:var(--orbit-shift,11%); width:100%; height:100%; overflow:visible; mix-blend-mode:screen; }
+.aurora { filter:blur(22px); opacity:.4; }
+.fringe { filter:blur(4px); opacity:.75; }
+.glint { position:absolute; width:9%; aspect-ratio:1; transform:translate(-50%,-50%); mix-blend-mode:screen; }
+.glint::before, .glint::after {
+  content:""; position:absolute; inset:0; background:radial-gradient(ellipse closest-side,#fff 0%,#f8d9f9ad 5%,#ee9fce40 23%,transparent 90%);
 }
-h1 {
-  font-weight: 500; font-size: clamp(30px, 8.6vw, 54px); line-height: 1.15;
-  letter-spacing: .22em; text-indent: .22em; text-wrap: balance;
-  text-shadow: 0 1px 7px #000;
+.glint::after { transform:scaleX(2.8) scaleY(.055); }
+.glint svg { width:100%; height:100%; }
+.glint.limb { left:calc(15% + var(--orbit-shift,11%)); top:19.8%; }
+.glint.jewel { left:65%; top:42.9%; width:3.1%; }
+.dust { position:absolute; inset:0; }
+.dust i { position:absolute; width:2px; height:2px; border-radius:100%; background:#ffe6f9; box-shadow:0 0 4px #ffa2dd; }
+.intro { flex:1; display:flex; flex-direction:column; justify-content:center; margin-left:3.2vw; padding:5.2vh 0 6vh; }
+.eyebrow { display:flex; align-items:center; gap:12px; font-size:16px; font-weight:500; letter-spacing:.16em; color:#f2ccdc; }
+h1, h2 {
+  font-weight:650; letter-spacing:-.055em; line-height:1.14; margin:.26em 0 0 -.045em;
+  font-size:clamp(58px,min(6.4vw,10.6vh),114px);
 }
-.subtitle { margin-top: .30em; font-size: clamp(13px, 3.28vw, 17px); line-height: 1.45; letter-spacing: .12em; color: var(--muted); }
-.access {
-  width: min(100%, 570px); margin-inline: auto;
-  padding-inline: max(7.15%, env(safe-area-inset-left, 0px)) max(7.15%, env(safe-area-inset-right, 0px));
+h1 span, h2 span, .lede span { display:block; }
+.shine {
+  width:fit-content; max-width:100%; padding:0 .07em .09em 0;
+  background:linear-gradient(105deg,#fdf4ff 0%,#e2dcff 18%,#f7d7ee 39%,#ffb5ce 59%,#fff0f5 74%,#e6cfee 95%);
+  background-size:145% 100%; background-position:50% 0; color:#efd9ef;
 }
-label { display: block; margin-bottom: 5px; font-size: clamp(14px, 3.5vw, 18px); letter-spacing: .10em; line-height: 1.3; }
-.field {
-  min-width: 0; display: flex; align-items: center; overflow: hidden;
-  border: 1px solid #b4afa8; border-radius: 6px; background: #0a0a0bc9;
-  box-shadow: inset 0 0 0 1px #dddddd0b;
+@supports (-webkit-background-clip:text) or (background-clip:text) {
+  .shine { -webkit-background-clip:text; background-clip:text; color:transparent; }
 }
-.field:focus-within { outline: 1px solid #ddd5cd; outline-offset: 2px; }
-input {
-  flex: 1; min-width: 0; height: clamp(42px, 8vw, 50px); padding: 0 0 0 12px; border: 0;
-  background: transparent; outline: 0; font-size: 16px; letter-spacing: .04em;
-}
-input:focus-visible { outline: 0; }
-input::placeholder { color: #aaa5a1; opacity: 1; }
-.lock { position: relative; flex: none; width: 13px; height: 10px; margin: 5px 0 0 14px; border: 1px solid #ccc6bd; border-radius: 2px; }
-.lock::before {
-  content: ""; position: absolute; width: 7px; height: 7px; left: 1px; bottom: 8px;
-  border: 1px solid #ccc6bd; border-bottom: 0; border-radius: 6px 6px 0 0;
-}
-.reveal { position: relative; flex: none; display: grid; place-items: center; width: 44px; min-height: 42px; border: 0; background: transparent; cursor: pointer; }
-.eye { width: 16px; height: 16px; display: grid; place-items: center; border: 1.2px solid; border-radius: 78% 12%; transform: rotate(45deg); }
-.eye::before { content: ""; width: 5px; height: 5px; border: 1px solid; border-radius: 50%; }
-.reveal[aria-pressed="true"]::after { content: ""; position: absolute; width: 21px; height: 1px; background: currentColor; transform: rotate(-40deg); }
+.lede { margin-top:clamp(14px,2.4vh,30px); color:var(--silver); font-size:clamp(16px,1.42vw,23px); line-height:1.7; letter-spacing:.015em; text-wrap:pretty; }
+.actions { margin-top:clamp(26px,4.4vh,52px); gap:32px; flex-wrap:wrap; }
+.actions > button { white-space:nowrap; }
 .enter {
-  display: flex; align-items: center; justify-content: center; gap: .85em;
-  width: 100%; min-height: clamp(44px, 9.7vw, 56px); margin-top: 9px; padding: .35em 1em;
-  color: #100f10; border: 1px solid #bdb7b0; border-radius: 7px; cursor: pointer;
-  font-size: clamp(17px, 4.2vw, 23px); font-weight: 600; letter-spacing: .1em;
-  background: linear-gradient(105deg, #4d4949ba 0%, #aaa39e72 24%, #ded8d2ea 50%, #b1aca67a 72%, #575455c9 100%),
-              var(--art) 87.9630% 79.4776% / 508.6486% 2612.5% no-repeat, #c6c0b9;
-  box-shadow: inset 0 0 0 2px #343132a8, inset 0 3px 4px #fff7, 0 2px 7px #0009;
+  justify-content:center; gap:19px; min-height:56px; padding:0 30px 0 33px; border-radius:100px;
+  font-size:17px; font-weight:600; line-height:1.15; color:#0b0910; letter-spacing:.012em;
+  background:linear-gradient(114deg,#fff 15%,#f8f3ff 60%,#ffe8f1);
+  box-shadow:0 0 0 1px #fff2,0 5px 32px -9px #f8b1ec4f; transition:transform .35s,box-shadow .35s;
 }
-.enter:disabled { opacity: .65; cursor: wait; }
-@media (hover: hover) { .enter:hover:enabled { filter: brightness(1.09); } }
-.arrow { position: relative; width: 22px; height: 1px; background: currentColor; }
-.arrow::after { content: ""; position: absolute; width: 7px; height: 7px; right: 1px; top: -3.5px; border: solid; border-width: 1px 1px 0 0; transform: rotate(45deg); }
-#status { color: #f1bcb9; font-size: .9rem; line-height: 1.45; }
-#status:not(:empty) { margin-top: 6px; }
-.patreon-link {
-  display: flex; width: fit-content; min-height: 44px; max-width: 100%; margin: 4px auto 0; padding-inline: 8px;
-  align-items: center; justify-content: center; gap: .5em; color: var(--paper);
-  font-size: 1rem; text-align: center; text-decoration: underline; text-underline-offset: .22em;
+.enter .icon { font-size:22px; transition:transform .35s; }
+.enter:active { transform:scale(.96); }
+.more { min-height:48px; font-size:16px; gap:7px; color:#e0ddea; }
+.more .icon { font-size:17px; transition:transform .35s; }
+.bar { min-height:84px; padding-bottom:max(16px,env(safe-area-inset-bottom)); }
+.contacts { margin-left:3.2vw; color:#c2beca; font-size:14px; font-weight:450; font-variant-numeric:tabular-nums; }
+.contact-title { color:#a8a5b3; margin-right:18px; }
+.copy { gap:8px; min-height:44px; letter-spacing:.034em; }
+.copy .icon { color:#a6a1ae; font-size:15px; }
+.copy + .copy::before { content:""; height:13px; width:1px; background:#ffffff38; margin:0 10px 0 18px; }
+.copy.done .icon { color:#ffbcd8; }
+.motion { width:43px; height:43px; border-radius:50%; border:1px solid #ffffff38; display:grid; place-items:center; background:#150f1b38; }
+.motion svg { width:17px; height:17px; fill:currentColor; }
+.play,.still .pause { display:none; }
+.still .play { display:block; }
+#notice {
+  position:fixed; z-index:3; width:max-content; max-width:90vw; left:50%; bottom:max(28px,env(safe-area-inset-bottom));
+  transform:translateX(-50%); color:white; font-size:14px; background:#24232af7; box-shadow:0 6px 34px #0006;
+  line-height:1.55; padding:10px 20px; border-radius:18px; text-align:center;
 }
-.qq-contact {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .15em .85em;
-  margin-top: 10px; color: var(--muted);
-  font: 500 clamp(13px, 3.3vw, 15px)/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+#notice:empty { display:none; }
+#studio {
+  position:relative; min-height:min(930px,90vh); display:grid; grid-template-columns:1.12fr 1fr;
+  align-items:center; gap:6vw; padding-block:115px; overflow:hidden;
+  background:radial-gradient(ellipse 52% 63% at 27% 54%,#302328,transparent 85%);
 }
-.qq-numbers {
-  display: inline-flex; align-items: baseline; gap: .65em; color: var(--paper);
-  font-size: clamp(15px, 4.2vw, 19px); font-variant-numeric: lining-nums tabular-nums; letter-spacing: .05em;
+#studio .eyebrow::before { content:""; height:1px; width:32px; background:linear-gradient(90deg, #fff1, #ffb4d4); }
+h2 { font-size:clamp(47px,5.1vw,86px); }
+#studio .lede { max-width:22em; font-size:clamp(16px,1.32vw,21px); }
+#studio .enter { margin-top:30px; }
+.fan { position:relative; display:grid; place-items:center; aspect-ratio:1.28; perspective:1000px; }
+.fan img {
+  position:absolute; width:44%; aspect-ratio:.79; object-fit:cover; border-radius:7% / 5.5%;
+  box-shadow:0 1px 0 1px #fff4,0 15px 58px #0009; background:#201d25;
 }
-.qq-numbers bdi { -webkit-user-select: all; user-select: all; }
-.qq-numbers bdi + bdi { padding-inline-start: .65em; border-inline-start: 1px solid #625d58; }
-.private { position: relative; overflow: hidden; padding: 0 7% 7px; }
-.private::before, .private::after {
-  content: ""; position: absolute; bottom: 0; width: min(17.75%, 95px); aspect-ratio: 167 / 225;
-  background-image: var(--art); background-size: 563.4731% 743.1111%; background-repeat: no-repeat;
-  mix-blend-mode: lighten; pointer-events: none;
+.fan img:nth-child(1) { transform:translate3d(var(--left,-62%),10%,-36px) rotate(var(--tiltL,-15deg)); object-position:27% center; }
+.fan img:nth-child(2) { z-index:1; aspect-ratio: .91; transform:translateY(var(--lift,-4%)); }
+.fan img:nth-child(3) { aspect-ratio:.91; transform:translate3d(var(--right,62%),10%,-36px) rotate(var(--tiltR,15deg)); object-position:center bottom; }
+.fan img:not([src]) { visibility:hidden; }
+.no-looks .fan { display:none; }
+#studio.no-looks { display:flex; justify-content:center; }
+footer { position:relative; gap:16px; padding-block:28px max(28px,env(safe-area-inset-bottom)); color:#a5a3b0; font-size:13px; line-height:1.7; }
+footer::before { content:""; height:1px; position:absolute; top:0; inset-inline:var(--gutter); background:#ffffff24; }
+footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
+[lang=en] .intro h1 { font-size:min(5.65vw,10.25vh,105px); line-height:1.04; }
+[lang=en] .lede { max-width:min(35vw,460px); letter-spacing:0; }
+[lang=en] .eyebrow { text-transform:uppercase; letter-spacing:.115em; font-size:14px; }
+[lang=ko] .intro h1 { font-size:min(5.25vw,9.25vh,94px); }
+[lang=ja] .intro h1 { font-size:min(3.85vw,7.5vh,78px); }
+[lang=ko] { word-break:keep-all; }
+[lang=ko] .lede, [lang=ja] .lede { max-width:37vw; }
+@media(hover:hover) {
+  .enter:hover { transform:scale(1.045); box-shadow:0 8px 40px -6px #e7adf370; }
+  .enter:hover .icon { transform:translateX(4px); }
+  .more:hover .icon { transform:translateY(3px); }
+  .more:hover,.copy:hover,.patreon:hover { color:white; }
+  .copy:hover .icon { color:var(--accent); }
+  .motion:hover { background:#ffffff1a; }
 }
-.private::before { left: .5%; background-position: .646% 98.9634%; }
-.private::after { right: .5%; background-position: 99.354% 98.9634%; }
-.private > * { position: relative; z-index: 1; }
-h2 { font-weight: 500; font-size: clamp(17px, 4.3vw, 24px); line-height: 1.32; letter-spacing: .09em; text-wrap: balance; }
-.private-copy { margin: .35em auto 0; max-width: 40em; font-size: clamp(12px, 2.95vw, 16px); line-height: 1.52; letter-spacing: .085em; color: #d0cac4; }
-.private-copy span { display: block; text-wrap: pretty; }
-.signature {
-  width: min(80%, 345px); aspect-ratio: 625 / 101; margin: 5px auto 0;
-  background: var(--art) 50% 98.2177% / 150.56% 1655.4455% no-repeat;
-  mix-blend-mode: lighten;
+.intro h1 { line-height:1.18; }
+.intro h1 span { display:inline; }
+.intro .eyebrow svg { width:42px; height:19px; }
+@media (min-width:800px) and (max-height:600px) {
+  header { padding-block:8px; }
+  .intro { padding-block:22px; }
+  .bar { min-height:56px; padding-bottom:8px; }
 }
-html[lang="en"] h1, html[lang="ko"] h1 { letter-spacing: .035em; text-indent: 0; }
-html[lang="en"] :is(.subtitle, label, .enter, h2, .private-copy), html[lang="ko"] :is(.subtitle, .private-copy) { letter-spacing: .015em; }
-html[lang="ja"] h1 { letter-spacing: .07em; text-indent: 0; }
-@media (max-width: 599px) {
-  .shell.compact .scene { min-height: 40px; height: clamp(55px, calc(var(--height) * .22), 95px); }
-  .shell.compact .portrait { top: 50%; transform: translateY(-46%); }
-  .shell.compact .scene::after { height: 16px; }
-  .shell.compact .moon-rule { height: 9px; width: 94px; }
-  .shell.compact .details { gap: 8px; }
-  .shell.compact .intro h1 { font-size: 24px; }
+@media (max-width:970px) {
+  .intro,.contacts { margin-left:0; }
+  .intro h1 { font-size:6.55vw; }
+  .intro .lede { font-size:16px; max-width:43vw; }
+  .eyebrow { font-size:14px; }
+  .actions { gap:22px; }
+  .enter { min-height:50px; font-size:16px; padding:0 26px; }
+  .more { font-size:15px; }
 }
-@media (min-width: 720px) and (min-aspect-ratio: 11/10) {
-  .masthead { padding-inline: 5.6%; border-bottom: 1px solid #484447; }
-  main { width: min(100%, 1400px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
-  .scene { height: auto; min-height: 0; align-self: stretch; display: flex; align-items: center; background: #0b0b0c; }
-  .portrait { position: relative; }
-  .scene::after { inset: 0 0 0 auto; width: min(5vw, 70px); height: auto; background: linear-gradient(90deg, transparent, #0c0c0d); }
-  .details { justify-content: center; gap: clamp(16px, 3vh, 32px); padding: clamp(18px, 5vh, 60px) 4% 24px; background: #0c0c0d; }
-  .access { width: min(94%, 460px); padding: 0; }
-  .private { padding-top: 3px; }
-  .intro h1 { font-size: clamp(35px, 4vw, 60px); }
+@media (max-width:759px) and (orientation:portrait), (max-aspect-ratio: 9/10), (max-width:560px) {
+  :root { --gutter:5.7vw; }
+  header { padding-block:max(12px,env(safe-area-inset-top)) 8px; }
+  .brand { gap:6px; font-size:19px; }
+  .mark { width:26px; height:26px; }
+  .nav { gap:15px; font-size:13px; }
+  .language::before { margin-right:8px; }
+  .language svg { font-size:16px; }
+  .language .chevron { width:13px; }
+  .language { padding-right:16px; }
+  .hero {
+    --frame:clamp(290px, calc(var(--page) * .61), 125vw);
+    --halo:min(130vw,calc(var(--frame) * 1.28));
+    background:var(--black);
+  }
+  .scene { height:calc(var(--frame) + 12px); background:radial-gradient(ellipse 65% 75% at 60% 45%,#271e2c,#100d14 80%,transparent); }
+  .scene::after {
+    background:linear-gradient(0deg,#050508, #050508bc 6%,transparent 31%,transparent 78%,#050508ab);
+  }
+  .moon { --orbit-shift:0%; width:var(--halo); left:54%; top:calc(var(--frame) * .53); }
+  .intro { flex:1; padding:0; margin-top:calc(var(--frame) - 98px); align-items:center; text-align:center; }
+  .intro .eyebrow { gap:9px; font-size:13px; line-height:1.35; letter-spacing:.12em; }
+  .intro .eyebrow svg { width:28px; }
+  .intro .eyebrow::after { content:""; width:27px; height:1px; background:linear-gradient(90deg,#ffc1da,transparent); }
+  .intro h1 { font-size:clamp(38px,min(12.6vw,7.2vh),80px); margin:.28em -.35em 0 0; line-height:1.16; }
+  .intro .lede { font-size:clamp(14px,min(3.8vw,2.05vh),19px); line-height:1.68; max-width:100%; margin-top:clamp(12px,1.8vh,20px); letter-spacing:.008em; }
+  .actions { margin-top:clamp(21px,3.3vh,32px); gap:10px 28px; justify-content:center; }
+  .enter { min-height:50px; padding:0 24px 0 27px; gap:14px; }
+  .enter .icon { font-size:20px; }
+  .bar { margin-top:26px; padding-bottom:max(17px,env(safe-area-inset-bottom)); min-height:66px; justify-content:center; }
+  .motion { position:absolute; right:var(--gutter); top:calc(var(--frame) * .75); width:35px; height:35px; background:#160f1947; }
+  .motion svg { width:14px; height:14px; }
+  .contacts { font-size:13px; }
+  .contact-title { margin-right:14px; }
+  .copy { gap:6px; }
+  .copy + .copy::before { margin:0 8px 0 14px; }
+  .copy .icon { font-size:14px; }
+  #studio {
+    min-height:auto; padding-block:clamp(76px,12vh,130px) 86px; display:flex; flex-direction:column; gap:36px;
+    text-align:center; background:radial-gradient(ellipse 80% 42% at 50% 34%,#392633,transparent);
+  }
+  .fan { width:min(84vw,480px); }
+  #studio .eyebrow { justify-content:center; font-size:13px; }
+  #studio .eyebrow::after { content:""; width:32px; height:1px; background:linear-gradient(90deg,#ffb4d4,#fff1); }
+  h2 { font-size:clamp(37px,9.6vw,64px); }
+  #studio .lede { font-size:15px; margin-top:16px; max-width:24em; }
+  #studio .enter { margin:24px auto 0; }
+  footer { padding-top:20px; text-align:center; flex-direction:column; gap:6px; font-size:12px; }
+  [lang=en] .intro h1, [lang=ko] .intro h1 { margin-right:0; font-size:min(10.8vw,6vh); }
+  [lang=ja] .intro h1 { font-size:min(8vw,5.5vh); }
+  [lang=ja] h2, [lang=ko] h2 { font-size:min(9vw,60px); }
+  [lang=en] .intro .lede, [lang=ko] .intro .lede, [lang=ja] .intro .lede { max-width:24em; }
+  [lang=en] .actions { gap:19px; }
+  [lang=en] .intro .enter { padding-inline:19px; gap:9px; }
+  [lang=en] .intro .more { font-size:14px; gap:3px; }
 }
-@media (min-width: 1100px) and (min-height: 650px) {
-  .portrait { width: min(100%, 850px); }
+@media (max-width:370px), (max-height:670px) and (orientation:portrait) {
+  .hero { --frame:clamp(245px, calc(var(--page) * .55), 114vw); }
+  .brand { font-size:17px; }
+  .mark { width:23px; height:23px; }
+  .nav { gap:10px; font-size:12px; }
+  .language::before { display:none; }
+  .language { gap:4px; }
+  .bar { margin-top:15px; min-height:50px; padding-bottom:max(8px,env(safe-area-inset-bottom)); }
+  .contacts { font-size:12px; }
+  .copy + .copy::before { margin:0 4px 0 9px; }
+  .contact-title { margin-right:8px; }
+  .actions { margin-top:16px; gap:8px 18px; }
+  .actions .enter { min-height:46px; font-size:15px; padding-inline:20px; }
+  .intro .lede { font-size:13px; }
+  .intro .eyebrow { font-size:12px; }
+  .intro h1 { font-size:11.8vw; }
+  [lang=en] .intro .enter { padding-inline:14px; }
+  [lang=en] .actions { gap:12px; }
 }
+@media (min-width:561px) and (max-height:480px) and (orientation:landscape) {
+  header { padding-block:1px; }
+  .brand { font-size:18px; }
+  .mark { width:24px; height:24px; }
+  .nav { font-size:13px; }
+  .intro { padding-block:10px; }
+  .intro h1 { font-size:min(6.6vw,13vh); }
+  .intro .lede { font-size:13px; margin-top:10px; max-width:49vw; }
+  .actions { margin-top:12px; gap:16px; }
+  .actions .enter { font-size:14px; padding-inline:20px; min-height:43px; }
+  .bar { min-height:52px; padding-bottom:4px; }
+  .contacts { font-size:12px; }
+  .motion { width:34px; height:34px; }
+  #studio { gap:5vw; padding-block:42px; min-height:100vh; }
+  h2 { font-size:36px; }
+  #studio .lede { font-size:14px; margin-top:10px; }
+}
+@keyframes rise { from { opacity:0; transform:translateY(17px); } to { opacity:1; transform:none; } }
+@keyframes arrive { from { opacity:.24; transform:scale(1.08); } to { opacity:1; transform:scale(1); } }
+@keyframes light { from { opacity:.48; } to { opacity:1; } }
+@keyframes sweep { from { background-position:100% 0; } to { background-position:0 0; } }
+@keyframes drift { from { transform:translate(-15px,18px); opacity:.1; } to { transform:translate(18px,-22px); opacity:.78; } }
+@keyframes trace { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes sparkle { from { opacity:.4; transform:rotate(-12deg) scale(.6); } to { opacity:1; transform:rotate(9deg) scale(1.12); } }
+@media (prefers-reduced-motion:no-preference) {
+  .portrait { animation:arrive 1.45s cubic-bezier(.2,.72,.22,1) both; }
+  .intro > * { animation:rise .8s cubic-bezier(.18,.74,.2,1) both; }
+  .intro h1 { animation-delay:.07s; }
+  .intro .lede { animation-delay:.14s; }
+  .actions { animation-delay:.19s; }
+  .rim { stroke-dasharray:1; animation:trace 1.75s cubic-bezier(.12,.52,.25,1) both; }
+  .depth { transition:translate 1.1s cubic-bezier(.18,.64,.22,1); }
+  .fan img { transition:transform .24s ease-out; }
+  .dust i { animation:drift 9s ease-in-out infinite alternate; }
+  .glint svg { animation:sparkle 2.8s ease-in-out infinite alternate; }
+  .glint.jewel svg { animation-delay:-2.2s; }
+  .fringe, .aurora { animation:light 4.5s ease-in-out infinite alternate; }
+  .shine { animation:sweep 5s ease-in-out infinite alternate; }
+  .still * { animation-play-state:paused; }
+  .still .intro > *, .still .portrait,.still .rim { animation:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .motion { visibility:hidden; }
+  *, *::before, *::after { transition:none!important; }
+}
+@media (forced-colors:active) { .shine { color:CanvasText; } .enter { border:1px solid ButtonText; } }
 </style>
 </head>
 <body>
-<div class="shell">
-<header class="masthead">
-  <span class="brand" role="img" aria-label="SeaMoon"></span>
-  <div class="language"><select id="gate-language" aria-label="语言" autocomplete="off">
-    <option value="zh-CN" lang="zh-CN">中文</option><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option>
-  </select></div>
-</header>
-<main aria-labelledby="gate-title">
-  <figure class="scene"><div class="portrait" id="gate-portrait" role="img" aria-label="黑色宽檐帽遮住双眼，银色缎面与指间的戒指在暗处映着微光。"></div></figure>
-  <div class="details">
-    <div class="intro"><div class="moon-rule" aria-hidden="true"></div>
-      <h1 id="gate-title" data-copy="title">海月目录</h1>
-      <p class="subtitle" data-copy="subtitle">输入访问口令，查看作品目录。</p>
-    </div>
-    <div class="access">
-      <form id="gate-form" aria-labelledby="password-label" novalidate>
-        <label id="password-label" data-copy="code" for="access-code">访问口令</label>
-        <div class="field"><span class="lock" aria-hidden="true"></span>
-          <input id="access-code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="请输入访问口令" required aria-describedby="status">
-          <button type="button" class="reveal" id="reveal" aria-label="显示口令" aria-controls="access-code" aria-pressed="false"><span class="eye" aria-hidden="true"></span></button>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="star" viewBox="0 0 60 60"><path fill="currentColor" d="M30 0C31.6 26 33.2 28.5 57 30 33.2 31.5 31.6 34 30 60 28.4 34 26.8 31.5 3 30 26.8 28.5 28.4 26 30 0Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15.5 5V4.5A1.5 1.5 0 0 0 14 3H5.5A2.5 2.5 0 0 0 3 5.5V14a2 2 0 0 0 2 2h.5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M3 12.5 9 18 21 6"/></symbol>
+</svg>
+<main>
+  <section class="hero wrapper" aria-labelledby="welcome">
+    <header>
+      <div class="brand" translate="no">
+        <svg class="mark" aria-hidden="true" viewBox="0 0 40 40">
+          <defs><linearGradient id="pearl" x2=".75" y2="1"><stop stop-color="#fff"/><stop offset=".65" stop-color="#eadbf8"/><stop offset="1" stop-color="#ffbbcf"/></linearGradient></defs>
+          <path fill="url(#pearl)" d="M24 2.9A17.5 17.5 0 1 0 37 25C27 37 10.8 29.8 11.8 16.4 12.1 10.2 17.1 4.5 24 2.9Z"/>
+          <path fill="url(#pearl)" d="M27.5 4c.75 8.2 1.8 10.1 9.9 10.9-8.1.8-9.15 2.7-9.9 10.9-.75-8.2-1.8-10.1-9.9-10.9C25.7 14.1 26.75 12.2 27.5 4Z"/>
+        </svg>SeaMoon
+      </div>
+      <div class="nav">
+        <a class="patreon" href="https://www.patreon.com/cw/seamoonsama" rel="external noreferrer" translate="no">Patreon
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg>
+        </a>
+        <label class="language">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.25" ry="9.5"/><path d="M3 12h18"/></svg>
+          <span lang="en" translate="no" id="gate-language-label">Language</span>
+          <select id="gate-language" aria-labelledby="gate-language-label" autocomplete="off">
+            <option value="zh-CN" lang="zh-CN">中文</option><option value="en" lang="en">English</option>
+            <option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option>
+          </select>
+          <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </label>
+      </div>
+    </header>
+    <div class="scene" aria-hidden="true">
+      <div class="moon">
+        <div class="depth">
+          <div class="sky"></div><div class="portrait"><div class="veil"></div></div>
+          <svg class="eclipse" viewBox="0 0 941 820" fill="none">
+            <defs>
+              <linearGradient id="rim" x1=".46" y1="0" x2=".32" y2="1">
+                <stop stop-color="#cbc2ff" stop-opacity="0"/><stop offset=".12" stop-color="#c5beff" stop-opacity=".45"/>
+                <stop offset=".29" stop-color="#fff8ff"/><stop offset=".42" stop-color="#ffdef4"/>
+                <stop offset=".6" stop-color="#f4abd2" stop-opacity=".72"/><stop offset=".88" stop-color="#ffc1ce" stop-opacity=".09"/>
+                <stop offset="1" stop-color="#fde2ef" stop-opacity="0"/>
+              </linearGradient>
+              <path id="orbit" pathLength="1" d="M602 29C440-35 255 19 141 162C-60 414 111 786 434 804"/>
+            </defs>
+            <g stroke="url(#rim)">
+              <use href="#orbit" class="aurora" stroke-width="37"/>
+              <use href="#orbit" class="fringe" stroke-width="7"/>
+              <use href="#orbit" class="rim" stroke-width="1.8"/>
+              <path d="M470 2C246-4 56 142 41 384C32 538 140 725 312 779" stroke-width=".6" opacity=".35"/>
+              <path d="M793 165C947 332 902 650 645 771" stroke-width="1" opacity=".28"/>
+            </g>
+          </svg>
+          <div class="glint limb"><svg viewBox="0 0 60 60"><use href="#star"/></svg></div>
+          <div class="glint jewel"><svg viewBox="0 0 60 60"><use href="#star"/></svg></div>
         </div>
-        <button type="submit" class="enter" id="enter" disabled><span id="enter-text">进入目录</span><span class="arrow" aria-hidden="true"></span></button>
-        <p id="status" role="status" aria-live="polite"></p>
-      </form>
-      <a class="patreon-link" href="https://www.patreon.com/cw/seamoonsama" rel="external noreferrer">
-        <span data-copy="patreonHome">我的 Patreon 主页</span><span aria-hidden="true">↗</span>
-      </a>
-      <address class="qq-contact">
-        <span data-copy="qqContact">联系 QQ</span>
-        <span class="qq-numbers"><bdi dir="ltr">1399629903</bdi> <bdi dir="ltr">3909593198</bdi></span>
-      </address>
-      <noscript>请开启 JavaScript 后访问目录。</noscript>
+      </div>
+      <div class="dust"></div>
     </div>
-    <footer class="private" aria-labelledby="private-title">
-      <h2 id="private-title" data-copy="privateTitle">仅供私享 · 请勿外传</h2>
-      <p class="private-copy"><span data-copy="audience">姐姐的作品仅限购买者本人观看，</span>
-        <span data-copy="sharing">禁止转发、搬运及二次售卖。</span>
-        <span data-copy="thanks">请珍惜这份专属，尊重每一份创作。</span></p>
-      <div class="signature" aria-hidden="true"></div>
-    </footer>
-  </div>
+    <div class="intro">
+      <p class="eyebrow"><svg aria-hidden="true" viewBox="0 0 42 19"><path stroke="currentColor" stroke-width=".8" d="M0 9.5H33"/><use href="#star" width="16" height="19" x="26"/></svg><span data-copy="creator">原创视频 · 私人定制</span></p>
+      <h1 id="welcome"><span data-copy="hi">嗨，我是</span><span class="shine" data-copy="name">海月。</span></h1>
+      <p class="lede"><span data-copy="about"></span><span data-copy="personal"></span></p>
+      <div class="actions">
+        <button id="enter" class="enter" type="button"><span data-copy="enter">进入目录</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="more" class="more" type="button" aria-controls="studio"><span data-copy="more">了解定制</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+      </div>
+      <noscript>请开启 JavaScript 后进入目录。</noscript>
+    </div>
+    <div class="bar">
+      <div class="contacts">
+        <span class="contact-title" translate="no">QQ</span>
+        <button type="button" class="copy"><bdi dir="ltr">1399629903</bdi><svg class="icon" aria-hidden="true"><use href="#duplicate"/></svg></button>
+        <button type="button" class="copy"><bdi dir="ltr">3909593198</bdi><svg class="icon" aria-hidden="true"><use href="#duplicate"/></svg></button>
+      </div>
+      <button class="motion" type="button" aria-label="暂停动效">
+        <svg class="pause" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.4"/><rect x="14" y="4" width="5" height="16" rx="1.4"/></svg>
+        <svg class="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5v17L21 12Z"/></svg>
+      </button>
+    </div>
+  </section>
+  <section class="wrapper" id="studio" aria-labelledby="custom-title">
+    <figure class="fan" aria-hidden="true"><img alt=""><img alt=""><img alt=""></figure>
+    <div>
+      <p class="eyebrow" data-copy="studio">私人定制</p>
+      <h2 id="custom-title" tabindex="-1"><span data-copy="shoes"></span><span class="shine" data-copy="pick"></span></h2>
+      <p class="lede" data-copy="how"></p>
+      <button id="choose" class="enter" type="button"><span data-copy="choose">挑选鞋款</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </section>
 </main>
-</div>
+<footer class="wrapper"><b translate="no">© SeaMoon</b><span data-copy="copyright"></span></footer>
+<div id="notice" role="status" aria-live="polite"></div>
 <script>
 (() => {
-  /* StatiCrypt v3.5.4
-MIT License
-
-Copyright (c) 2017 Robin Moisson
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-  */
-  const engine = (function () { const exports = {};
-const crypto = typeof window === "undefined" ? require("node:crypto").webcrypto : window.crypto;
-const { subtle } = crypto;
-
-const IV_BITS = 16 * 8;
-const HEX_BITS = 4;
-const ENCRYPTION_ALGO = "AES-CBC";
-
-/**
- * Translates between utf8 encoded hexadecimal strings
- * and Uint8Array bytes.
- */
-const HexEncoder = {
-    /**
-     * hex string -> bytes
-     * @param {string} hexString
-     * @returns {Uint8Array}
-     */
-    parse: function (hexString) {
-        if (hexString.length % 2 !== 0) throw "Invalid hexString";
-        const arrayBuffer = new Uint8Array(hexString.length / 2);
-
-        for (let i = 0; i < hexString.length; i += 2) {
-            const byteValue = parseInt(hexString.substring(i, i + 2), 16);
-            if (isNaN(byteValue)) {
-                throw "Invalid hexString";
-            }
-            arrayBuffer[i / 2] = byteValue;
-        }
-        return arrayBuffer;
-    },
-
-    /**
-     * bytes -> hex string
-     * @param {Uint8Array} bytes
-     * @returns {string}
-     */
-    stringify: function (bytes) {
-        const hexBytes = [];
-
-        for (let i = 0; i < bytes.length; ++i) {
-            let byteString = bytes[i].toString(16);
-            if (byteString.length < 2) {
-                byteString = "0" + byteString;
-            }
-            hexBytes.push(byteString);
-        }
-        return hexBytes.join("");
-    },
-};
-
-/**
- * Translates between utf8 strings and Uint8Array bytes.
- */
-const UTF8Encoder = {
-    parse: function (str) {
-        return new TextEncoder().encode(str);
-    },
-
-    stringify: function (bytes) {
-        return new TextDecoder().decode(bytes);
-    },
-};
-
-/**
- * Salt and encrypt a msg with a password.
- */
-async function encrypt(msg, hashedPassword) {
-    // Must be 16 bytes, unpredictable, and preferably cryptographically random. However, it need not be secret.
-    // https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt#parameters
-    const iv = crypto.getRandomValues(new Uint8Array(IV_BITS / 8));
-
-    const key = await subtle.importKey("raw", HexEncoder.parse(hashedPassword), ENCRYPTION_ALGO, false, ["encrypt"]);
-
-    const encrypted = await subtle.encrypt(
-        {
-            name: ENCRYPTION_ALGO,
-            iv: iv,
-        },
-        key,
-        UTF8Encoder.parse(msg)
-    );
-
-    // iv will be 32 hex characters, we prepend it to the ciphertext for use in decryption
-    return HexEncoder.stringify(iv) + HexEncoder.stringify(new Uint8Array(encrypted));
-}
-exports.encrypt = encrypt;
-
-/**
- * Decrypt a salted msg using a password.
- *
- * @param {string} encryptedMsg
- * @param {string} hashedPassword
- * @returns {Promise<string>}
- */
-async function decrypt(encryptedMsg, hashedPassword) {
-    const ivLength = IV_BITS / HEX_BITS;
-    const iv = HexEncoder.parse(encryptedMsg.substring(0, ivLength));
-    const encrypted = encryptedMsg.substring(ivLength);
-
-    const key = await subtle.importKey("raw", HexEncoder.parse(hashedPassword), ENCRYPTION_ALGO, false, ["decrypt"]);
-
-    const outBuffer = await subtle.decrypt(
-        {
-            name: ENCRYPTION_ALGO,
-            iv: iv,
-        },
-        key,
-        HexEncoder.parse(encrypted)
-    );
-
-    return UTF8Encoder.stringify(new Uint8Array(outBuffer));
-}
-exports.decrypt = decrypt;
-
-/**
- * Salt and hash the password so it can be stored in localStorage without opening a password reuse vulnerability.
- *
- * @param {string} password
- * @param {string} salt
- * @returns {Promise<string>}
- */
-async function hashPassword(password, salt) {
-    // we hash the password in multiple steps, each adding more iterations. This is because we used to allow less
-    // iterations, so for backward compatibility reasons, we need to support going from that to more iterations.
-    let hashedPassword = await hashLegacyRound(password, salt);
-
-    hashedPassword = await hashSecondRound(hashedPassword, salt);
-
-    return hashThirdRound(hashedPassword, salt);
-}
-exports.hashPassword = hashPassword;
-
-/**
- * This hashes the password with 1k iterations. This is a low number, we need this function to support backwards
- * compatibility.
- *
- * @param {string} password
- * @param {string} salt
- * @returns {Promise<string>}
- */
-function hashLegacyRound(password, salt) {
-    return pbkdf2(password, salt, 1000, "SHA-1");
-}
-exports.hashLegacyRound = hashLegacyRound;
-
-/**
- * Add a second round of iterations. This is because we used to use 1k, so for backwards compatibility with
- * remember-me/autodecrypt links, we need to support going from that to more iterations.
- *
- * @param hashedPassword
- * @param salt
- * @returns {Promise<string>}
- */
-function hashSecondRound(hashedPassword, salt) {
-    return pbkdf2(hashedPassword, salt, 14000, "SHA-256");
-}
-exports.hashSecondRound = hashSecondRound;
-
-/**
- * Add a third round of iterations to bring total number to 600k. This is because we used to use 1k, then 15k, so for
- * backwards compatibility with remember-me/autodecrypt links, we need to support going from that to more iterations.
- *
- * @param hashedPassword
- * @param salt
- * @returns {Promise<string>}
- */
-function hashThirdRound(hashedPassword, salt) {
-    return pbkdf2(hashedPassword, salt, 585000, "SHA-256");
-}
-exports.hashThirdRound = hashThirdRound;
-
-/**
- * Salt and hash the password so it can be stored in localStorage without opening a password reuse vulnerability.
- *
- * @param {string} password
- * @param {string} salt
- * @param {int} iterations
- * @param {string} hashAlgorithm
- * @returns {Promise<string>}
- */
-async function pbkdf2(password, salt, iterations, hashAlgorithm) {
-    const key = await subtle.importKey("raw", UTF8Encoder.parse(password), "PBKDF2", false, ["deriveBits"]);
-
-    const keyBytes = await subtle.deriveBits(
-        {
-            name: "PBKDF2",
-            hash: hashAlgorithm,
-            iterations,
-            salt: UTF8Encoder.parse(salt),
-        },
-        key,
-        256
-    );
-
-    return HexEncoder.stringify(new Uint8Array(keyBytes));
-}
-
-function generateRandomSalt() {
-    const bytes = crypto.getRandomValues(new Uint8Array(128 / 8));
-
-    return HexEncoder.stringify(new Uint8Array(bytes));
-}
-exports.generateRandomSalt = generateRandomSalt;
-
-async function signMessage(hashedPassword, message) {
-    const key = await subtle.importKey(
-        "raw",
-        HexEncoder.parse(hashedPassword),
-        {
-            name: "HMAC",
-            hash: "SHA-256",
-        },
-        false,
-        ["sign"]
-    );
-    const signature = await subtle.sign("HMAC", key, UTF8Encoder.parse(message));
-
-    return HexEncoder.stringify(new Uint8Array(signature));
-}
-exports.signMessage = signMessage;
-
-function getRandomAlphanum() {
-    const possibleCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-    let byteArray;
-    let parsedInt;
-
-    // Keep generating new random bytes until we get a value that falls
-    // within a range that can be evenly divided by possibleCharacters.length
-    do {
-        byteArray = crypto.getRandomValues(new Uint8Array(1));
-        // extract the lowest byte to get an int from 0 to 255 (probably unnecessary, since we're only generating 1 byte)
-        parsedInt = byteArray[0] & 0xff;
-    } while (parsedInt >= 256 - (256 % possibleCharacters.length));
-
-    // Take the modulo of the parsed integer to get a random number between 0 and totalLength - 1
-    const randomIndex = parsedInt % possibleCharacters.length;
-
-    return possibleCharacters[randomIndex];
-}
-
-/**
- * Generate a random string of a given length.
- *
- * @param {int} length
- * @returns {string}
- */
-function generateRandomString(length) {
-    let randomString = "";
-
-    for (let i = 0; i < length; i++) {
-        randomString += getRandomAlphanum();
-    }
-
-    return randomString;
-}
-exports.generateRandomString = generateRandomString;
-
-return exports; })();
-  const codec = (function () { const exports = {};
-/**
- * Initialize the codec with the provided cryptoEngine - this return functions to encode and decode messages.
- *
- * @param cryptoEngine - the engine to use for encryption / decryption
- */
-function init(cryptoEngine) {
-    const exports = {};
-
-    /**
-     * Top-level function for encoding a message.
-     * Includes password hashing, encryption, and signing.
-     *
-     * @param {string} msg
-     * @param {string} password
-     * @param {string} salt
-     *
-     * @returns {string} The encoded text
-     */
-    async function encode(msg, password, salt) {
-        const hashedPassword = await cryptoEngine.hashPassword(password, salt);
-
-        const encrypted = await cryptoEngine.encrypt(msg, hashedPassword);
-
-        // we use the hashed password in the HMAC because this is effectively what will be used a password (so we can store
-        // it in localStorage safely, we don't use the clear text password)
-        const hmac = await cryptoEngine.signMessage(hashedPassword, encrypted);
-
-        return hmac + encrypted;
-    }
-    exports.encode = encode;
-
-    /**
-     * Encode using a password that has already been hashed. This is useful to encode multiple messages in a row, that way
-     * we don't need to hash the password multiple times.
-     *
-     * @param {string} msg
-     * @param {string} hashedPassword
-     *
-     * @returns {string} The encoded text
-     */
-    async function encodeWithHashedPassword(msg, hashedPassword) {
-        const encrypted = await cryptoEngine.encrypt(msg, hashedPassword);
-
-        // we use the hashed password in the HMAC because this is effectively what will be used a password (so we can store
-        // it in localStorage safely, we don't use the clear text password)
-        const hmac = await cryptoEngine.signMessage(hashedPassword, encrypted);
-
-        return hmac + encrypted;
-    }
-    exports.encodeWithHashedPassword = encodeWithHashedPassword;
-
-    /**
-     * Top-level function for decoding a message.
-     * Includes signature check and decryption.
-     *
-     * @param {string} signedMsg
-     * @param {string} hashedPassword
-     * @param {string} salt
-     * @param {int} backwardCompatibleAttempt
-     * @param {string} originalPassword
-     *
-     * @returns {Object} {success: true, decoded: string} | {success: false, message: string}
-     */
-    async function decode(signedMsg, hashedPassword, salt, backwardCompatibleAttempt = 0, originalPassword = "") {
-        const encryptedHMAC = signedMsg.substring(0, 64);
-        const encryptedMsg = signedMsg.substring(64);
-        const decryptedHMAC = await cryptoEngine.signMessage(hashedPassword, encryptedMsg);
-
-        if (decryptedHMAC !== encryptedHMAC) {
-            // we have been raising the number of iterations in the hashing algorithm multiple times, so to support the old
-            // remember-me/autodecrypt links we need to try bringing the old hashes up to speed.
-            originalPassword = originalPassword || hashedPassword;
-            if (backwardCompatibleAttempt === 0) {
-                const updatedHashedPassword = await cryptoEngine.hashThirdRound(originalPassword, salt);
-
-                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
-            }
-            if (backwardCompatibleAttempt === 1) {
-                let updatedHashedPassword = await cryptoEngine.hashSecondRound(originalPassword, salt);
-                updatedHashedPassword = await cryptoEngine.hashThirdRound(updatedHashedPassword, salt);
-
-                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
-            }
-
-            return { success: false, message: "Signature mismatch" };
-        }
-
-        return {
-            success: true,
-            decoded: await cryptoEngine.decrypt(encryptedMsg, hashedPassword),
-        };
-    }
-    exports.decode = decode;
-
-    return exports;
-}
-exports.init = init;
-
-return exports; })().init(engine);
-  const envelope = {"salt":"9cec2a81bb821d7a8da99ab77b2da9ad","wrappedKey":"a2717921202b39f9a60501448ce3be4a99acf0c7d12561e4ca972201e95dda7b29b9c8cfef808b72e76e1e1c7fa6bdee467acd99eae4902aacaea6672a28bb21b3ec1f0acbb604df1fd9752ef34ae90b021552c13377f371f706143a7d5dac22","compact":"catalog-index-6d4a95ada2a5c67a8a5f.bin"};
-  const copy = {
+  const release = {"videos":221,"shoes":64,"compact":"catalog-index-2863091da49ce53759ca.bin","version":"501590ba8a3121a3e721","key":"7X9uobj3/wh/6PYF+5xmj5mNvMZPn9ZSO0y2SGITWlk=","looks":[["catalog-covers-1fd1764089410ada202c.bin",0,58212],["catalog-covers-c9e8f5f56d669427c7c7.bin",89684,9186],["catalog-covers-a55b4ce8fd1137477631.bin",79788,13358]]};
+  const words = {
     'zh-CN': {
-      title: '海月目录', subtitle: '输入访问口令，查看作品目录。', language: '语言',
-      qqContact: '联系 QQ',
-      patreonHome: '我的 Patreon 主页',
-      code: '访问口令', placeholder: '请输入访问口令', show: '显示口令', hide: '隐藏口令', enter: '进入目录', checking: '正在验证口令…', opening: '正在加载目录…',
-      incorrect: '口令不正确，请重新输入。', unavailable: '暂时无法加载目录，请重试。', insecure: '请用支持安全连接的浏览器打开此页。',
-      portrait: '黑色宽檐帽遮住双眼，银色缎面与指间的戒指在暗处映着微光。',
-      privateTitle: '仅供私享 · 请勿外传', audience: '姐姐的作品仅限购买者本人观看，',
-      sharing: '禁止转发、搬运及二次售卖。', thanks: '请珍惜这份专属，尊重每一份创作。'
+      title:'海月 SeaMoon · 原创视频与私人定制', creator:'原创视频 · 私人定制',
+      hi:'嗨，我是', name:'海月。', about:'这里收录了我拍的 {videos} 支视频。', personal:'你也可以挑一双鞋，让我为你单独拍一支。',
+      enter:'进入目录', more:'了解定制', studio:'私人定制', shoes:'{shoes} 双鞋，', pick:'这次你来选。',
+      how:'在目录里可以去抖音看我的作品预览，去小红书选穿搭。挑好鞋款，写下你想看的剧情和时长，把定制清单发给我就好。',
+      choose:'挑选鞋款', copy:'复制 QQ 号', copied:'已复制 QQ 号', manual:'长按号码即可复制',
+      copyright:'作品仅供购买者本人观看，请勿转发、搬运或转售。',
+      pause:'暂停动效', play:'播放动效', opening:'正在进入…', error:'目录加载失败，请再点一次试试。'
     },
     en: {
-      title: 'SeaMoon Catalog', subtitle: 'Enter your access code to browse the catalog.', language: 'Language',
-      qqContact: 'Contact on QQ',
-      patreonHome: 'My Patreon page',
-      code: 'Access code', placeholder: 'Enter your access code', show: 'Show access code', hide: 'Hide access code', enter: 'Open catalog', checking: 'Checking code…', opening: 'Loading catalog…',
-      incorrect: 'That code is incorrect. Try again.', unavailable: 'The catalog could not load. Please try again.', insecure: 'Open this page in a browser that supports secure connections.',
-      portrait: 'A wide-brimmed black hat shades her eyes. Silver satin and her rings catch the light.',
-      privateTitle: 'For private viewing only', audience: 'My work is for the purchaser’s personal viewing only.',
-      sharing: 'Please do not forward, repost, or resell it.', thanks: 'Thank you for respecting the care behind each piece.'
+      title:'SeaMoon · Original & custom videos', creator:'Original & custom videos',
+      hi:'Hi, I’m ', name:'SeaMoon.', about:'Explore the {videos} videos I’ve made so far.', personal:'Or pick a pair of shoes and I’ll film one just for you.',
+      enter:'Open catalog', more:'Custom videos', studio:'Custom videos', shoes:'{shoes} pairs.', pick:'Your choice.',
+      how:'In the catalog, open Douyin for previews or RedNote for outfits. Pick your shoes, describe the scene and length you have in mind, then send me your request.',
+      choose:'Choose shoes', copy:'Copy QQ number', copied:'Copied QQ number', manual:'Press and hold the number to copy it.',
+      copyright:'For the buyer’s personal viewing only. Please don’t share, repost or resell my work.',
+      pause:'Pause effects', play:'Play effects', opening:'Opening…', error:'Couldn’t load the catalog. Tap again to retry.'
     },
     ko: {
-      title: '해월 작품 목록', subtitle: '접속 암호를 입력해 작품 목록을 확인하세요.', language: '언어',
-      qqContact: 'QQ 연락처',
-      patreonHome: '내 Patreon 페이지',
-      code: '접속 암호', placeholder: '접속 암호를 입력해 주세요', show: '암호 표시', hide: '암호 숨기기', enter: '작품 목록 열기', checking: '암호 확인 중…', opening: '목록 불러오는 중…',
-      incorrect: '암호가 올바르지 않아요. 다시 입력해 주세요.', unavailable: '목록을 불러올 수 없어요. 다시 시도해 주세요.', insecure: '보안 연결을 지원하는 브라우저에서 열어 주세요.',
-      portrait: '챙이 넓은 검은 모자가 눈을 가리고, 은빛 새틴과 손가락의 반지에 빛이 감돈다.',
-      privateTitle: '개인 감상 전용 · 공유 금지', audience: '작품은 구매자 본인만 감상해 주세요.',
-      sharing: '전달, 무단 재게시 및 재판매를 금합니다.', thanks: '각 작품에 담긴 정성을 소중히 여겨 주세요.'
+      title:'씨문 SeaMoon · 오리지널 영상과 맞춤 제작', creator:'오리지널 영상 · 맞춤 제작',
+      hi:'저는 ', name:'씨문이에요.', about:'제가 촬영한 영상 {videos}편을 모아 뒀어요.', personal:'신발을 골라 주시면 원하시는 영상도 따로 찍어 드려요.',
+      enter:'작품 보기', more:'맞춤 제작', studio:'맞춤 제작', shoes:'신발 {shoes}켤레,', pick:'직접 골라 보세요.',
+      how:'목록에서 더우인으로 이동해 영상을 미리 보거나 샤오홍슈에서 의상을 골라 보세요. 신발을 고르고 원하는 장면과 길이를 적은 뒤 요청서를 보내 주세요.',
+      choose:'신발 고르기', copy:'QQ 번호 복사', copied:'복사한 QQ 번호', manual:'번호를 길게 눌러 복사해 주세요.',
+      copyright:'작품은 구매자 본인만 감상해 주세요. 공유, 무단 게시 및 재판매를 금합니다.',
+      pause:'효과 일시 정지', play:'효과 재생', opening:'여는 중…', error:'목록을 열 수 없어요. 다시 눌러 주세요.'
     },
     ja: {
-      title: '海月の作品一覧', subtitle: '閲覧用パスワードを入力して、作品一覧をご覧ください。', language: '言語',
-      qqContact: 'QQの連絡先',
-      patreonHome: '私のPatreonページ',
-      code: '閲覧用パスワード', placeholder: '閲覧用パスワードを入力してください', show: 'パスワードを表示', hide: 'パスワードを隠す', enter: '作品一覧を開く', checking: 'パスワードを確認中…', opening: '作品一覧を読み込み中…',
-      incorrect: 'パスワードが違います。もう一度入力してください。', unavailable: '作品一覧を読み込めませんでした。もう一度お試しください。', insecure: '安全な接続に対応するブラウザで開いてください。',
-      portrait: 'つばの広い黒い帽子が目元を隠し、銀色のサテンと指輪がほのかに光っている。',
-      privateTitle: '個人鑑賞用・共有禁止', audience: '作品は購入者ご本人のみご覧いただけます。',
-      sharing: '転送・無断転載・転売はお控えください。', thanks: '一作一作に込めた思いを大切にしていただけたら幸いです。'
+      title:'海月 SeaMoon · オリジナル動画とオーダー制作', creator:'オリジナル動画 · オーダー制作',
+      hi:'こんにちは、', name:'海月です。', about:'これまでに撮った動画を{videos}本集めました。', personal:'選んだ靴で、あなただけの一本を撮ります。',
+      enter:'作品一覧', more:'オーダー', studio:'オーダー制作', shoes:'{shoes}足から、', pick:'好きな一足を。',
+      how:'作品一覧から抖音で動画をプレビューしたり、小紅書で衣装を選んだりできます。靴を選び、ご希望のシーンと長さを記入して、依頼内容を私に送ってください。',
+      choose:'靴を選ぶ', copy:'QQ番号をコピー', copied:'コピーしたQQ番号', manual:'番号を長押ししてコピーしてください。',
+      copyright:'ご購入者本人のみご覧いただけます。共有・無断転載・転売はご遠慮ください。',
+      pause:'動きを止める', play:'動きを再生', opening:'読み込み中…', error:'読み込めませんでした。もう一度お試しください。'
     }
   };
-  const find = id => document.getElementById(id);
-  const menu = find('gate-language'), form = find('gate-form'), field = find('access-code'), button = find('enter');
-  const reveal = find('reveal');
-  const shell = document.querySelector('.shell');
-  const viewport = window.visualViewport || window;
-  let resizeTimer, fullHeight = 0, lastWidth = 0;
-  function fitEntry() {
-    if (viewport.scale && viewport.scale !== 1) return;
-    const height = Math.round(viewport.height || window.innerHeight);
-    const width = window.innerWidth;
-    if (width !== lastWidth || document.activeElement !== field) fullHeight = height;
-    lastWidth = width;
-    if (shell.style.getPropertyValue('--visible-height') !== height + 'px') {
-      shell.style.setProperty('--visible-height', height + 'px');
-    }
-    shell.classList.toggle('compact', height < 480 || fullHeight - height > 120);
-  }
-  function settleViewport() {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(fitEntry, 100);
-  }
-  fitEntry();
-  viewport.addEventListener('resize', settleViewport);
-  const preference = 'seamoon-catalog-language';
-  const translated = document.querySelectorAll('[data-copy]');
-  let notice = '', phase = '', pending;
-  try { const saved = localStorage.getItem(preference); if (Object.hasOwn(copy, saved)) menu.value = saved; } catch {}
+  const find = selector => document.querySelector(selector);
+  const all = selector => document.querySelectorAll(selector);
+  const menu = find('#gate-language'), motion = find('.motion'), hero = find('.hero');
+  const root = document.documentElement, preference = 'seamoon-catalog-language';
+  const studio = find('#studio'), fan = find('.fan'), depth = find('.depth');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = false, busy = null, noticeTimer;
+  try {
+    const saved = localStorage.getItem(preference);
+    if (Object.prototype.hasOwnProperty.call(words, saved)) menu.value = saved;
+  } catch {}
   function render() {
-    const words = copy[menu.value];
-    document.documentElement.lang = menu.value;
-    document.title = words.title;
-    for (const element of translated) element.textContent = words[element.dataset.copy];
-    menu.setAttribute('aria-label', words.language);
-    field.placeholder = words.placeholder;
-    const visible = field.type === 'text';
-    reveal.setAttribute('aria-pressed', String(visible));
-    reveal.setAttribute('aria-label', visible ? words.hide : words.show);
-    find('gate-portrait').setAttribute('aria-label', words.portrait);
-    renderStatus();
+    const copy = words[menu.value];
+    root.lang = menu.value;
+    document.title = copy.title;
+    motion.setAttribute('aria-label', copy[paused ? 'play' : 'pause']);
+    all('[data-copy]').forEach(el => {
+      const label = el.parentElement === busy ? 'opening' : el.dataset.copy;
+      el.textContent = copy[label].replace(/{(shoes|videos)}/g, (_, key) => release[key]);
+    });
+    all('.copy').forEach(b => b.setAttribute('aria-label', copy.copy + ' ' + b.querySelector('bdi').textContent));
   }
-  function renderStatus() {
-    const words = copy[menu.value];
-    find('enter-text').textContent = words[phase || 'enter'];
-    find('status').textContent = notice ? words[notice] : '';
-    button.disabled = !!phase || !window.crypto?.subtle;
-    form.setAttribute('aria-busy', String(!!phase));
-  }
+  render();
   menu.addEventListener('change', () => {
     try { localStorage.setItem(preference, menu.value); } catch {}
+    find('#notice').textContent = '';
     render();
   });
-  reveal.addEventListener('click', () => {
-    field.type = field.type === 'password' ? 'text' : 'password';
-    render();
-  });
-  field.addEventListener('input', () => {
-    if (field.hasAttribute('aria-invalid')) {
-      field.removeAttribute('aria-invalid'); notice = ''; renderStatus();
-    }
-  });
-  if (!window.crypto?.subtle) notice = 'insecure';
-  render();
-  function bytes(base64) {
-    const binary = atob(base64), result = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) result[i] = binary.charCodeAt(i);
-    return result;
+  function notify(text) {
+    clearTimeout(noticeTimer);
+    const status = find('#notice');
+    status.textContent = text;
+    noticeTimer = setTimeout(() => { status.textContent = ''; }, 2800);
   }
-  const fetchOptions = {credentials:'omit', referrerPolicy:'no-referrer'};
-  async function load() {
-    if (envelope.compact && typeof DecompressionStream === 'function' && typeof Blob.prototype.stream === 'function') {
-      const response = await fetch(envelope.compact, fetchOptions);
-      if (response.ok) {
-        const data = new Uint8Array(await response.arrayBuffer());
-        return {header:envelope, iv:data.subarray(0, 12), ciphertext:data.subarray(12), compressed:true};
-      }
-      if (response.status !== 404 && response.status !== 410) throw new Error('Unavailable');
+  all('.copy').forEach(button => button.addEventListener('click', async () => {
+    const number = button.querySelector('bdi'), icon = button.querySelector('use');
+    let done = false;
+    try { await navigator.clipboard.writeText(number.textContent); done = true; } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(number);
+      try { done = document.execCommand('copy'); } catch {}
+      if (done) selection.removeAllRanges();
     }
-    const response = await fetch('catalog-locked.bin?v=c4086116d86dba56d4fb', fetchOptions);
-    if (!response.ok) throw new Error('Unavailable');
+    if (!done) { notify(words[menu.value].manual); return; }
+    notify(words[menu.value].copied + ' ' + number.textContent);
+    icon.setAttribute('href', '#check');
+    button.classList.add('done');
+    setTimeout(() => { icon.setAttribute('href', '#duplicate'); button.classList.remove('done'); }, 2000);
+  }));
+
+  // The portrait, glints and silhouette move together, independently of the dust.
+  const dust = find('.dust');
+  for (let i = 1; i <= 57; i++) {
+    const point = document.createElement('i');
+    const size = (i % 7) / 4 + .5;
+    point.style.cssText = 'left:' + (i * 37.91 % 100) + '%;top:' + (i * i * 9.89 % 100) +
+      '%;width:' + size + 'px;height:' + size + 'px;animation-delay:-' + (i * 3.6 % 17) + 's;animation-duration:' + (7 + i % 8) + 's';
+    dust.append(point);
+  }
+  let frame = 0;
+  function place() {
+    frame = 0;
+    const still = paused || reduce.matches;
+    const pan = still ? 0 : Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / hero.offsetHeight));
+    depth.style.setProperty('--zoom', 1 + .155 * pan);
+    depth.style.setProperty('--y', 20 * pan + '%');
+    const spread = still ? 1 : Math.max(0, Math.min(1, (innerHeight - fan.getBoundingClientRect().top) / (innerHeight * .61)));
+    const angle = (1 - (1 - spread) ** 3);
+    fan.style.setProperty('--right', 9 + 53 * angle + '%');
+    fan.style.setProperty('--left', -9 - 53 * angle + '%');
+    fan.style.setProperty('--tiltR', 15 * angle + 'deg');
+    fan.style.setProperty('--tiltL', -15 * angle + 'deg');
+    fan.style.setProperty('--lift', 6 - 10 * angle + '%');
+    if (still) depth.style.translate = 'none';
+  }
+  function refresh() { if (!frame) frame = requestAnimationFrame(place); }
+  place();
+  window.addEventListener('scroll', refresh, {passive:true});
+  window.addEventListener('resize', refresh);
+  reduce.addEventListener?.('change', refresh);
+  hero.addEventListener('pointermove', e => {
+    if (paused || reduce.matches || e.pointerType !== 'mouse') return;
+    depth.style.translate = ((e.clientX / innerWidth - .5) * 22) + 'px ' + ((e.clientY / innerHeight - .5) * 14) + 'px';
+  });
+  hero.addEventListener('pointerleave', () => { depth.style.translate = 'none'; });
+  motion.addEventListener('click', () => {
+    paused = !paused;
+    root.classList.toggle('still', paused);
+    refresh();
+    render();
+  });
+  find('#more').addEventListener('click', () => {
+    find('#custom-title').focus({preventScroll:true});
+    studio.scrollIntoView({block:'start',behavior: paused || reduce.matches ? 'auto' : 'smooth'});
+  });
+
+  // Both index variants and the WebP packs are public and versioned together.
+  let packKey, pending;
+  async function read(file) {
+    const signal = typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(18000) : undefined;
+    const response = await fetch(file, {credentials:'omit', referrerPolicy:'no-referrer', signal});
+    if (!response.ok) throw new Error('Catalog unavailable');
     const data = new Uint8Array(await response.arrayBuffer());
-    const boundary = data.subarray(0, 2048).indexOf(10);
-    if (boundary < 0) throw new Error('Invalid catalog');
-    const header = JSON.parse(new TextDecoder().decode(data.subarray(0, boundary)));
-    return {header, iv:bytes(header.iv), ciphertext:data.subarray(boundary + 1)};
+    if (!packKey) {
+      const bytes = Uint8Array.from(atob(release.key), ch => ch.charCodeAt(0));
+      packKey = await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['decrypt']);
+    }
+    return crypto.subtle.decrypt({name:'AES-GCM', iv:data.subarray(0,12)}, packKey, data.subarray(12));
+  }
+  async function load() {
+    if (typeof DecompressionStream === 'function' && Blob.prototype.stream) {
+      try {
+        const packed = await read(release.compact);
+        return await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      } catch { /* Retry the uncompressed version on older webviews and during a cache refresh. */ }
+    }
+    return new TextDecoder().decode(await read('catalog-locked.bin?v=' + release.version));
   }
   function prepare() {
     if (!pending) {
-      const request = load();
-      pending = request;
-      request.catch(() => { if (pending === request) pending = null; });
+      pending = load();
+      pending.catch(() => { pending = null; });
     }
     return pending;
   }
-  field.addEventListener('focus', () => { if (window.crypto?.subtle) prepare(); });
-  async function verify(password, header) {
-    return codec.decode(header.wrappedKey, await engine.hashPassword(password, header.salt), header.salt, 2);
+  const lookUrls = [];
+  async function showLooks() {
+    if (release.looks.length < 3) { studio.classList.add('no-looks'); return; }
+    const packs = new Map();
+    try {
+      await Promise.all(release.looks.map(async ([file,start,size], i) => {
+        if (!packs.has(file)) packs.set(file, read(file));
+        const data = await packs.get(file);
+        if (!fan.isConnected) return;
+        const url = URL.createObjectURL(new Blob([data.slice(start,start+size)], {type:'image/webp'}));
+        lookUrls.push(url);
+        fan.children[i].src = url;
+      }));
+    } catch { studio.classList.add('no-looks'); }
   }
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (phase || !window.crypto?.subtle) return;
-    if (!field.value) {
-      notice = 'placeholder'; field.setAttribute('aria-invalid', 'true'); renderStatus(); field.focus();
+  let observer;
+  if (window.IntersectionObserver) {
+    observer = new IntersectionObserver(events => {
+      if (events.some(e => e.isIntersecting)) { observer.disconnect(); showLooks(); }
+    }, {rootMargin:'120px'});
+    observer.observe(fan);
+  } else { showLooks(); }
+
+  async function enter(button) {
+    if (busy) return;
+    busy = button;
+    button.setAttribute('aria-busy', 'true');
+    find('#notice').textContent = '';
+    render();
+    let html;
+    try {
+      html = await prepare();
+      if (!html.startsWith('<!doctype html>')) throw new Error('Invalid catalog');
+    } catch {
+      pending = null;
+      busy = null;
+      button.removeAttribute('aria-busy');
+      render();
+      notify(words[menu.value].error);
       return;
     }
-    const password = field.value;
-    phase = 'checking'; notice = ''; field.removeAttribute('aria-invalid'); renderStatus();
-    const prepared = prepare();
+    const custom = button.id === 'choose';
+    const language = menu.value;
+    const address = new URL(location.href);
+    if (custom) address.hash = '';
+    cancelAnimationFrame(frame);
+    observer?.disconnect();
+    reduce.removeEventListener?.('change',refresh);
+    lookUrls.forEach(url => URL.revokeObjectURL(url));
+    clearTimeout(noticeTimer);
+    pending = null;
+    // Preserve old work and category bookmarks and let Back return to the introduction.
     try {
-      let result = await verify(password, envelope);
-      if (field.value !== password) return;
-      if (!result.success) {
-        notice = 'incorrect'; field.setAttribute('aria-invalid', 'true'); field.focus(); field.select();
-        return;
-      }
-      phase = 'opening'; renderStatus();
-      const {header, iv, ciphertext, compressed} = await prepared;
-      if (header.wrappedKey !== envelope.wrappedKey) {
-        result = await verify(password, header);
-        if (!result.success) throw new Error('Catalog release changed');
-      }
-      const key = await crypto.subtle.importKey('raw', bytes(result.decoded), 'AES-GCM', false, ['decrypt']);
-      const clear = await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, ciphertext);
-      const catalog = compressed
-        ? await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
-        : JSON.parse(new TextDecoder().decode(clear));
-      let html = catalog.html;
-      if (Object.keys(catalog.covers).length) {
-        const urls = new Map();
-        html = html.replace(/(href|src)="([fomsb]\d{3}-\d+-[0-9a-f]{8}\.webp)"/g, (_, attr, name) => {
-          if (!urls.has(name)) urls.set(name, URL.createObjectURL(new Blob([bytes(catalog.covers[name])], {type:'image/webp'})));
-          return attr + '="' + urls.get(name) + '"';
-        });
-      }
-      if (field.value !== password) return;
-      const address = location.href;
-      field.value = ''; pending = null;
-      clearTimeout(resizeTimer);
-      viewport.removeEventListener('resize', settleViewport);
-      document.open();
-      if (location.href !== address) history.replaceState(null, '', address);
-      document.write(html);
-      document.close();
-    } catch { if (pending === prepared) pending = null; notice = 'unavailable'; }
-    finally { if (form.isConnected) { phase = ''; renderStatus(); } }
+      history.replaceState({seamoonIntro:true}, '');
+      history.pushState(null, '', address);
+    } catch {}
+    window.scrollTo(0,0);
+    document.open();
+    if (location.href !== address.href) history.replaceState(null, '', address);
+    document.write(html);
+    document.close();
+    window.addEventListener('popstate', event => {
+      if (event.state?.seamoonIntro) location.reload();
+    });
+    // Carry the choice through even in an in-app browser with disabled storage.
+    const picker = find('#language');
+    if (picker && picker.value !== language) {
+      picker.value = language;
+      picker.dispatchEvent(new Event('change'));
+    }
+    if (custom) find('.custom-entry')?.click();
+  }
+  all('.enter').forEach(button => {
+    button.addEventListener('click', () => enter(button));
+    for (const event of ['focus','pointerenter','pointerdown']) button.addEventListener(event, prepare);
   });
 })();
 </script>
