@@ -609,24 +609,45 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
 }
 .look-caption {
   display:grid; place-items:center; position:relative; width:100%;
-  grid-template-rows:minmax(44px,auto) auto; gap:9px;
+  grid-template: minmax(44px,auto) auto / minmax(0,1fr); gap:9px;
 }
 .look-caption > :is(button, p) { grid-area:1 / 1; }
-.look-rednote {
-  display:inline-flex; align-items:center; justify-content:center; gap:10px; grid-row:2;
+.look-profiles {
+  grid-row:2; display:flex; gap:clamp(8px,2.5vw,14px); max-width:100%; min-width:0;
+}
+.look-profiles a {
+  display:flex; align-items:center; justify-content:center; gap:10px; min-width:0;
   min-height:46px; padding:7px 20px 7px 14px; border-radius:100px;
-  font-size:15px; font-weight:550; color:#fff7fa; letter-spacing:.025em;
-  border:1px solid #ff8b9d82; background:linear-gradient(114deg,#d4173c,#ac1031 72%,#8d102e);
-  box-shadow:inset 0 1px #ffffff20,0 5px 25px -8px #f51a4c70;
+  font-size:15px; font-weight:550; color:#fff7fa; line-height:1.25; letter-spacing:.025em;
+  border:1px solid transparent; text-wrap:balance;
+  box-shadow:inset 0 1px #ffffff20,0 5px 25px -8px var(--glow);
   transition:transform .25s,box-shadow .25s;
 }
-.look-rednote img { display:block; border-radius:8px; }
-.look-rednote .icon { font-size:17px; margin-left:2px; transition:transform .25s; }
-@media (hover:hover) {
-  .look-rednote:hover { transform:translateY(-2px); box-shadow:inset 0 1px #fff3,0 6px 30px -5px #f51a4c87; }
-  .look-rednote:hover .icon { transform:translate(2px,-2px); }
+.look-profiles .look-rednote {
+  --glow:#f51a4c70; border-color:#ff8b9d82;
+  background:linear-gradient(114deg,#d4173c,#ac1031 72%,#8d102e);
 }
-.look-rednote:active { transform:scale(.97); }
+.look-douyin {
+  --glow:#39cdda40;
+  background:linear-gradient(114deg,#102025,#0c0c12 53%,#200f19) padding-box,
+             linear-gradient(118deg,#52f4eb,#9bbdc15c 42%,#cc597a70 70%,#ff386c) border-box;
+}
+.look-profiles img { display:block; flex:none; border-radius:8px; }
+.look-profiles .icon { font-size:17px; margin-left:2px; transition:transform .25s; }
+@media (hover:hover) {
+  .look-profiles a:hover { transform:translateY(-2px); box-shadow:inset 0 1px #fff3,0 6px 30px -5px var(--glow); }
+  .look-profiles a:hover .icon { transform:translate(2px,-2px); }
+}
+.look-profiles a:active { transform:scale(.97); }
+@media (max-width:540px), (max-height:560px) and (orientation:landscape) {
+  .look-profiles a { font-size:clamp(13px,3.55vw,14px); gap:5px; padding:6px 10px; letter-spacing:0; min-height:44px; }
+  .look-profiles img { width:22px; height:22px; border-radius:7px; }
+  .look-profiles .icon { font-size:14px; margin:0; }
+}
+@media (max-width:374px) {
+  .look-profiles .icon { display:none; }
+  .look-profiles a { padding-inline:8px; }
+}
 .look-caption .lede {
   margin:0; color:#dbccd8; font-size:clamp(14px,1.18vw,18px); max-width:37em; line-height:1.65;
   letter-spacing:.02em; text-wrap:balance; white-space:pre-line;
@@ -668,7 +689,7 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
   .look-pin .look-copy h2 { font-size:clamp(25px,8vh,39px); margin:0 auto; }
   .look-caption { display:flex; align-items:center; justify-content:center; gap:20px; min-height:44px; }
   #unfold:not([hidden]) + .lede { display:none; }
-  .look-rednote { flex:none; min-height:44px; font-size:14px; }
+  .look-profiles { flex-shrink:0; }
   .look-caption .lede { font-size:12px; line-height:1.4; }
   #unfold:not([hidden]) { gap:1px; font-size:12px; min-height:39px; }
 }
@@ -1166,11 +1187,18 @@ html.reading,html.reading body { overflow:hidden; }
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6l8 7 8-7m-16 6 8 7 8-7"/></svg>
         </button>
         <p class="lede" data-copy="findLooks"></p>
-        <a class="look-rednote" href="https://xhslink.cn/o/92HBRjKv1UA" rel="external noopener noreferrer" target="_blank">
-          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACxklEQVR42u2XTUhUURTHf2+IUtNRw+8MokjFhW4UrbAQJAkkFEMFNRcKlZVCmxIsg4gRMvrARBcl0RQlJJKQVsLkIjIyMU3TqSiIRM38GM0cnWlanCeD+hBaNLOZ/+aee+577/zuOfe+y1UAHNGpUYABSAP0/F9ZgA6gQhk2mRU1+GsgANdqGkjSqTN3dXDUmAadmnZ3KU3ngpqvJ70ON8sD4AFwO8AGTa+iwEAHvB+CnBNrx43XIGYnpOVDWLDYy/o+BgNmOJAC58thwQqXauFtP4z+gL0J8OkrjE2sAwCgUwRktRLjICEObjfBtAWKsuF4oXP8aSdcboDqs9L38YYrlfB7AcovQIMBHrVBZc2qEvj6wMkiyD64NmhpIeRmiH00X9rFRfH3foC2F+Lr6oH2TrDMQe0dmf3MLDS3g7cXpO6B641w66HGGggLEYD0fWsBig5DSR6EBEkKAY4VQHwsdHbBE5P4XvUIzDKA1Sr2vRYZX1qCeiN8+aYBEOgv7dSMxrllgQA9TExKGt8Nir/eqF2+mxehuxX0frA1FO5eFX/eIWiqg+2RWgDqkTCpBTADvptlTbzpg6gdMPgRhj5rA9j/gM3u7C8uySQcDoiLgeJcDYCIUGnV1blC4z8leGgQZKVLPWN3QUGWNkBZFSRngmUWRsbETs6EnFL1CPLV2IZz89L2Dq79YN8Q7E8Gmw1edsONRgG63/Jvm345huZ/oOUZpO6GkVE4V+ZMHcDj5xC8Bex2aKyRLTVghsR4edbbS54rzoWcDDhjgO7+lZFOl0BkuNgLVo0S2GxwqgompmBbOPyahwetzrJU10F+pizWiFABLj0idqC/1NfPV/qbNsp7DsQPMDIOKYlSEqMzc4ojOtXhOYw8AB4AdwNY3BjfolMviu5Shw6oUC+KuOFyWqFThk1mIAlodlE5LGqsJGXYZP4LgojjQK7PdlUAAAAASUVORK5CYII=" width="26" height="26" alt="">
-          <span data-copy="rednote">我的小红书</span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg>
-        </a>
+        <div class="look-profiles">
+          <a class="look-rednote" href="https://xhslink.cn/o/92HBRjKv1UA" rel="external noopener noreferrer" target="_blank">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACxklEQVR42u2XTUhUURTHf2+IUtNRw+8MokjFhW4UrbAQJAkkFEMFNRcKlZVCmxIsg4gRMvrARBcl0RQlJJKQVsLkIjIyMU3TqSiIRM38GM0cnWlanCeD+hBaNLOZ/+aee+577/zuOfe+y1UAHNGpUYABSAP0/F9ZgA6gQhk2mRU1+GsgANdqGkjSqTN3dXDUmAadmnZ3KU3ngpqvJ70ON8sD4AFwO8AGTa+iwEAHvB+CnBNrx43XIGYnpOVDWLDYy/o+BgNmOJAC58thwQqXauFtP4z+gL0J8OkrjE2sAwCgUwRktRLjICEObjfBtAWKsuF4oXP8aSdcboDqs9L38YYrlfB7AcovQIMBHrVBZc2qEvj6wMkiyD64NmhpIeRmiH00X9rFRfH3foC2F+Lr6oH2TrDMQe0dmf3MLDS3g7cXpO6B641w66HGGggLEYD0fWsBig5DSR6EBEkKAY4VQHwsdHbBE5P4XvUIzDKA1Sr2vRYZX1qCeiN8+aYBEOgv7dSMxrllgQA9TExKGt8Nir/eqF2+mxehuxX0frA1FO5eFX/eIWiqg+2RWgDqkTCpBTADvptlTbzpg6gdMPgRhj5rA9j/gM3u7C8uySQcDoiLgeJcDYCIUGnV1blC4z8leGgQZKVLPWN3QUGWNkBZFSRngmUWRsbETs6EnFL1CPLV2IZz89L2Dq79YN8Q7E8Gmw1edsONRgG63/Jvm345huZ/oOUZpO6GkVE4V+ZMHcDj5xC8Bex2aKyRLTVghsR4edbbS54rzoWcDDhjgO7+lZFOl0BkuNgLVo0S2GxwqgompmBbOPyahwetzrJU10F+pizWiFABLj0idqC/1NfPV/qbNsp7DsQPMDIOKYlSEqMzc4ojOtXhOYw8AB4AdwNY3BjfolMviu5Shw6oUC+KuOFyWqFThk1mIAlodlE5LGqsJGXYZP4LgojjQK7PdlUAAAAASUVORK5CYII=" width="26" height="26" alt="">
+            <span data-copy="rednote">我的小红书</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg>
+          </a>
+          <a class="look-douyin" href="https://v.douyin.com/EcZOLVcOyJw/" rel="external noopener noreferrer" target="_blank">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC30lEQVR42s2XT0hUURTGf2/UEl3MW1ggxHhJCCFCd1JIDi3aCDVBtAhD2whCgksXyUy7WpRKu6Aco228MKWF1Lx2rXKgWbTRGScIqqn3JjRhzDktZtSZ5jnOX+uDA49777nfd887995zIQMFhAALkEMwI8u5S35YxLlm7YgwqpooZefb5EQ5/iGqXknKFiOdkmh6O2Ozr8Sgt5woVC8glN6SXVjrYunXSvZ3UWvorej+Qby0lexS2whkEfI/LHWO+ggQEfHPPhY6PP9OgIiIkU6J+vZp391R+xz4Cz6tiWjbCZZPnsOgt6C/9gJiXx2be2jFR3tBe2Npme2G7jPQ4QG3G+YXYS3uPHbuDXbsM7p/ENTxA6duPJB4bDRjuhsdDaVpqKSL2NNnhEk6uoWDBnPBGfzeq6ju09CjIBwrU0CHB5YWQHnwag34G5rxatnhrlME6eQm7/d1DxInaD7Aa7bho51u3Og0lSggh3yqoZlx19GKU8IkgUli337nJKwReSkojMCN66A8DLuO7JHbGzCzANMvM996ax0FXB4AwJ+78it3wYxgkmCGFcJ2so4Czvfh0xpRWvbvmBEwIwSJF026SuFy2nq72Q7wNgLAHT7WJQcKBdhJ9OTPvOvVJEGMX867pcB/o0oBa/HMAbSDoQso/Ziz96UBh1MoVqWA+UVskbwIqKlbKFryx/X3weQECtfeL7M3IBx1jlbJBUmHR7xb6wXX6nJ0VdT9e5lrdWlBSNmip5IS+pHYGzT7WgSfDOEp50p3aBwblWXre4GIaHpbAr83ZXhrQ/zbmxJNb+d0fhFRIxLlYrk1hXOH98kjKRnWuogaqWT1xSuiQCBwMHnowy55gK5KqqriA8bVWbGmn4ssr4plWXvhNt6JeG+L4BPBJ+N0VlTSadnHgV4sSxUtBOiin7a83WCzxRxxplkpO/NzESpHsU6TKFpE0VKL9+GL/+JxuiPCOETi0A75H6GAdEqzlkwtAAAAAElFTkSuQmCC" width="26" height="26" alt="Douyin">
+            <span data-copy="douyin">关注我看作品预览</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -1354,7 +1382,8 @@ html.reading,html.reading body { overflow:hidden; }
       title:'海月 SeaMoon · 原创视频与私人定制', creator:'原创视频 · 私人定制',
       hi:'嗨，我是', name:'海月。', about:'这里收录了我拍的 {videos} 支视频。', personal:'你也可以挑一双鞋，让我为你单独拍一支。',
       enter:'进入目录', more:'了解定制', studio:'私人定制', shoes:'{shoes} 双鞋，', pick:'这次你来选。',
-      seeLooks:'下滑看日常穿搭', offCamera:'镜头之外', unfold:'下滑展开', findLooks:'我在小红书分享穿搭，在抖音发预览。', rednote:'我的小红书',
+      seeLooks:'下滑看日常穿搭', offCamera:'镜头之外', unfold:'下滑展开', findLooks:'我在小红书分享穿搭，在抖音发预览。',
+      rednote:'我的小红书', douyin:'关注我看作品预览',
       how:'挑好鞋款，写下想看的剧情和时长，\n把定制清单发给我就好。',
       choose:'挑选鞋款', copy:'复制 QQ 号', copied:'已复制 QQ 号', manual:'长按号码即可复制',
       copyright:'作品仅供购买者本人观看，请勿转发、搬运或转售。',
@@ -1364,7 +1393,8 @@ html.reading,html.reading body { overflow:hidden; }
       title:'SeaMoon · Original & custom videos', creator:'Original & custom videos',
       hi:'Hi, I’m ', name:'SeaMoon.', about:'Explore the {videos} videos I’ve made so far.', personal:'Or pick a pair of shoes and I’ll film one just for you.',
       enter:'Open catalog', more:'Custom videos', studio:'Custom videos', shoes:'{shoes} pairs.', pick:'Your choice.',
-      seeLooks:'Scroll for everyday looks', offCamera:'Off camera', unfold:'Scroll to unfold', findLooks:'I share outfits on RedNote and video previews on Douyin.', rednote:'My RedNote',
+      seeLooks:'Scroll for everyday looks', offCamera:'Off camera', unfold:'Scroll to unfold', findLooks:'I share outfits on RedNote and video previews on Douyin.',
+      rednote:'My RedNote', douyin:'Follow for video previews',
       how:'Pick your shoes, describe the scene and length you have in mind, then send me your request.',
       choose:'Choose shoes', copy:'Copy QQ number', copied:'Copied QQ number', manual:'Press and hold the number to copy it.',
       copyright:'For the buyer’s personal viewing only. Please don’t share, repost or resell my work.',
@@ -1374,7 +1404,8 @@ html.reading,html.reading body { overflow:hidden; }
       title:'씨문 SeaMoon · 오리지널 영상과 맞춤 제작', creator:'오리지널 영상 · 맞춤 제작',
       hi:'저는 ', name:'씨문이에요.', about:'제가 촬영한 영상 {videos}편을 모아 뒀어요.', personal:'신발을 골라 주시면 원하시는 영상도 따로 찍어 드려요.',
       enter:'작품 보기', more:'맞춤 제작', studio:'맞춤 제작', shoes:'신발 {shoes}켤레,', pick:'직접 골라 보세요.',
-      seeLooks:'아래로 내려 일상 코디 보기', offCamera:'카메라 밖에서', unfold:'아래로 스크롤해 펼치기', findLooks:'샤오홍슈에는 코디를, 더우인에는 영상 미리보기를 올려요.', rednote:'내 샤오홍슈',
+      seeLooks:'아래로 내려 일상 코디 보기', offCamera:'카메라 밖에서', unfold:'아래로 스크롤해 펼치기', findLooks:'샤오홍슈에는 코디를, 더우인에는 영상 미리보기를 올려요.',
+      rednote:'내 샤오홍슈', douyin:'팔로우하고 영상 미리 보기',
       how:'신발을 고르고 원하는 장면과 길이를 적은 뒤 요청서를 보내 주세요.',
       choose:'신발 고르기', copy:'QQ 번호 복사', copied:'복사한 QQ 번호', manual:'번호를 길게 눌러 복사해 주세요.',
       copyright:'작품은 구매자 본인만 감상해 주세요. 공유, 무단 게시 및 재판매를 금합니다.',
@@ -1384,7 +1415,8 @@ html.reading,html.reading body { overflow:hidden; }
       title:'海月 SeaMoon · オリジナル動画とオーダー制作', creator:'オリジナル動画 · オーダー制作',
       hi:'こんにちは、', name:'海月です。', about:'これまでに撮った動画を{videos}本集めました。', personal:'選んだ靴で、あなただけの一本を撮ります。',
       enter:'作品一覧', more:'オーダー', studio:'オーダー制作', shoes:'{shoes}足から、', pick:'好きな一足を。',
-      seeLooks:'下にスクロールして普段のコーデへ', offCamera:'カメラの向こう側', unfold:'下にスクロールして開く', findLooks:'コーデは小紅書で、動画の予告は抖音で紹介しています。', rednote:'私の小紅書',
+      seeLooks:'下にスクロールして普段のコーデへ', offCamera:'カメラの向こう側', unfold:'下にスクロールして開く', findLooks:'コーデは小紅書で、動画の予告は抖音で紹介しています。',
+      rednote:'私の小紅書', douyin:'フォローして予告編を見る',
       how:'靴を選び、ご希望のシーンと長さを記入して、依頼内容を私に送ってください。',
       choose:'靴を選ぶ', copy:'QQ番号をコピー', copied:'コピーしたQQ番号', manual:'番号を長押ししてコピーしてください。',
       copyright:'ご購入者本人のみご覧いただけます。共有・無断転載・転売はご遠慮ください。',
