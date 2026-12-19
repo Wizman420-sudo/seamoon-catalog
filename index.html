@@ -1043,6 +1043,17 @@ html.reading,html.reading body { overflow:hidden; }
   #unseal,#degrees button[aria-pressed=true] { outline:2px solid ButtonText; outline-offset:-3px; }
 }
 
+.intro .lucky-entry {
+  display:inline-flex; width:fit-content; align-items:center; min-height:40px;
+  gap:12px; margin-top:clamp(12px,2.2vh,25px); padding:0 17px 0 12px;
+  background:linear-gradient(108deg,#be76932e,#ebc18f0a); color:#ffe6cc;
+  border:1px solid #e9bf9154; border-radius:99px; font-size:14px;
+  letter-spacing:.05em; text-decoration:none; transition:background-color .3s,border-color .3s;
+}
+.lucky-entry svg {width:21px; height:21px; color:#ffdbad; filter:drop-shadow(0 0 6px #ffaeb555)}
+.lucky-entry b {font-weight:500; color:#ffc8dd; padding-right:11px; border-right:1px solid #ffdeb948; font-size:.88em}
+.lucky-entry:hover,.lucky-entry:focus-visible {background-color:#8d5b7040; border-color:#ffdcafa6}
+@media(max-width:560px),(max-height:670px){.intro .lucky-entry{margin-top:11px; min-height:37px; font-size:13px; gap:9px}}
 /* Keep the full Chinese name together, including on narrow portrait screens. */
 .members {display:inline-flex;align-items:center;min-height:40px;white-space:nowrap;color:#f5d8e4}
 [lang=zh-CN] #welcome {font-size:clamp(39px,min(5.1vw,9vh),94px);white-space:nowrap}
@@ -1127,6 +1138,10 @@ html.reading,html.reading body { overflow:hidden; }
         <button id="enter" class="enter" data-open-catalog type="button"><span data-copy="enter">进入目录</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         <button id="more" class="more" type="button" aria-controls="studio"><span data-copy="more">了解定制</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
       </div>
+      <a class="lucky-entry" id="lucky-entry">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2a10 10 0 1 0 9 13A8.3 8.3 0 0 1 13 2ZM18 2q0 5-4 5 4 0 4 5 0-5 5-5-5 0-5-5Z"/></svg>
+        <b>限时活动</b><span>幸运转盘</span><i aria-hidden="true">↗</i>
+      </a>
       <noscript>请开启 JavaScript 后进入目录。</noscript>
     </div>
     <div class="bar">
@@ -1760,6 +1775,11 @@ html.reading,html.reading body { overflow:hidden; }
     const members = find('.members');
     members.textContent = {'zh-CN':'月光图鉴',en:'Album',ko:'도감',ja:'図鑑'}[menu.value];
     members.href = memberURL(false,false);
+    const eventLink=find('#lucky-entry');
+    eventLink.href=new URL('/wheel?lang='+menu.value,members.href).href;
+    const eventCopy={en:['Limited event','Lucky Wheel'],ko:['기간 한정','행운의 룰렛'],ja:['期間限定','ラッキールーレット']}[menu.value]||['限时活动','幸运转盘'];
+    eventLink.querySelector('b').textContent=eventCopy[0];
+    eventLink.querySelector('span').textContent=eventCopy[1];
     invitation.translate(menu.value);
     renderCloset(copy);
     document.title = copy.title;
