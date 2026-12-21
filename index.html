@@ -1043,6 +1043,20 @@ html.reading,html.reading body { overflow:hidden; }
   #unseal,#degrees button[aria-pressed=true] { outline:2px solid ButtonText; outline-offset:-3px; }
 }
 
+
+.wheel-prices {display:none; list-style:none; margin:0; padding:0; font-variant-numeric:tabular-nums}
+.wheel-prices li {white-space:nowrap; text-align:center}
+.wheel-prices li + li {border-left:1px solid #edc79e42}
+html[lang="zh-CN"] .wheel-prices[lang="zh-CN"],
+html[lang="en"] .wheel-prices[lang="en"],
+html[lang="ko"] .wheel-prices[lang="ko"],
+html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.intro .wheel-prices {margin-top:10px; width:min(100%,324px); color:#e7d4cc; font-size:12px; line-height:1.35}
+.intro .wheel-prices strong {font-weight:600; color:#ffe1b8; font-size:14px}
+.intro .wheel-prices span {margin-left:2px; color:#f4e1ea}
+.intro .wheel-prices:lang(en) span {display:block}
+@media(max-width:365px){.intro .wheel-prices span{display:block}}
 .intro .lucky-entry {
   display:inline-flex; width:fit-content; align-items:center; min-height:40px;
   gap:12px; margin-top:clamp(12px,2.2vh,25px); padding:0 17px 0 12px;
@@ -1141,6 +1155,10 @@ html.reading,html.reading body { overflow:hidden; }
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2a10 10 0 1 0 9 13A8.3 8.3 0 0 1 13 2ZM18 2q0 5-4 5 4 0 4 5 0-5 5-5-5 0-5-5Z"/></svg>
         <b>限时活动</b><span>幸运转盘</span><i aria-hidden="true">↗</i>
       </a>
+      <ul class="wheel-prices" lang="zh-CN" role="list" aria-label="抽奖价格"><li><strong>99</strong> 金币 <span>1 次</span></li><li><strong>168</strong> 金币 <span>2 次</span></li><li><strong>218</strong> 金币 <span>3 次</span></li></ul>
+<ul class="wheel-prices" lang="en" role="list" aria-label="Spin prices"><li><strong>99</strong> coins <span>1 spin</span></li><li><strong>168</strong> coins <span>2 spins</span></li><li><strong>218</strong> coins <span>3 spins</span></li></ul>
+<ul class="wheel-prices" lang="ko" role="list" aria-label="추첨 가격"><li><strong>99</strong> 코인 <span>1회</span></li><li><strong>168</strong> 코인 <span>2회</span></li><li><strong>218</strong> 코인 <span>3회</span></li></ul>
+<ul class="wheel-prices" lang="ja" role="list" aria-label="抽選料金"><li><strong>99</strong> コイン <span>1回</span></li><li><strong>168</strong> コイン <span>2回</span></li><li><strong>218</strong> コイン <span>3回</span></li></ul>
       <noscript>请开启 JavaScript 后进入目录。</noscript>
     </div>
     <div class="bar">
