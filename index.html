@@ -345,69 +345,288 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
 }
 .closet-open,.closet-open body { overflow:hidden; }
 #closet {
-  --pad:clamp(20px,4vw,36px); position:fixed; inset:0; margin:auto;
-  padding:0; width:min(554px,calc(100vw - 36px)); max-width:100%; height:fit-content;
-  max-height:none; border-radius:30px; background:#111017; color:#faf8fc;
-  border:1px solid #eed9ff30; box-shadow:0 28px 120px #000b; overflow:hidden; z-index:8;
+  --pad:clamp(19px,3.15vw,34px);
+  --cream:#ffdfcb; --ink:#150f16; --rose:#fbd0cb;
+  --book:"Iowan Old Style","Baskerville","Songti SC","STSong","Hiragino Mincho ProN","AppleMyungjo",serif;
+  position:fixed; inset:0; margin:auto; padding:0; width:min(1050px,calc(100vw - 36px));
+  max-width:100%; height:fit-content; max-height:none; border-radius:27px;
+  background:#131117; color:#faf6f6; border:1px solid #e5c5d630;
+  box-shadow:0 28px 120px #000c; overflow:hidden; z-index:8;
+  font-variant-numeric:tabular-nums;
 }
-#closet:not([open]) { display:none; }
-#closet::backdrop { background:#030207c9; -webkit-backdrop-filter:blur(11px); backdrop-filter:blur(11px); }
+#closet:not([open]),#closet [hidden] { display:none!important; }
+#closet:focus-visible { outline:none; }
+#closet::backdrop { background:#040209c7; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+#closet :focus-visible { outline:2px solid var(--rose); outline-offset:2px; }
+#closet :is(.closet-body,.closet-filters button):focus-visible { outline-offset:-3px; }
 .closet-sheet {
-  display:flex; flex-direction:column; max-height:90vh;
-  max-height:min(90dvh,940px); background:linear-gradient(160deg,#251e2c 0%,#14121b 27%,#100f15 65%);
+  position:relative; display:flex; flex-direction:column; height:min(94vh,1000px); height:min(94dvh,1000px);
+  background:linear-gradient(150deg,#251923 0,#151219 30%,#100f14 75%);
 }
 .closet-head {
-  position:relative; flex:none; isolation:isolate; padding:26px var(--pad) 18px;
-  border-bottom:1px solid #ffffff15; overflow:hidden;
-  background:radial-gradient(ellipse 62% 105% at 80% 0%,#ab6e9445,transparent);
+  position:relative; flex:none; isolation:isolate; padding:21px 62px 17px var(--pad); overflow:hidden;
+  background:radial-gradient(ellipse 45% 190% at 83% 120%,#b55c5c50,transparent),
+    linear-gradient(105deg,#241922 3%,#2c1b25 52%,#48232e 83%,#22161f);
 }
-.closet-head::before,.closet-head::after {
-  content:""; position:absolute; z-index:-1; top:-170px; right:-23px; width:300px; height:300px;
-  border-radius:50%; border:1px solid #f6c6e641; box-shadow:0 1px 15px #ffd8ee16;
-}
-.closet-head::after { inset:-220px -72px auto auto; border-color:#f6c6e626; }
-.closet-id { display:flex; align-items:center; gap:7px; color:#efc9df; font-size:14px; font-weight:600; letter-spacing:-.02em; }
-.closet-id svg { width:18px; height:18px; }
-#closet-title { font-size:clamp(28px,5vw,38px); line-height:1.25; margin:10px 0 0; letter-spacing:-.035em; }
+.closet-sky { position:absolute; z-index:-1; pointer-events:none; height:100%; right:5%; top:0; }
+.closet-crescent { filter:drop-shadow(0 0 10px #ffba8a63); }
+.closet-id { color:#f2bfaf; display:flex; align-items:center; gap:10px; text-transform:uppercase; font:500 11px/1.3 var(--book); letter-spacing:.33em; }
+.closet-id::after { content:""; width:43px; height:1px; background:linear-gradient(90deg,#e2a18e99,transparent); }
+#closet-title { color:#fff6f1; font:600 clamp(29px,3.2vw,36px)/1.2 var(--book); margin:5px 0; letter-spacing:.065em; }
+#closet-title:lang(en) { font-style:italic; letter-spacing:0; }
+#closet-statement { color:#e6ced3; font-size:13px; line-height:1.4; letter-spacing:.025em; }
 .closet-close {
-  position:absolute; right:16px; top:16px; width:44px; height:44px; border-radius:50%; display:grid; place-items:center;
-  color:#fff1f7; background:#ffffff0e; border:1px solid #ffffff20;
+  position:absolute; right:var(--pad); top:20px; width:42px; height:42px; border-radius:50%; display:grid;
+  place-items:center; background:#17111b66; border:1px solid #fff1f131; color:#fff1f7; z-index:2;
 }
 .closet-close .icon { font-size:20px; }
-.closet-close:hover { background:#ffffff22; }
-#closet-statement { margin-top:7px; display:flex; align-items:center; gap:9px; font-size:14px; color:#f7e9f2; line-height:1.48; }
-#closet-statement span { flex-shrink:0; font-weight:550; font-size:12px; padding:2px 7px; border-radius:5px; color:#ffdfed; background:#ff94c31f; }
-#closet-statement strong { font-weight:500; }
+.closet-filters {
+  display:flex; gap:clamp(20px,3vw,42px); flex:none; padding:0 var(--pad); border-bottom:1px solid #ffffff13;
+  overflow:auto hidden; scrollbar-width:none; background:#18151bd1;
+}
+.closet-filters::-webkit-scrollbar { display:none; }
+.closet-filters button {
+  position:relative; flex:none; min-height:51px; padding:0 1px; color:#bfb3bc; font-size:15px; font-weight:500;
+}
+.closet-filters sup { margin-left:5px; font-size:10px; top:-.35em; opacity:.8; }
+.closet-filters [aria-pressed=true] { color:var(--cream); font-weight:600; }
+.closet-filters [aria-pressed=true]::after {
+  content:""; position:absolute; bottom:0; height:2px; left:0; right:0; background:var(--cream);
+  border-radius:2px; box-shadow:0 -3px 11px #fdb89e6b;
+}
 .closet-body {
-  padding:0 var(--pad) 24px; overflow:auto; overscroll-behavior:contain; min-height:0;
-  scrollbar-width:thin; scrollbar-color:#90758466 transparent;
+  padding:22px var(--pad) 0; overflow:auto; overscroll-behavior:contain; min-height:0; flex:1;
+  scrollbar-width:thin; scrollbar-color:#90758466 transparent; overflow-anchor:none;
 }
-.closet-body:focus-visible { outline-offset:-3px; }
-.closet-body h3 { font-size:15px; letter-spacing:.04em; margin:23px 0 7px; font-weight:600; line-height:1.4; color:var(--accent); }
-.closet-body h3::before { content:""; display:inline-block; width:5px; height:5px; margin:0 9px 3px 1px; transform:rotate(45deg); background:currentColor; }
-.closet-body dl { margin:0; display:grid; grid-template-columns:1fr max-content; font-size:16px; line-height:1.45; }
-.closet-body dt,.closet-body dd { margin:0; padding:10px 0; }
-.closet-body :is(dt,dd):nth-child(n+3) { border-top:1px solid #ffffff10; }
-.closet-body dt { padding-right:16px; }
-.closet-body dd { text-align:right; font-variant-numeric:tabular-nums; font-weight:570; color:#fff4f9; letter-spacing:.02em; }
-.closet-body p { color:#c4bfce; font-size:14px; line-height:1.68; margin-top:5px; }
-.closet-body .offers { display:grid; grid-template-columns:repeat(3,1fr); margin:12px 0; padding:14px 4px; border-radius:16px; background:#f6c4ef0d; }
-.offers div { text-align:center; display:grid; gap:4px; align-content:start; padding:0 4px; }
-.offers div + div { border-left:1px solid #ffffff1c; }
-.offers b { font-size:16px; font-weight:600; color:#ffe1ef; }
-.offers span { font-size:12px; line-height:1.35; color:var(--silver); }
-.closet-foot { flex:none; position:relative; padding:9px 10px; background:#1c1721; border-top:1px solid #ffffff18; }
-.closet-contact .contacts { justify-content:center; margin-left:0; color:#eee9f0; }
-.closet-contact .contact-title { color:#ffcde3; }
+.closet-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:24px 18px; }
+.closet-card { min-width:0; }
+.closet-picture-btn { display:block; width:100%; border-radius:15px; }
+.closet-picture {
+  display:block; aspect-ratio:4/5; width:100%; overflow:hidden; border-radius:inherit; position:relative;
+  isolation:isolate; background:linear-gradient(135deg,#453340,#28212c);
+}
+.closet-picture img { width:100%; height:100%; object-fit:cover; display:block; }
+.closet-picture.unavailable::before { content:attr(data-id); position:absolute; top:48%; left:0; right:0; letter-spacing:.1em; text-align:center; }
+.closet-picture[data-id="W02"] img { object-position:50% 28%; }
+.closet-picture[data-id="W06"] img { object-position:50% 0; }
+.closet-picture[data-kind="masked"] img { image-rendering:pixelated; }
+.closet-picture-btn .closet-picture::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:linear-gradient(to top,#09030bbd,transparent 23%); box-shadow:inset 0 0 0 1px #ffffff16;
+}
+.closet-lock {
+  position:absolute; inset:0; margin:auto; display:grid; place-items:center; width:46px; height:46px;
+  border:1px solid #fff6; color:#fff4ed; background:#230f1b66; border-radius:50%;
+}
+.closet-lock .icon { width:22px; height:22px; }
+.closet-source,.closet-code { position:absolute; bottom:11px; z-index:1; color:white; text-shadow:0 1px 4px #000a; }
+.closet-code { left:12px; font:500 12px/1.2 -apple-system,BlinkMacSystemFont,sans-serif; letter-spacing:.11em; }
+.closet-source { right:11px; font-size:11px; line-height:1.35; letter-spacing:.015em; }
+.closet-card-info {
+  margin:12px 0 0; display:flex; justify-content:space-between; align-items:flex-start; gap:4px;
+}
+.closet-card-info>div { flex:1; min-width:0; }
+.closet-name { display:block; font-size:15px; font-weight:520; line-height:1.42; text-wrap:pretty; overflow-wrap:anywhere; }
+.closet-price { color:var(--cream); font-size:16px; display:block; margin-top:4px; font-weight:550; }
+.closet-quote { color:#cebfc8; font-size:12px; margin-top:5px; line-height:1.45; }
+.closet-price,.closet-row-title b,.closet-detail-buy b { overflow-wrap:anywhere; }
+.closet-detail-buy b { min-width:0; }
+.closet-pick {
+  flex:none; width:44px; height:44px; display:grid; place-items:center; position:relative;
+  color:#ffe1d2; border-radius:50%;
+}
+.closet-pick::before,.closet-pick svg { grid-area:1/1; margin-left:8px; }
+.closet-pick::before { content:""; width:34px; height:34px; border-radius:50%; background:#f9bbaa0b; border:1px solid #ffd5c452; }
+.closet-pick svg { font-size:20px; }
+.closet-pick use,.picked .closet-pick path { display:none; }
+.picked .closet-pick use { display:block; }
+.picked .closet-pick { color:var(--ink); }
+.picked .closet-pick::before { background:var(--cream); border-color:transparent; }
+.picked .closet-picture-btn .closet-picture::after { box-shadow:inset 0 0 0 2px var(--cream); }
+.picked .closet-name { color:var(--cream); }
+.closet-body p { color:#cbbdc7; font-size:14px; line-height:1.68; margin-top:5px; }
+.closet-body .closet-shoes,.closet-body .closet-shoes[hidden]+.closet-extra { margin-top:22px; }
+.closet-terms { margin:26px auto 0; padding:2px 0 20px; border-top:1px solid #ffffff1a; }
+.closet-terms h3 { font-size:15px; margin:20px 0 7px; font-weight:600; line-height:1.4; color:#f4dad9; }
+.closet-terms h3::before { content:""; display:inline-block; width:5px; height:5px; margin:0 9px 3px 1px; transform:rotate(45deg); background:currentColor; }
+.closet-offers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:12px 0; padding:14px 4px; border-radius:14px; background:#f6c4ef0d; }
+.closet-offers div { text-align:center; display:grid; gap:4px; align-content:start; padding:0 4px; }
+.closet-offers div + div { border-left:1px solid #ffffff1c; }
+.closet-offers b { font-size:16px; font-weight:600; color:var(--cream); }
+.closet-offers span { font-size:12px; line-height:1.35; color:var(--silver); }
+.closet-contact { border-top:1px solid #ffffff1a; padding-block:10px 16px; }
+.closet-contact .contacts { justify-content:center; margin-left:0; color:#eee9f0; flex-wrap:wrap; }
+.closet-contact .contact-title { color:var(--rose); }
+.closet-foot {
+  display:flex; align-items:center; justify-content:space-between; gap:10px; flex:none; position:relative;
+  padding:15px var(--pad) max(15px,env(safe-area-inset-bottom)); background:#211923;
+  border-top:1px solid #f0c8ce26; box-shadow:0 -10px 18px #07060c29;
+}
+.closet-sum { display:flex; gap:13px; align-items:center; min-width:0; line-height:1.38; }
+.closet-sum .icon { font-size:27px; stroke-width:1.35; color:var(--cream); }
+.closet-sum b { display:block; font-weight:550; font-size:15px; }
+.closet-sum small { display:block; margin-top:3px; color:#cdbcc8; font-size:13px; }
+.closet-sum.has-items small { color:var(--cream); font-weight:570; font-size:15px; }
+.closet-sum.has-items b { color:#e0cfda; font-size:13px; }
+.closet-action,.closet-detail-buy button {
+  display:inline-flex; justify-content:center; font-size:15px; font-weight:600; align-items:center; color:var(--ink);
+  background:linear-gradient(110deg,#fff5eb,#ffd1c4); border-radius:99px; padding:11px 24px;
+  min-height:48px; gap:13px; line-height:1.4; box-shadow:0 2px 20px #ad676327; flex:none;
+}
+.closet-action .icon { font-size:19px; }
+.closet-toast:empty { display:none; }
 .closet-toast:not(:empty) {
-  position:absolute; width:max-content; max-width:94%; bottom:calc(100% + 7px); left:50%;
+  position:absolute; width:max-content; max-width:94%; bottom:calc(100% + 7px); left:50%; pointer-events:none;
   transform:translateX(-50%); padding:12px 18px; font-size:14px;
-  background:#33293a; box-shadow:0 2px 12px #0008; border-radius:18px; text-align:center;
+  background:#40303e; box-shadow:0 2px 12px #0008; border-radius:18px; text-align:center;
 }
-@keyframes open-closet { from { transform:translateY(18px) scale(.987); opacity:.2; } to { transform:none; opacity:1; } }
+.closet-sheet.reviewing .closet-body>* { max-width:690px; margin-inline:auto; }
+.closet-return { min-height:44px; color:var(--cream); font-size:15px; display:flex; align-items:center; gap:8px; }
+.closet-return svg { transform:rotate(180deg); font-size:18px; }
+.closet-row { display:grid; grid-template-columns:76px 1fr auto; gap:17px; align-items:center; padding:14px 0; border-bottom:1px solid #ffffff14; }
+.closet-row .closet-picture { border-radius:11px; }
+.closet-row .closet-lock { width:32px; height:32px; }
+.closet-row .closet-lock svg { width:16px; height:16px; }
+.closet-row-title { display:grid; gap:4px; line-height:1.4; font-size:15px; overflow-wrap:anywhere; }
+.closet-row-title b,.closet-bill b { color:var(--cream); font-weight:550; }
+.closet-row-title small { color:#b8a9b3; letter-spacing:.12em; font-size:11px; }
+.closet-count { display:flex; align-items:center; color:#f7e8df; border-radius:40px; border:1px solid #ffdfd733; font-size:15px; }
+.closet-count button { width:42px; height:42px; font-size:20px; border-radius:50%; }
+.closet-count button:disabled { opacity:.4; cursor:default; }
+.closet-count span { min-width:22px; text-align:center; }
+.closet-bill { padding:12px 0; }
+.closet-bill div { display:flex; justify-content:space-between; gap:16px; align-items:center; font-size:14px; line-height:1.5; padding:5px 0; color:#e9dce4; }
+.closet-bill div:last-child { font-size:17px; font-weight:550; color:white; }
+.closet-bill div:last-child b { font-size:21px; }
+.closet-preferences { display:block; margin:4px 0 13px; color:#f4dad9; font-size:14px; }
+.closet-review textarea { width:100%; display:block; background:#1f1820; color:white; font:inherit; font-size:16px; line-height:1.5; margin-top:8px; padding:10px 12px; border:1px solid #ffffff25; border-radius:12px; resize:vertical; }
+.closet-preferences textarea::placeholder { font-size:14px; color:#b9a6b2; }
+.closet-detail {
+  position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; justify-content:center; background:#15121a;
+  background:radial-gradient(ellipse at 50% 35%,#382830,transparent 70%),#131117;
+}
+.closet-detail .closet-close { background:#100d15ac; }
+.closet-plate { display:flex; flex:auto; min-height:0; justify-content:center; padding:18px var(--pad) 0; }
+.closet-plate .closet-picture { height:100%; width:auto; max-width:100%; border-radius:16px; background:none; aspect-ratio:auto; }
+.closet-plate .closet-picture img { object-fit:contain; width:auto; height:100%; max-width:100%; }
+.closet-detail-info { padding:20px var(--pad) max(22px,env(safe-area-inset-bottom)); width:min(560px,100%); margin-inline:auto; }
+.closet-detail-info small { color:#edbdac; letter-spacing:.08em; font-size:12px; }
+.closet-detail-info h3 { margin:6px 0; font:600 clamp(20px,5.6vw,26px)/1.3 var(--book); }
+.closet-detail-info p { font-size:14px; color:#d4c4ce; line-height:1.55; }
+.closet-detail-buy { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-top:18px; }
+.closet-detail-buy b { color:var(--cream); font-size:21px; font-weight:570; }
+@keyframes closet-in { from { transform:translateY(14px); opacity:.25; } }
+@media (hover:hover) {
+  .closet-close:hover,.closet-count button:hover { background:#ffffff20; }
+  .closet-filters button:hover { color:white; }
+  .closet-action:hover,.closet-detail-buy button:hover { filter:brightness(1.06); }
+  .closet-pick:hover::before { border-color:var(--cream); }
+}
 @media (prefers-reduced-motion:no-preference) {
-  html:not(.still) #closet[open] { animation:open-closet .35s cubic-bezier(.2,.75,.2,1); }
+  html:not(.still) :is(#closet[open],.closet-detail,.closet-review) { animation:closet-in .26s ease-out; }
+  html:not(.still) .closet-picture-btn img { transition:transform .55s cubic-bezier(.2,.7,.1,1); }
+  html:not(.still) .closet-pick { transition:transform .18s; }
+  html:not(.still) .closet-pick:active { transform:scale(.9); }
 }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  html:not(.still) .closet-picture-btn:hover img { transform:scale(1.04); }
+}
+@media(max-width:1000px) {
+  .closet-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media(min-width:1001px) and (max-height:960px) {
+  .closet-grid:not(.single) .closet-picture { aspect-ratio:9/10; }
+  .closet-card[data-item="W05"]:lang(zh-CN) .closet-name { font-size:14px; }
+  .closet-card :is([data-id="W04"],[data-id="W10"]) img { object-position:center bottom; }
+  .closet-head { padding-block:16px 14px; }
+  #closet-title { margin:3px 0; font-size:31px; }
+  .closet-body { padding-top:18px; }
+  .closet-grid { row-gap:19px; }
+  .closet-card-info { margin-top:9px; }
+  .closet-foot { padding-block:12px; }
+}
+@media(min-width:790px) {
+  .closet-sheet.few:not(.reviewing) .closet-body {
+    display:grid; grid-template-columns:1.1fr 1fr; align-content:start; column-gap:clamp(30px,5vw,70px);
+    padding-top:32px;
+  }
+  .closet-sheet.few:not(.reviewing) .closet-body .closet-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .closet-sheet.few:not(.reviewing) .closet-body .closet-terms { border:0; margin:0; padding:0; }
+  .closet-sheet.few:not(.reviewing) .closet-body .closet-terms h3:first-child { margin-top:0; }
+  .closet-sheet.few:not(.reviewing) .closet-body .closet-gallery { grid-row:1/3; }
+  .closet-sheet.few:not(.reviewing) .closet-body .closet-contact { grid-column:2; margin-top:22px; }
+  .closet-sheet.few:not(.reviewing) .closet-body .closet-grid.single .closet-card { grid-column:1/-1; width:min(280px,100%); justify-self:center; }
+}
+@media(max-width:789px) {
+  .closet-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:19px 14px; }
+  .closet-sky { right:1%; }
+}
+@media(max-width:600px) {
+  #closet { width:100%; margin:auto auto 0; border-radius:25px 25px 0 0; border-bottom:none; --pad:16px; }
+  .closet-sheet { height:94vh; height:min(96dvh,calc(100dvh - env(safe-area-inset-top) - 8px)); }
+  .closet-head { padding:17px 50px 13px calc(var(--pad) + 3px); }
+  .closet-sky { height:auto; width:65%; max-width:270px; top:50%; transform:translateY(-50%); right:2%; }
+  .closet-id { font-size:10px; }
+  .closet-close { top:13px; right:13px; width:40px; height:40px; }
+  #closet-title { font-size:28px; }
+  #closet-statement { font-size:12px; max-width:58%; line-height:1.36; }
+  .closet-filters { gap:15px; justify-content:space-between; }
+  .closet-filters button { min-height:46px; font-size:14px; }
+  .closet-filters:lang(en),.closet-filters:lang(ja) { gap:11px; }
+  .closet-filters:lang(en) button,.closet-filters:lang(ja) button { font-size:13px; }
+  .closet-body { padding-top:16px; }
+  .closet-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:19px 13px; }
+  .closet-card-info { margin-top:8px; gap:0; }
+  .closet-name { font-size:14px; }
+  .closet-price { font-size:15px; margin-top:3px; }
+  .closet-source { bottom:9px; right:9px; font-size:10.5px; }
+  .closet-code { bottom:9px; left:10px; font-size:11px; }
+  .closet-pick { margin-top:-1px; }
+  .closet-pick::before { width:31px; height:31px; }
+  .closet-pick svg { font-size:18px; }
+  .closet-row { grid-template-columns:56px 1fr auto; gap:11px; }
+  .closet-row-title { font-size:14px; }
+  .closet-count button { width:36px; height:40px; }
+  .closet-foot { padding-block:12px max(12px,env(safe-area-inset-bottom)); }
+  .closet-sum { gap:9px; }
+  .closet-sum .icon { font-size:24px; }
+  .closet-sum b { font-size:14px; }
+  .closet-sum small,.closet-sum.has-items b { font-size:12px; }
+  .closet-sum.has-items small { font-size:14px; }
+  .closet-action { font-size:14px; min-height:45px; gap:8px; padding:10px 18px; }
+  .closet-action .icon { font-size:17px; }
+  .closet-contact .contact-title { margin-right:10px; font-size:12px; }
+  .closet-contact .copy { letter-spacing:.005em; }
+  .closet-detail-info { padding-inline:21px; }
+  .closet-plate { padding-inline:0; }
+}
+@media(max-width:369px) {
+  #closet { --pad:12px; }
+  .closet-grid { gap:16px 10px; }
+  .closet-sky { right:2.5%; }
+  .closet-filters { gap:9px; }
+  .closet-filters button { font-size:13px; }
+  .closet-sum .icon,.closet-filters sup { display:none; }
+  .closet-action { padding-inline:14px; }
+  .closet-contact .copy { font-size:11px; gap:4px; }
+  .closet-contact .copy + .copy::before { margin:0 2px 0 6px; }
+}
+@media(max-height:520px) and (orientation:landscape) {
+  #closet { width:100%; border-radius:0; border:0; --pad:max(19px,env(safe-area-inset-left),env(safe-area-inset-right)); }
+  .closet-sheet { height:100vh; height:100dvh; }
+  .closet-head { display:flex; gap:12px; align-items:center; padding:10px 64px 10px var(--pad); }
+  .closet-id,.closet-sky { display:none; }
+  #closet-title { font-size:21px; margin:0; flex:none; }
+  #closet-statement { max-width:none; font-size:11px; }
+  .closet-filters button { min-height:39px; }
+  .closet-close { top:5px; right:var(--pad); width:36px; height:36px; }
+  .closet-foot { padding:6px var(--pad) max(6px,env(safe-area-inset-bottom)); }
+  .closet-detail { flex-direction:row; }
+  .closet-plate { padding:12px 0 12px var(--pad); width:44%; }
+  .closet-detail-info { width:56%; padding:16px 60px 16px 16px; align-self:center; max-height:100%; overflow:auto; }
+  .closet-detail-buy { flex-wrap:wrap; }
+}
+
 @media (max-width:1020px) {
   #show-closet { min-height:50px; padding-inline:20px; font-size:15px; }
   .shoe-actions { gap:9px; }
@@ -422,37 +641,16 @@ footer b { color:#d5d4dd; font-weight:500; white-space:nowrap; }
   .shoe-actions { justify-content:center; margin-top:24px; gap:12px; }
   #show-closet { padding-inline:22px; }
   #studio .shoe-actions .enter { padding-inline:22px; }
-  #closet { width:min(100vw,530px); margin:auto auto 0; border-radius:26px 26px 0 0; border-bottom:none; }
-  .closet-sheet { max-height:92vh; max-height:min(calc(100dvh - env(safe-area-inset-top) - 15px),94dvh,930px); }
-  .closet-head { padding-block:19px 14px; }
-  .closet-close { top:13px; right:13px; }
-  #closet-title { margin-top:7px; }
-  .closet-body dl { font-size:15px; }
-  .closet-body h3 { margin-top:19px; }
-  .closet-foot { padding-bottom:max(8px,env(safe-area-inset-bottom)); }
-  .closet-contact .contact-title { margin-right:10px; font-size:12px; }
-  .closet-contact .copy { letter-spacing:.005em; }
 }
 @media (max-width:370px), (max-height:710px) and (orientation:portrait) {
   .hero { --frame:clamp(212px, calc(var(--page) * .50), 106vw); }
   .bar { margin-top:4px; }
   .scroll-cue { min-height:44px; font-size:11px; gap:0; margin-top:0; }
   #studio .shoe-actions button { padding-inline:14px; min-height:46px; font-size:14px; gap:8px; }
-  #closet { --pad:16px; }
-  .closet-contact .contact-title { margin-right:7px; }
-  .closet-contact .copy { font-size:11.5px; gap:4px; }
-  .closet-contact .copy + .copy::before { margin:0 2px 0 6px; }
-  .closet-body dt { padding-right:9px; }
 }
 @media (max-height:485px) and (orientation:landscape) {
   .scroll-cue { bottom:4px; font-size:10px; min-height:43px; gap:1px; }
   .scroll-cue svg { height:25px; }
-  .closet-head { display:flex; gap:12px; flex-wrap:wrap; align-items:center; padding:14px 50px 14px var(--pad); }
-  .closet-id { display:none; }
-  #closet-title { font-size:23px; margin:0; }
-  #closet-statement { margin:0; font-size:12px; }
-  .closet-close { top:6px; right:10px; }
-  .closet-foot { padding:1px; }
 }
 @media (min-width:561px) and (max-width:1160px) and (orientation:landscape),
        (min-width:760px) and (max-width:1160px) and (min-aspect-ratio:9/10) {
@@ -1377,18 +1575,53 @@ html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:re
 <dialog id="closet" aria-labelledby="closet-title" aria-describedby="closet-statement">
   <div class="closet-sheet">
     <div class="closet-head">
-      <div class="closet-id" translate="no"><svg class="icon" aria-hidden="true"><use href="#carry"/></svg> SeaMoon</div>
+      <svg aria-hidden="true" class="closet-sky" viewBox="0 0 350 130" fill="none">
+        <defs>
+          <linearGradient id="closet-glow" x1=".1" y1="0" x2=".85" y2=".95">
+            <stop stop-color="#fff7d4"/><stop offset=".52" stop-color="#ffdccc"/><stop offset="1" stop-color="#ef9883"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#f9c8b5" stroke-width=".7" opacity=".44" transform="rotate(-19 195 66)">
+          <ellipse cx="195" cy="69" rx="156" ry="35"/>
+          <ellipse cx="195" cy="69" rx="136" ry="24" stroke-dasharray="1 6" stroke-linecap="round"/>
+          <circle cx="195" cy="69" r="73"/><circle cx="195" cy="69" r="83" stroke-dasharray="1 5"/>
+        </g>
+        <path class="closet-crescent" d="M209 18a45 45 0 1 0 29 69c-37 19-74-31-29-69Z" fill="url(#closet-glow)"/>
+        <g stroke="url(#closet-glow)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M206 49a6 6 0 1 1 10 4c-3 3-4 3-4 7m0 0-30 15q-5 4 0 5h60q5-1 0-5l-30-15Z"/>
+          <path d="M204 64h16" opacity=".6"/>
+        </g>
+        <g fill="#ffe7d6">
+          <circle cx="78" cy="90" r="1.7"/><circle cx="265" cy="39" r="1.5"/><circle cx="258" cy="99" r="1.25"/>
+          <circle cx="136" cy="22" r="1.35"/><circle cx="117" cy="95" r="1.5"/><circle cx="239" cy="11" r="1"/>
+        </g>
+        <g style="color:#ffe1c5"><use href="#star" x="99" y="47" width="17" height="17"/><use href="#star" x="225" y="24" width="24" height="24"/><use href="#star" x="264" y="75" width="11" height="11"/></g>
+      </svg>
+      <div class="closet-id" translate="no">SeaMoon</div>
+      <h2 id="closet-title" data-copy="closet"></h2>
+      <p id="closet-statement" data-copy="statement"></p>
       <button type="button" class="closet-close" autofocus>
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
       </button>
-      <h2 class="shine" data-copy="closet" id="closet-title"></h2>
-      <p id="closet-statement"><span data-copy="statementLabel"></span><strong data-copy="statement"></strong></p>
     </div>
+    <div class="closet-filters" role="group"></div>
     <div class="closet-body" tabindex="0">
-      <div class="closet-prices"></div>
-      <section class="terms">
+      <div class="closet-gallery">
+        <div class="closet-grid"></div>
+        <p class="closet-shoes" data-copy="shoeNote"></p>
+        <p class="closet-extra"></p>
+      </div>
+      <div class="closet-review" hidden>
+        <button type="button" class="closet-return"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span></span></button>
+        <div class="closet-rows"></div>
+        <div class="closet-bill"></div>
+        <label class="closet-preferences"><span></span><textarea rows="2" autocomplete="off" maxlength="240"></textarea></label>
+        <p class="closet-delivery"></p>
+        <textarea class="closet-manual" hidden readonly rows="6"></textarea>
+      </div>
+      <section class="closet-terms">
         <h3 data-copy="offers"></h3>
-        <div class="offers">
+        <div class="closet-offers">
           <div><b data-copy="twoDeal"></b><span data-copy="two"></span></div>
           <div><b data-copy="fourDeal"></b><span data-copy="four"></span></div>
           <div><b data-copy="loyalDeal"></b><span data-copy="loyal"></span></div>
@@ -1397,13 +1630,29 @@ html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:re
         <h3 data-copy="styleInfo"></h3>
         <p data-copy="selectStyle"></p>
       </section>
+      <div class="closet-contact"></div>
     </div>
     <div class="closet-foot">
-      <div class="closet-contact"></div>
+      <div class="closet-sum" aria-live="polite" aria-atomic="true">
+        <svg class="icon" aria-hidden="true"><use href="#carry"/></svg>
+        <div><b></b><small></small></div>
+      </div>
+      <button type="button" class="closet-action"><span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
       <div role="status" aria-live="polite" class="closet-toast"></div>
+    </div>
+    <div class="closet-detail" hidden>
+      <button class="closet-close" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      <div class="closet-plate"></div>
+      <div class="closet-detail-info">
+        <small></small>
+        <h3 id="closet-detail-title"></h3>
+        <p></p>
+        <div class="closet-detail-buy"><b></b><button type="button"></button></div>
+      </div>
     </div>
   </div>
 </dialog>
+
 <div id="notice" role="status" aria-live="polite"></div>
 <script>
 (() => {
@@ -1469,7 +1718,7 @@ html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:re
   const closetText = {
     'zh-CN': {
       closet:'我的闲置', down:'下滑看更多', closeCloset:'关闭闲置目录',
-      closetIntro:'衣橱一角', closetNote:'袜子、鞋子和贴身衣物，都是我的个人闲置。', viewList:'查看闲置清单',
+      closetIntro:'衣橱一角', closetNote:'袜子、鞋子和贴身衣物，都是我的个人闲置。', viewList:'浏览闲置目录',
       statementLabel:'声明', statement:'这只是闲置物品', openContact:'QQ 咨询',
       socks:'袜子', shoesForSale:'鞋子', intimates:'贴身衣物',
       names:['短丝','棉袜','长筒棉袜','过膝长筒丝袜','马油／字母连裤丝袜（各色）','普通连裤丝袜（各色）','高跟鞋','普通鞋','棉／蕾丝内裤、内衣','把定制踩踏的食物寄给你，避免浪费'],
@@ -1510,68 +1759,384 @@ html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:re
   };
   for (const lang of Object.keys(words)) Object.assign(words[lang], closetText[lang]);
   const closet = find('#closet');
-  let closetButton;
-  const sections = [
-    ['socks', [158,158,188,176,188,188]],
-    ['shoesForSale', [576,376], 'shoeNote'],
-    ['intimates', [198]],
-    ['addOn', [188]]
-  ];
+  const renderCloset = initCloset();
+// The closet is a separate, local inquiry list. It never creates a video order.
+function initCloset() {
+  // Permanent closet codes are independent of the positions in the translated names array.
+  const items = [
+    ['W01','socks',1,158,'photo','portal-wardrobe-cotton-7355ba07.webp'],
+    ['W02','socks',3,176,'photo','portal-wardrobe-lace-54afa141.webp'],
+    ['W03','socks',0,158,'example','portal-wardrobe-sheer-13fb8320.webp'],
+    ['W04','socks',2,188,'photo','portal-wardrobe-stripes-0aeba37f.webp'],
+    ['W05','socks',4,188,'sheen','portal-wardrobe-shine-8137b704.webp'],
+    ['W06','socks',5,188,'photo','portal-plaid-41f629a3.webp'],
+    ['W07','shoesForSale',6,576,'example','portal-wardrobe-sandals-3ae143a4.webp'],
+    ['W08','shoesForSale',7,376,'example','portal-wardrobe-canvas-05c156ad.webp'],
+    ['W09','intimates',8,198,'masked','portal-wardrobe-mosaic-f7a6dd90.webp'],
+    ['W10','addOn',9,188,'scene','portal-wardrobe-cake-83656659.webp']
+  ].map(([code,category,index,price,kind,image]) => ({code,category,index,price,kind,image}));
+  const languages = {
+    'zh-CN': {
+      categories:['全部','袜子','鞋子','贴身衣物','定制附加'], photo:'实拍', sheen:'光泽参考', scene:'拍摄实景', example:'款式参考', masked:'已遮挡',
+      guidePrice:'参考价', shoeQuote:'鞋款和价格请先确认', sheerNote:'薄透及踝短丝。喜欢的颜色可以写在选款备注里。', sheenNote:'照片展示光泽效果。请在备注里写上马油款或字母款，以及喜欢的颜色。',
+      brief:{4:'马油／字母连裤丝袜',5:'普通连裤丝袜',8:'棉／蕾丝内裤、内衣',9:'定制食物寄送'},
+      detail:'查看详情', close:'返回闲置目录', choose:'加入清单', remove:'移出清单', increase:'增加数量', decrease:'减少数量',
+      empty:'挑选喜欢的物品', deals:'两件九折 · 四件八折', guide:'选款说明', picked:'已选 {n} 件', review:'查看清单',
+      list:'闲置清单', back:'继续挑选', total:'预估合计', subtotal:'原价合计', copy:'复制清单', copied:'清单已复制，可以发给海月姐姐了',
+      manual:'请长按下方清单复制', receive:'复制清单后发给海月姐姐，确认款式和最终价格。', loyal:'回头客优惠请在咨询时说明。',
+      privacy:'为保护隐私，图片已做全图马赛克处理。',
+      notes:'选款备注', hint:'选填，可写颜色、款式或鞋款编号'
+    },
+    en: {
+      categories:['All','Hosiery','Shoes','Intimates','Extras'], photo:'Photo', sheen:'Finish', scene:'On set', example:'Example', masked:'Masked',
+      guidePrice:'Est.', shoeQuote:'Confirm style and price', sheerNote:'Sheer ankle socks. Add your preferred color to your notes.', sheenNote:'The photo shows the sheen. Add your preferred finish or lettering and color to your notes.',
+      brief:{4:'Glossy / lettered tights',5:'Classic tights',8:'Briefs and bras',9:'Custom food add-on'},
+      detail:'View details', close:'Back to closet', choose:'Add to list', remove:'Remove', increase:'Add one', decrease:'Remove one',
+      empty:'Choose an item', deals:'2 items −10% · 4 items −20%', guide:'How to choose', picked:'Selected · {n}', review:'View list',
+      list:'Closet list', back:'Keep browsing', total:'Estimate', subtotal:'Subtotal', copy:'Copy list', copied:'List copied. Send it to SeaMoon.',
+      manual:'Press and hold to copy the list below.', receive:'Send the copied list to SeaMoon to confirm styles and the final price.', loyal:'Mention any returning buyer discount when you get in touch.',
+      privacy:'The entire image is pixelated for privacy.',
+      notes:'Preferences', hint:'Optional color, style or shoe number'
+    },
+    ko: {
+      categories:['전체','양말','신발','속옷','추가 옵션'], photo:'실사', sheen:'광택 참고', scene:'촬영 현장', example:'참고 이미지', masked:'모자이크',
+      guidePrice:'참고가', shoeQuote:'디자인과 가격은 문의해 주세요', sheerNote:'얇고 비치는 발목 스타킹이에요. 원하는 색상을 메모에 남겨 주세요.', sheenNote:'광택 참고용 사진입니다. 마유 또는 레터링 중 원하는 종류와 색상을 메모에 남겨 주세요.',
+      brief:{4:'마유／레터링 팬티스타킹',5:'일반 팬티스타킹',8:'면／레이스 팬티와 브라',9:'맞춤 촬영 음식 보내기'},
+      detail:'상세 보기', close:'목록으로 돌아가기', choose:'목록에 담기', remove:'빼기', increase:'수량 늘리기', decrease:'수량 줄이기',
+      empty:'원하는 물품을 골라 주세요', deals:'2개 10% · 4개 20% 할인', guide:'선택 안내', picked:'{n}개 선택', review:'목록 보기',
+      list:'중고 물품 목록', back:'계속 고르기', total:'예상 합계', subtotal:'정가 합계', copy:'목록 복사', copied:'목록을 복사했어요. 씨문에게 보내 주세요.',
+      manual:'아래 목록을 길게 눌러 복사해 주세요.', receive:'목록을 복사해 씨문에게 보내고 상품과 최종 가격을 확인해 주세요.', loyal:'재구매 할인은 문의할 때 말씀해 주세요.',
+      privacy:'개인정보 보호를 위해 이미지 전체를 모자이크 처리했어요.',
+      notes:'요청 사항', hint:'원하는 색상, 스타일 또는 신발 번호 (선택)'
+    },
+    ja: {
+      categories:['すべて','靴下類','靴','インナー','オプション'], photo:'実写', sheen:'光沢の参考', scene:'撮影風景', example:'参考画像', masked:'モザイク',
+      guidePrice:'参考価格', shoeQuote:'靴の種類・価格は要確認', sheerNote:'透け感のあるくるぶし丈のストッキングです。ご希望の色は備考欄にご記入ください。', sheenNote:'写真は光沢の参考です。馬油加工かロゴ柄か、ご希望の色と一緒に備考欄にご記入ください。',
+      brief:{4:'馬油加工・ロゴ柄パンスト',5:'通常のパンスト',8:'綿・レースのインナー',9:'撮影用食品の送付'},
+      detail:'詳細を見る', close:'私物一覧に戻る', choose:'リストに追加', remove:'リストから削除', increase:'増やす', decrease:'減らす',
+      empty:'お好きな品を選択', deals:'2点で10%・4点で20%オフ', guide:'選び方', picked:'{n}点選択中', review:'リストを見る',
+      list:'私物リスト', back:'選択を続ける', total:'概算合計', subtotal:'小計', copy:'リストをコピー', copied:'コピーしました。SeaMoonにお送りください。',
+      manual:'下のリストを長押ししてコピーしてください。', receive:'リストをコピーしてSeaMoonに送り、品番と最終金額をご確認ください。', loyal:'リピーター割引はお問い合わせ時にお知らせください。',
+      privacy:'プライバシー保護のため画像全体にモザイクをかけています。',
+      notes:'ご希望', hint:'色・デザイン・靴の番号など（任意）'
+    }
+  };
+  const el = selector => closet.querySelector(selector);
+  const sheet = el('.closet-sheet'), body = el('.closet-body'), grid = el('.closet-grid');
+  const gallery = el('.closet-gallery'), filters = el('.closet-filters'), review = el('.closet-review');
+  const detail = el('.closet-detail'), action = el('.closet-action'), manual = el('.closet-manual');
+  const notes = el('.closet-preferences textarea');
+  const closeButton = el('.closet-head .closet-close'), detailClose = el('.closet-detail .closet-close');
   const contact = find('.contacts').cloneNode(true);
   contact.querySelector('.contact-title').dataset.copy = 'openContact';
-  find('.closet-contact').append(contact);
-  function renderCloset(copy) {
-    if (closet.lang === menu.value) return;
-    closet.lang = menu.value;
-    find('.closet-close').setAttribute('aria-label',copy.closeCloset);
-    const prices = find('.closet-prices');
-    prices.replaceChildren();
-    let index = 0;
-    for (const [category, amounts, note] of sections) {
-      const block = document.createElement('section');
-      const heading = document.createElement('h3');
-      heading.textContent = copy[category];
-      const list = document.createElement('dl');
-      for (const amount of amounts) {
-        const item = document.createElement('dt'), price = document.createElement('dd');
-        item.textContent = copy.names[index++];
-        price.textContent = menu.value === 'zh-CN' ? '¥' + amount : amount + ' CNY';
-        list.append(item,price);
-      }
-      block.append(heading,list);
-      if (note) {
-        const tip = document.createElement('p');
-        tip.textContent = copy[note];
-        block.append(tip);
-      }
-      prices.append(block);
+  el('.closet-contact').append(contact);
+  const storageKey = 'seamoon-closet-v1';
+  const chosen = new Map();
+  // Selections are private to this tab, including when the page is refreshed.
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey)) || {};
+    for (const {code} of items) if (Number.isSafeInteger(saved[code]) && saved[code] > 0 && saved[code] <= 99) chosen.set(code,saved[code]);
+  } catch {}
+  let text, copy, opener, zoom, lastFocus, category='all', scroll=0, cards;
+  const selected = () => items.filter(item => chosen.has(item.code));
+  const fullName = item => copy.names[item.index];
+  const shortName = item => text.brief[item.index] || fullName(item);
+  const money = cents => {
+    const amount = (cents/100).toFixed(2).replace(/\.00$/, '');
+    return closet.lang === 'zh-CN' ? '¥' + amount : amount + ' CNY';
+  };
+  const isShoe = item => item.category === 'shoesForSale';
+  const itemPrice = (item,n=1) => (isShoe(item) ? text.guidePrice+' ' : '')+money(item.price*100*n);
+  const make = (tag, cls, label) => {
+    const element = document.createElement(tag);
+    if (cls) element.className = cls;
+    if (label !== undefined) element.textContent = label;
+    return element;
+  };
+  function control(cls, label, handler) {
+    const button = make('button', cls);
+    button.type = 'button';
+    button.setAttribute('aria-label',label);
+    button.addEventListener('click',handler);
+    return button;
+  }
+  function totals() {
+    let count=0, base=0;
+    for (const item of selected()) {
+      const quantity=chosen.get(item.code);
+      count+=quantity;
+      base+=item.price * quantity;
+    }
+    // The original closet offers are separate from video discounts. Returning-buyer terms are confirmed in chat.
+    const rate = count >= 4 ? 80 : count >= 2 ? 90 : 100;
+    return {count, base:base*100, total:base*rate, deal:rate===80?copy.fourDeal:rate===90?copy.twoDeal:''};
+  }
+  function picture(item) {
+    const frame = make('span','closet-picture');
+    frame.dataset.kind=item.kind;
+    frame.dataset.id=item.code;
+    const img = make('img');
+    img.alt=fullName(item);
+    img.decoding='async';
+    img.addEventListener('error',()=>{img.hidden=true;frame.classList.add('unavailable');});
+    img.src=item.image;
+    frame.append(img);
+    if (item.kind==='masked') {
+      const lock=make('span','closet-lock');
+      lock.innerHTML='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11.5" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>';
+      frame.append(lock);
+    }
+    return frame;
+  }
+  function setCount(item, count) {
+    if (count>0) chosen.set(item.code,Math.min(count,99));
+    else chosen.delete(item.code);
+    try { sessionStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(chosen))); } catch {}
+    if(!chosen.size) notes.value='';
+    clearCopy();
+    refreshSelection();
+  }
+  function clearCopy() {
+    manual.hidden=true;
+    manual.value='';
+    el('.closet-toast').textContent='';
+  }
+  notes.addEventListener('input',clearCopy);
+  function toggle(item) {
+    setCount(item,chosen.has(item.code)?0:1);
+  }
+  function renderCards() {
+    cards = items.map(item=>{
+      const tile = make('article','closet-card');
+      tile.dataset.item=item.code;
+      const open = control('closet-picture-btn',text.detail+' · '+fullName(item),()=>showDetail(item,open));
+      const image=picture(item);
+      image.append(make('span','closet-source',text[item.kind]), make('span','closet-code',item.code));
+      open.append(image);
+      const name=make('span','closet-name', shortName(item));
+      const line=make('div','closet-card-info');
+      const choose=control('closet-pick',text.choose+' · '+fullName(item),()=>toggle(item));
+      choose.innerHTML='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/><use href="#check"/></svg>';
+      const info=make('div');
+      info.append(name,make('b','closet-price',itemPrice(item)));
+      line.append(info,choose);
+      tile.append(open,line);
+      if(isShoe(item)) tile.append(make('div','closet-quote',text.shoeQuote));
+      return {tile,item,choose};
+    });
+    grid.replaceChildren(...cards.map(c=>c.tile));
+    const groups=['all',...new Set(items.map(i=>i.category))];
+    filters.replaceChildren(...groups.map((group,index)=>{
+      const button=control('',text.categories[index],()=>filter(group));
+      button.textContent=text.categories[index];
+      button.dataset.group=group;
+      if(!index) button.append(make('sup','',items.length));
+      return button;
+    }));
+    filter(category);
+  }
+  function filter(group) {
+    category=group;
+    for(const {tile,item} of cards) tile.hidden=group!=='all' && group!==item.category;
+    const visible=cards.filter(({tile})=>!tile.hidden).length;
+    grid.classList.toggle('single',visible===1);
+    sheet.classList.toggle('few',visible<=2);
+    for (const button of filters.children) button.setAttribute('aria-pressed',String(button.dataset.group===group));
+    el('.closet-shoes').hidden=group!=='all' && group!=='shoesForSale';
+    el('.closet-extra').hidden=group!=='all' && group!=='addOn';
+    body.scrollTop=0;
+  }
+  function refreshSelection() {
+    for(const {tile,item,choose} of cards) {
+      const on=chosen.has(item.code);
+      tile.classList.toggle('picked',on);
+      choose.setAttribute('aria-pressed',String(on));
+      choose.setAttribute('aria-label',(on?text.remove:text.choose)+' · '+fullName(item));
+    }
+    const {count,total,deal}=totals();
+    const reviewing=!review.hidden;
+    el('.closet-sum b').textContent=count?text.picked.replace('{n}',count)+(deal?' · '+deal:''):text.empty;
+    el('.closet-sum small').textContent=count?text.total+'  '+money(total):text.deals;
+    el('.closet-sum').classList.toggle('has-items',!!count);
+    action.querySelector('span').textContent = !count?text.guide:reviewing?text.copy:text.review;
+    action.querySelector('use').setAttribute('href',count&&reviewing?'#duplicate':'#arrow');
+    if (reviewing) {
+      if (!count) showList(false);
+      else renderReview();
     }
   }
-  function closeCloset() {
-    if (typeof closet.close === 'function') closet.close();
+  function showDetail(item, button) {
+    lastFocus=button;
+    zoom=item;
+    const holder = el('.closet-plate');
+    holder.replaceChildren(picture(item));
+    el('.closet-detail-info small').textContent=item.code+'   /   '+text[item.kind];
+    el('#closet-detail-title').textContent=fullName(item);
+    el('.closet-detail-info p').textContent=({
+      sheen:text.sheenNote, example:isShoe(item)?copy.shoeNote:text.sheerNote, masked:text.privacy, photo:copy.statement, scene:copy.addOn
+    })[item.kind];
+    el('.closet-detail-buy b').textContent=itemPrice(item);
+    el('.closet-detail-buy button').textContent=chosen.has(item.code)?text.remove:text.choose;
+    for(const part of sheet.children) if(part!==detail) part.inert=true;
+    detail.hidden=false;
+    closet.setAttribute('aria-labelledby','closet-detail-title');
+    detailClose.focus({preventScroll:true});
+  }
+  function dismissDetail() {
+    detail.hidden=true;
+    for(const part of sheet.children) part.inert=false;
+    closet.setAttribute('aria-labelledby','closet-title');
+    el('.closet-plate').replaceChildren();
+    zoom=null;
+    lastFocus?.focus({preventScroll:true});
+  }
+  detailClose.addEventListener('click',dismissDetail);
+  el('.closet-detail-buy button').addEventListener('click',()=>{toggle(zoom);dismissDetail();});
+  function renderReview() {
+    const rows=el('.closet-rows');
+    const active=rows.contains(document.activeElement)?document.activeElement.dataset.step:'';
+    const content=selected().map(item=>{
+      const row=make('div','closet-row'), quantity=chosen.get(item.code);
+      const label=make('div','closet-row-title');
+      label.append(make('small','',item.code),make('span','',shortName(item)),make('b','',itemPrice(item,quantity)));
+      const counter=make('div','closet-count');
+      const minus=control('',(quantity===1?text.remove:text.decrease)+' · '+fullName(item),()=>setCount(item,quantity-1));
+      const plus=control('',text.increase+' · '+fullName(item),()=>setCount(item,quantity+1));
+      minus.textContent='−';
+      plus.textContent='+';
+      minus.dataset.step=item.code+'-';
+      plus.dataset.step=item.code+'+';
+      plus.disabled=quantity===99;
+      counter.append(minus,make('span','',quantity),plus);
+      row.append(picture(item),label,counter);
+      return row;
+    });
+    rows.replaceChildren(...content);
+    if (active) (rows.querySelector('[data-step="'+active+'"]:enabled') || rows.querySelector('button'))?.focus({preventScroll:true});
+    const bill=el('.closet-bill');
+    const {base,total,deal}=totals();
+    const line=(label,price)=>{
+      const row=make('div');
+      row.append(make('span','',label),make('b','',price));
+      return row;
+    };
+    bill.replaceChildren(line(text.subtotal,money(base)));
+    if (deal) bill.append(line(deal,'−'+money(base-total)));
+    bill.append(line(text.total,money(total)));
+    el('.closet-delivery').textContent=[text.receive,selected().some(isShoe)?copy.shoeNote:'',text.loyal].filter(Boolean).join(' ');
+  }
+  function showList(active) {
+    if(active) scroll=body.scrollTop;
+    gallery.hidden=filters.hidden=active;
+    sheet.classList.toggle('reviewing',active);
+    review.hidden=!active;
+    clearCopy();
+    refreshSelection();
+    body.scrollTop=active?0:scroll;
+    const focus=active?el('.closet-return'):el('.closet-filters [aria-pressed="true"]');
+    focus.focus({preventScroll:true});
+  }
+  function inquiry() {
+    const {count,total,deal}=totals();
+    const lines=selected().map(item=>{
+      const n=chosen.get(item.code);
+      return item.code+'  '+fullName(item)+' × '+n+'  '+itemPrice(item,n);
+    });
+    const message=['SeaMoon · '+text.list,...lines,'',text.picked.replace('{n}',count)+(deal?' · '+deal:''),text.total+'  '+money(total)];
+    if (notes.value.trim()) message.push(text.notes+' · '+notes.value.trim());
+    return message.join('\n');
+  }
+  async function copyList() {
+    const value=inquiry();
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      if (!closet.hasAttribute('open') || review.hidden || inquiry()!==value) return;
+      manual.hidden=false;
+      manual.value=value;
+      manual.focus();
+      manual.select();
+      let copied=false;
+      try { copied=document.execCommand('copy'); } catch {}
+      if(!copied) {
+        manual.scrollIntoView({block:'center'});
+        notify(text.manual);
+        return;
+      }
+      manual.hidden=true;
+      action.focus({preventScroll:true});
+    }
+    if (closet.hasAttribute('open') && !review.hidden && inquiry()===value) notify(text.copied);
+  }
+  el('.closet-return').addEventListener('click',()=>showList(false));
+  action.addEventListener('click',()=>{
+    if(!chosen.size) {
+      const terms=el('.closet-terms');
+      terms.scrollIntoView({behavior:paused||reduce.matches?'auto':'smooth',block:'start'});
+      terms.querySelector('h3').focus({preventScroll:true});
+    } else if(review.hidden) showList(true);
+    else copyList();
+  });
+  function close() {
+    if (zoom) dismissDetail();
+    if (typeof closet.close==='function') closet.close();
     else closet.removeAttribute('open');
     root.classList.remove('closet-open');
+    el('.closet-toast').textContent='';
+    opener?.focus({preventScroll:true});
+    if (location.hash==='#closet') try { history.replaceState(history.state,'',location.pathname+location.search); } catch {}
     refresh();
-    find('.closet-toast').textContent = '';
-    closetButton?.focus({preventScroll:true});
   }
   all('[aria-controls="closet"]').forEach(button => button.addEventListener('click', () => {
-    closetButton = button;
+    if(closet.hasAttribute('open')) return;
+    opener=button;
+    if (!cards) {
+      renderCards();
+      refreshSelection();
+    }
+    if(!review.hidden) showList(false);
     root.classList.add('closet-open');
-    if (typeof closet.showModal === 'function') closet.showModal();
+    if(typeof closet.showModal==='function') closet.showModal();
     else {
       closet.setAttribute('open','');
-      find('.closet-close').focus({preventScroll:true});
+      closeButton.focus({preventScroll:true});
     }
-    find('.closet-body').scrollTop = 0;
+    body.scrollTop=0;
     refresh();
   }));
-  find('.closet-close').addEventListener('click', closeCloset);
-  closet.addEventListener('click',e => { if (e.target === closet) closeCloset(); });
-  closet.addEventListener('cancel', e => { e.preventDefault(); closeCloset(); });
-  closet.addEventListener('keydown',e => {
-    if (e.key === 'Escape') { e.preventDefault(); closeCloset(); }
-  });
+  function back(event) {
+    event.preventDefault();
+    if(zoom) dismissDetail();
+    else if(!review.hidden) showList(false);
+    else close();
+  }
+  closeButton.addEventListener('click',close);
+  closet.addEventListener('click',event=>{if(event.target===closet) back(event);});
+  closet.addEventListener('cancel',back);
+  closet.addEventListener('keydown',event=>{if(event.key==='Escape') back(event);});
+  return function renderCloset(strings) {
+    if (closet.lang === menu.value) return;
+    closet.lang=menu.value;
+    text=languages[menu.value];
+    copy=strings;
+    filters.setAttribute('aria-label',copy.closet);
+    closeButton.setAttribute('aria-label',copy.closeCloset);
+    detailClose.setAttribute('aria-label',text.close);
+    el('.closet-return span').textContent=text.back;
+    el('.closet-terms h3').tabIndex=-1;
+    manual.setAttribute('aria-label',text.list);
+    el('.closet-preferences span').textContent=text.notes;
+    notes.placeholder=text.hint;
+    el('.closet-extra').textContent=copy.addOn+' · '+fullName(items.find(item=>item.category==='addOn'));
+    // Opening the homepage alone should not fetch the closet photographs.
+    cards=null;
+    if (closet.hasAttribute('open')) {
+      renderCards();
+      refreshSelection();
+    }
+  };
+}
+
   const invitation = initInvitation({"prices":[99,188,299,520,888,1314,1999],"zh-CN":{"next":"下滑看认主邀请","wardrobe":"日常穿搭","photos":["粉灰格裙与黑色丝袜","牛仔短裤与黑色帆布鞋","黑白长袜与牛仔短裤","白色绒毯上的黑色丝袜和红底高跟鞋"],"vow":"认主","invitation":"成为海月姐姐的奴隶","salute":"你的新名字，由我来取。","open":"开启邀请函","consent":"仅限 18 岁以上，双方自愿，随时可停止。","heading":"认主邀请函","credit":"认主可抵扣线下费用","unit":"金币","levels":"认主等级","close":"收起邀请函","prev":"上一页","nextPage":"下一页","flip":"点选等级或左右翻页","readOn":"继续阅读","pages":[["普通小狗","由海月姐姐赐名。","不定期领取任务，完成后由海月姐姐打分。","填写喜好表，签署《海月姐姐 认主协议》。"],["专属小狗","包含「普通小狗」的全部权益。","每周领取最新完整版视频，含音频。"],["专属小狗队长","包含「专属小狗」的全部权益。","与海月姐姐一对一视频调教，或一对一连麦调教，二选一。"],["专属小狗大队长","包含「专属小狗队长」的全部权益。","每月视频调教。","24 小时高强度监管。"],["海月姐姐家奴坐垫","包含「专属小狗大队长」的全部权益。","获得主人闲置三件套。","优先参与线下旅游。"],["海月姐姐家奴队长","包含以上全部权益。","所有羞辱音频和视频，包含后续更新。"],["海月姐姐线下专属奴隶","包含「海月姐姐家奴队长」的全部权益。","所有羞辱音频和视频终身更新。","赠送一次线下一对一真人调教，内容和时长可私聊协商。","线下调教专属照片和视频留念，可私人永久保存。","终身享有线下见面优先权。主人旅游或出行时，可申请额外侍奉。"]]},"en":{"next":"Scroll to the invitation","wardrobe":"Everyday looks","photos":["Pink plaid skirt and black tights","Denim shorts and black canvas sneakers","Black and white stockings with denim shorts","Black tights and red-soled heels on a white rug"],"vow":"A personal invitation","invitation":"Become SeaMoon’s slave","salute":"I’ll choose your new name.","open":"Open invitation","consent":"18+ only. Both parties must consent and can stop at any time.","heading":"SeaMoon’s invitation","credit":"Your fee can be credited toward an in-person meeting.","unit":"coins","levels":"Tiers","close":"Close invitation","prev":"Previous page","nextPage":"Next page","flip":"Choose a tier or turn the page","readOn":"Read more","pages":[["Standard pup","SeaMoon gives you a name.","Occasional tasks, scored by SeaMoon when you finish.","Fill in your preferences and sign the SeaMoon Sama agreement."],["Personal pup","Everything in Standard pup.","Receive the latest full-length video with audio every week."],["Pup captain","Everything in Personal pup.","Choose a one-on-one training session with Mistress SeaMoon by video or voice call."],["Pup commander","Everything in Pup captain.","Monthly video training.","Intensive 24-hour supervision."],["SeaMoon’s cushion","Everything in Pup commander.","A set of three pre-owned items from SeaMoon.","Priority for trips together."],["Household captain","All the benefits above.","All humiliation audio and videos, including updates."],["SeaMoon’s exclusive in-person slave","Everything in Household captain.","Lifetime updates to all humiliation audio and videos.","One complimentary private in-person training session. Agree on the activities and length in private.","Personal photos and videos of the session to keep permanently for private use.","Lifetime priority for in-person meetings. You can also ask to serve SeaMoon when she travels."]]},"ko":{"next":"아래로 내려 초대장 보기","wardrobe":"오늘의 코디","photos":["핑크 체크 스커트와 검은 스타킹","데님 반바지와 검은 캔버스화","흑백 롱삭스와 데님 반바지","흰 러그 위의 검은 스타킹과 빨간 밑창의 하이힐"],"vow":"주인님을 모시는 초대","invitation":"씨문의 노예가 되기","salute":"새 이름은 내가 지어 줄게요.","open":"초대장 열기","consent":"만 18세 이상만 참여할 수 있어요. 서로 동의해야 하며 언제든 멈출 수 있어요.","heading":"씨문의 초대장","credit":"가입 비용은 오프라인 만남 비용에서 차감할 수 있어요.","unit":"코인","levels":"등급","close":"초대장 닫기","prev":"이전 페이지","nextPage":"다음 페이지","flip":"등급을 고르거나 좌우로 넘겨 보세요","readOn":"더 읽기","pages":[["일반 강아지","씨문이 이름을 지어 줘요.","가끔 주어지는 과제를 마치면 씨문이 점수를 매겨요.","취향 설문지를 작성하고 씨문 Sama와 주종 관계 동의서에 서명해요."],["전속 강아지","일반 강아지의 모든 혜택을 포함해요.","매주 오디오가 포함된 최신 풀 버전 영상을 받아요."],["전속 강아지 대장","전속 강아지의 모든 혜택을 포함해요.","씨문 주인님과 일대일 영상 통화 또는 음성 통화 중 하나를 골라 조교를 받아요."],["전속 강아지 총대장","전속 강아지 대장의 모든 혜택을 포함해요.","매월 영상 조교를 받아요.","24시간 집중 관리를 받아요."],["씨문의 인간 방석","전속 강아지 총대장의 모든 혜택을 포함해요.","주인님이 쓰던 물건 세 가지를 한 세트로 받아요.","오프라인 여행에 우선 참여할 수 있어요."],["씨문의 가노 대장","위의 모든 혜택을 포함해요.","모든 모욕 오디오와 영상, 이후 업데이트까지 받아요."],["씨문의 오프라인 전속 노예","씨문의 가노 대장 혜택을 모두 포함해요.","모든 모욕 오디오와 영상을 평생 업데이트로 받아요.","오프라인 일대일 조교 1회가 포함돼요. 내용과 시간은 개별 상담으로 정해요.","오프라인 조교 기념 사진과 영상을 개인용으로 영구 보관할 수 있어요.","오프라인 만남 평생 우선권이 있어요. 주인님이 여행하거나 외출할 때 추가로 모실 기회를 신청할 수 있어요."]]},"ja":{"next":"下にスクロールして招待状へ","wardrobe":"いつものコーデ","photos":["ピンクのチェック柄スカートと黒のストッキング","デニムのショートパンツと黒のスニーカー","白黒のロングソックスとデニムのショートパンツ","白いラグの上の黒いストッキングと赤い靴底のハイヒール"],"vow":"主従の契り","invitation":"海月お姉さんの奴隷になる","salute":"新しい名前は、私がつけます。","open":"招待状を開く","consent":"18歳以上限定。双方の同意が必要で、いつでも中止できます。","heading":"海月お姉さんの招待状","credit":"お支払い分は対面時の料金に充当できます。","unit":"コイン","levels":"ランク","close":"招待状を閉じる","prev":"前のページ","nextPage":"次のページ","flip":"ランクを選ぶか、左右にめくってください","readOn":"続きを読む","pages":[["普通の子犬","海月お姉さんがあなたに名前をつけます。","不定期に出される課題を終えると、海月お姉さんが採点します。","好みのアンケートに記入し、海月お姉さんとの主従契約書に署名します。"],["専属の子犬","「普通の子犬」の全特典を含みます。","毎週、音声付きの最新フル動画をお届けします。"],["専属子犬隊長","「専属の子犬」の全特典を含みます。","海月お姉さんとの一対一の調教を、ビデオ通話または音声通話から選べます。"],["専属子犬大隊長","「専属子犬隊長」の全特典を含みます。","毎月のビデオ調教。","24時間の徹底管理。"],["海月お姉さんの人間座布団","「専属子犬大隊長」の全特典を含みます。","ご主人様の私物3点セット。","対面での旅行に優先的に参加できます。"],["海月お姉さんの家奴隊長","上記の全特典を含みます。","すべての辱め音声と動画を、今後の更新分も含めてお届けします。"],["海月お姉さんの対面専属奴隷","「海月お姉さんの家奴隊長」の全特典を含みます。","すべての辱め音声と動画を生涯にわたり更新します。","一対一の対面調教を1回プレゼント。内容と時間は個別に相談できます。","対面調教の記念写真と動画は、個人用として永久に保存できます。","対面での面会に生涯優先権があります。ご主人様の旅行や外出時には追加のお仕えを申し込めます。"]]}});
   // Everything in the invitation is local. Browsing a tier only changes the paper.
   function initInvitation(letters) {
@@ -1968,7 +2533,7 @@ html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:re
     const url = new URL(catalog ? '/catalog/' : '/', find('.members').origin);
     url.searchParams.set('lang', menu.value);
     if (shoes) url.searchParams.set('shoes','picker');
-    if (catalog && !shoes && /^#[a-zA-Z0-9_-]{1,40}$/.test(location.hash)) url.hash = location.hash;
+    if (catalog && !shoes && location.hash !== '#closet' && /^#[a-zA-Z0-9_-]{1,40}$/.test(location.hash)) url.hash = location.hash;
     // Send only old visitor shoe numbers in the fragment, never account details.
     if (!url.hash) {
       const saved = new Set();
@@ -2152,6 +2717,7 @@ html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:re
     help.addEventListener('click',()=>enter(target,true));
   });
 
+  if (location.hash === '#closet') find('#view-closet').click();
 })();
 </script>
 </body>
