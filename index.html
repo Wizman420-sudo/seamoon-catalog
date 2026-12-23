@@ -2597,38 +2597,65 @@ function initCloset() {
     ko: ['계정 서비스에 연결할 수 없습니다. 작품과 신발을 볼 수 있지만 카드 수령과 동기화는 로그인이 필요합니다.', '게스트 모드 · 찜은 이 기기에 저장됩니다. 로그인 후 동기화할 수 있습니다.', '로그인 페이지가 차단됐나요? 작품 보기', '로그인 페이지가 차단됐나요? 신발 선택'],
     ja: ['アカウントに接続できません。作品の閲覧と靴選びは可能です。カードの受け取りと同期にはログインが必要です。','ゲスト閲覧中。お気に入りはこの端末に保存され、ログイン後に同期できます。','ログイン画面が開かない場合は作品一覧へ','ログイン画面が開かない場合は靴選びへ']
   };
-  async function canSignIn(href) {
+  const accountTimeout = 10000;
+  const retryCopy = {
+    'zh-CN':'连接未成功，正在重试…', en:'Connection failed. Retrying…',
+    ko:'연결되지 않아 다시 시도하고 있어요…', ja:'接続できなかったため、再試行しています…'
+  };
+  // Only the anonymous GET may be retried. Keep each deadline active through
+  // the response body, and never reuse an aborted signal on the second try.
+  async function checkSignInPage(url) {
     let timer;
     const abort = new AbortController();
     try {
-      const dest = new URL(href);
-      if (dest.origin !== accountHost) return false;
-      dest.hash = '';
-      const request = fetch(dest.href, {
+      const request = fetch(url, {
         mode:'cors', credentials:'omit', redirect:'error', cache:'no-store',
         referrerPolicy:'no-referrer', signal:abort.signal
       }).then(async r => {
+        if (r.status === 408 || r.status >= 500) throw Error('Account service unavailable');
         if (!r.ok || !r.headers.get('content-type')?.includes('text/html')) return false;
         const html = await r.text();
         return html.includes('<form id="auth"') && html.includes('src="/door.js"');
       });
-      return await Promise.race([request, new Promise(resolve => {
-        timer = setTimeout(() => {resolve(false);abort.abort();}, 4200);
+      return await Promise.race([request, new Promise((_, reject) => {
+        timer = setTimeout(() => {
+          abort.abort();
+          reject(Error('Account check timed out'));
+        }, accountTimeout);
       })]);
+    } finally { clearTimeout(timer); }
+  }
+  async function canSignIn(href) {
+    let retryNotice;
+    try {
+      const dest = new URL(href);
+      if (dest.origin !== accountHost || typeof AbortController === 'undefined') return false;
+      dest.hash = '';
+      try {
+        return await checkSignInPage(dest.href);
+      } catch {
+        retryNotice = statusToast(retryCopy[document.documentElement.lang] || retryCopy['zh-CN']);
+        await new Promise(resolve => setTimeout(resolve, 400));
+        return await checkSignInPage(dest.href);
+      }
     } catch { return false; }
-    finally { clearTimeout(timer); }
+    finally { retryNotice?.remove(); }
   }
   function messageFor(code) {
     return (accessCopy[document.documentElement.lang] || accessCopy['zh-CN'])[code];
   }
-  function guestMessage(code, direct) {
+  function statusToast(text) {
     document.getElementById('guest-message')?.remove();
     const toast = document.createElement('div');
     toast.id = 'guest-message';
     toast.setAttribute('role','status');
     toast.style.cssText = 'position:fixed;inset:auto auto max(22px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);z-index:10000;pointer-events:none;width:max-content;max-width:min(90vw,420px);background:#22202af7;border:1px solid #e6d4ff33;color:#fff4f8;text-align:center;font:14px/1.6 system-ui;padding:11px 18px;border-radius:18px;box-shadow:0 7px 30px #0004;box-sizing:border-box';
     (document.querySelector('dialog[open]') || document.body).append(toast);
-    toast.textContent = messageFor(code);
+    toast.textContent = text;
+    return toast;
+  }
+  function guestMessage(code, direct) {
+    const toast = statusToast(messageFor(code));
     // A browser can block a cross-origin check but allow a regular link.
     if (direct && new URL(direct).origin === accountHost) {
       const link=document.createElement('a');
