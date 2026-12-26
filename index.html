@@ -1288,6 +1288,55 @@ html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:re
 @media(max-width:408px){.brand .mark{display:none}.language{padding-right:12px}.brand{font-size:16px}}
 @media(max-width:360px){.my-profile{padding-inline:7px}.nav{gap:7px}.language .chevron{display:none}.language{padding-right:0}}
 @media(max-width:350px){.nav{font-size:11px}.brand{font-size:14px}}
+.my-profile.has-portrait {
+  flex:none; justify-content:center; width:68px; height:44px; padding:0; border-radius:24px;
+}
+.my-profile.has-portrait::before,.my-profile.has-portrait>.icon {display:none}
+.my-profile.has-portrait>span {
+  position:absolute; width:1px; height:1px; padding:0; clip-path:inset(50%); overflow:hidden;
+}
+.my-profile .home-portrait {
+  position:relative; flex:none; width:68px; height:68px; pointer-events:none;
+}
+.home-portrait img {
+  position:absolute; inset:21.4%; width:57.2%; height:57.2%; object-fit:cover; border-radius:50%;
+  box-shadow:0 0 0 1px #f7ddc681,0 2px 12px #ff99d63d;
+}
+.home-portrait .avatar-insignia {position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.my-profile.has-portrait small {
+  position:absolute; right:-1px; bottom:-5px; min-width:25px; padding:1px 5px 2px;
+  border-radius:10px; border:1px solid #dfb77d; color:#ffe6b6; text-align:center;
+  font:italic bold 12px/1 Georgia,serif; pointer-events:none;
+  background:linear-gradient(135deg,#54374a,#1d1428); box-shadow:0 1px 4px #1007166b;
+}
+@media(max-width:530px) {
+  .my-profile.has-portrait {width:60px}
+  .my-profile .home-portrait {width:62px; height:62px}
+  .my-profile.has-portrait small {font-size:11px; right:-2px; bottom:-4px; min-width:22px; padding:1px 4px 2px}
+}
+@media(max-width:360px) {
+  .my-profile.has-portrait {width:54px}
+  .my-profile .home-portrait {width:56px; height:56px}
+}
+@media(orientation:landscape) and (max-height:600px) {
+  .my-profile .home-portrait {width:58px; height:58px}
+}
+@media(orientation:landscape) and (max-height:480px) {
+  .my-profile .home-portrait {width:46px; height:46px}
+  .my-profile.has-portrait small {bottom:0; right:0; font-size:10px; min-width:20px; padding:1px 3px}
+}
+@media(prefers-reduced-motion:reduce){.home-portrait .avatar-insignia *{animation:none!important}}
+
+.jf-orbit,.jf-reverse,.jf-sweep{transform-origin:0 0;transform-box:view-box;animation:jf-turn 14s linear infinite}
+.jf-reverse{animation: jf-turn 9s linear reverse infinite}.jf-sweep{animation:jf-turn 5.7s linear infinite}
+.jf-blink{transform-origin:center;transform-box:fill-box;animation:jf-flash 3.1s ease-in-out infinite}
+.jf-sway{transform-origin:center top;transform-box:fill-box;animation:jf-swing 3.5s ease-in-out infinite}
+.jf-rise{animation:jf-up 4.5s ease-in-out infinite}
+@keyframes jf-turn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes jf-flash{0%,100%{opacity:.16;transform:scale(.5) rotate(-7deg)}47%{opacity:1;transform:scale(1.26) rotate(8deg)}62%{opacity:.78;transform:scale(.91) rotate(5deg)}}
+@keyframes jf-swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes jf-up{0%{opacity:0;transform:translate(-6px,24px)}37%{opacity:1}70%{opacity:.81}100%{opacity:0;transform:translate(6px,-24px)}}
+
 </style>
 </head>
 <body>
@@ -2761,6 +2810,394 @@ function initCloset() {
     help.addEventListener('click',()=>enter(target,true));
   });
 
+;(()=>{
+/* SeaMoon • all ornaments use the same portrait opening, diameter 228. */
+const Insignia=(()=>{
+const catalog=[null,
+ ['初见旅人','初星','#b8cde5','#f8fcff','#abdfff','#1e467c'],
+ ['月下常客','潮汐','#abc8e1','#f5ffff','#43e5eb','#13529c'],
+ ['献礼使者','蔷薇结','#ebad98','#fff7d6','#ff779d','#870b38'],
+ ['银铃侍从','紫晶铃','#c6c2ef','#fffbff','#b481ff','#48208c'],
+ ['月影骑士','霜翼','#b5ccdf','#ffffff','#48c0ff','#003cbf'],
+ ['黑曜近卫','暗焰','#938aa3','#ffebef','#ff405c','#850129'],
+ ['御前执事','翡翠桂冠','#e4b96c','#ffffdd','#24f2bf','#00635d'],
+ ['月宫亲信','幻月蝶','#c3b7fc','#fffffa','#bf7bff','#511ac4'],
+ ['王座宠臣','绯红王冠','#e4ab5a','#fff9e0','#ff325b','#a4002d'],
+ ['月冕公爵','永昼天翼','#f6c976','#ffffed','#ffd673','#c36406']
+];
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const xy=(a,r)=>[+(Math.sin(a*Math.PI/180)*r).toFixed(2),+(-Math.cos(a*Math.PI/180)*r).toFixed(2)];
+const arc=(r,a,b)=>'M'+xy(a,r)+' A'+r+' '+r+' 0 '+(b-a>180?1:0)+' 1 '+xy(b,r);
+const group=(s,t='',more='')=>'<g '+(t?'transform="'+t+'" ':'')+more+'>'+s+'</g>';
+const move=(x,y,s,k=1,a=0)=>group(s,'translate('+x+' '+y+') rotate('+a+') scale('+k+')');
+const turn=(a,s)=>group(s,'rotate('+a+')');
+const fade=(o,s)=>group(s,'','opacity="'+o+'"');
+const mirror=s=>group(s,'scale(-1 1)');
+function frame(l,uid,compact=false){
+ const [title,name,metal,shine,color,dark]=catalog[l],gold=l===3||l===7||l>8;
+ const shadow=gold?'#612d13':l===6?'#160c24':'#2b284b', steel=gold?'#ae692b':l===6?'#343047':'#7776a1';
+ let defs='',back='',front='',fx='';
+ const fill=c=>c?.[0]==='$'?'url(#'+c.slice(1)+')':c;
+ const paint=(c,s,w)=>' fill="'+fill(c)+'"'+(s?' stroke="'+fill(s)+'" stroke-width="'+w+'"':'');
+ const path=(d,c='none',s='',w=1,e='')=>'<path d="'+d+'"'+paint(c,s,w)+' '+e+'/>';
+ const line=(d,s='$m',w=1,e='')=>path(d,'none',s,w,e);
+ const dot=(x,y,r,c,s='',w=1,e='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'"'+paint(c,s,w)+' '+e+'/>';
+ const ring=(r,c,w=1,e='')=>dot(0,0,r,'none',c,w,e);
+ const ref=id=>'<use href="#'+id+'"/>';
+ const sym=(id,s)=>{defs+='<g id="'+id+'">'+s+'</g>';return ref(id)};
+ const both=(id,s)=>sym(id,s)+mirror(ref(id));
+ const anim=(kind,s,delay=0)=>compact||l<5?s:group(s,'','class="jf-'+kind+'" style="animation-delay:'+delay+'s"');
+ function grad(id,colors,dir=''){
+   const type=dir==='r'?'radialGradient':'linearGradient';
+   const attrs=dir==='r'?'':dir==='y'?'x2="0%" y2="100%"':dir==='x'?'':'x2="75%" y2="100%"';
+   defs+='<'+type+' id="'+id+'" '+attrs+'>'+colors.map((c,i)=>'<stop offset="'+(i/(colors.length-1)).toFixed(3)+'" stop-color="'+c.slice(0,7)+'" '+(c.length>7?'stop-opacity="'+c.slice(7)+'"':'')+'/>').join('')+'</'+type+'>';
+ }
+ grad('m',[steel,shine,metal,shadow,metal,shine,steel,metal,shine,shadow,metal]);
+ grad('edge',[shadow,metal,shine,steel,shadow,shine,steel],'x');
+ grad('flat',[shine,metal,steel,shadow,metal],'y');
+ grad('light',[shine,metal,shine,steel,metal,shine],'y');
+ grad('jewel',['#ffffff',color,dark,'#0b0319',dark,color],'y');
+ grad('silk',[color,dark,'#16031f',dark,color,dark],'x');
+ grad('feather',[shine,metal,steel,shadow,'#161228',steel,metal]);
+ grad('wing',[shine,color,dark,'#120c26',dark]);
+ grad('belt',[steel,shadow,'#060516',shadow,steel],'r');
+ grad('gem',[color,dark,'#10021a',color],'x');
+ grad('pearl',['#ffffff',shine,metal,steel,shadow],'r');
+ grad('bloom',[color,color+'.46',color+'.11',color+'0'],'r');
+ grad('sun',['#ffffff','#ffffff.5',color+'.15',color+'0'],'r');
+ grad('streak',[color+'0',color+'.45',shine],'x');
+ const starD='M0 -15 C1.1 -4 2.4 -1.8 11 0 C2.4 1.8 1.1 4 0 15 C-1.1 4 -2.4 1.8 -11 0 C-2.4 -1.8 -1.1 -4 0 -15Z';
+ sym('star',dot(0,0,22,'$sun')+path(starD,shine)+turn(45,move(0,0,path(starD,metal),.43))+dot(0,0,2,'#fff'));
+ sym('stone',path('M0 -20 L12 0 0 20 -12 0Z','$edge',shadow,.85)+path('M0 -16 L9 0 0 16 -9 0Z','$jewel',shine,.65)+path('M0 -15 L-4 0 -9 0Z',color)+path('M0 -15 L4 0 9 0Z',dark)+path('M0 -9 L4 0 0 9 -4 0Z','$gem')+path('M0 15 L4 0 9 0Z',color)+line('M-7 -1 L0 -14 L2 -10',shine,1.5));
+ sym('bead',dot(0,0,3.6,'$pearl',shadow,.6)+dot(-.8,-1.1,1.25,shine));
+ sym('drop',path('M0 -12 C-4 -4 -11 2 -11 10 A11 11 0 0 0 11 10 C11 2 5 -4 0 -12Z','$flat',shadow,.9)+path('M0 -8 Q-8 3 -8 10 A8 8 0 0 0 8 10 Q8 3 0 -8Z','$jewel',shine,.8)+line('M-4 5 Q-8 12 -2 15',shine,1.8));
+ sym('moon',path('M2 -20 A21 21 0 1 0 21 7 A17 17 0 0 1 2 -20Z','$light',shadow,1)+line('M-3 -17 A19 19 0 0 0 -11 15',shine,1.1)+move(9,-7,ref('star'),.62));
+ const gem=(x,y,z=1,a=0)=>move(x,y,ref('stone'),z,a);
+ const bead=(x,y,z=1)=>move(x,y,ref('bead'),z);
+ const moon=(x,y,z=1,a=0)=>move(x,y,ref('moon'),z,a);
+ const spark=(x,y,z=1,t=0,animate=l>4)=>move(x,y,animate?anim('blink',ref('star'),-t):ref('star'),z);
+ const beads=(r,a,b,n,z=.6)=>seq(n,i=>bead(...xy(a+i*(b-a)/(n-1),r),z));
+ const chain=d=>line(d,shadow,2.25)+line(d,metal,1.7)+line(d,shine,2.25,'stroke-dasharray=".8 3.4"');
+ const charm=(x,y,z=1,delay=0)=>move(x,y,anim('sway',dot(0,0,4,'none',metal,1.3)+line('M0 4V14',shine,1.3)+bead(0,9,.85)+move(0,24,ref('drop')),-delay),z);
+ const inset=(d,c='$jewel',w=1.1)=>path(d,c,shadow,w+1.5)+path(d,'none','$light',w);
+ const leaf=(x,y,z,a,c='$flat')=>move(x,y,inset('M0 0 Q-17 -12 0 -35 Q15 -12 0 0Z',c,.8)+path('M0 -1 L0 -32 Q10 -12 0 -1Z','$m')+line('M0 -2 Q-4 -14 0 -31',shine,.75),z,a);
+ const side=(a,s)=>turn(a,move(0,-125,s));
+ const glows=(angles,r=128)=>angles.map((a,i)=>spark(...xy(a,r),i%2?.66:1.02,i*.65)).join('');
+ function base(){
+   const r=l===1?119:l<5?122:124;
+   let v=ring(r,'#060412',2*(r-112))+ring(r,'$m',2*(r-114))+ring(r,'#110e20',(r-115)*1.48)+ring(115,'$light',1.65)+ring(112.9,'$edge',.8);
+   if(l>1) v+=ring(r+1,'$m',1.5)+ring(r-3,'$light',.9)+ring(r+4,'$m',1.2,'stroke-dasharray="1 3"');
+   if(l>4) v+=ring(128,'$edge',2)+ring(121,color,1.2,'opacity=".75"')+ring(125,'$light',1,'stroke-dasharray="2 4"');
+   if(l>6) v+=ring(133,'$m',.85)+beads(130,0,357,120,.43);
+   return v;
+ }
+
+
+ function rose(x,y,z=1){
+   const petal='M0 -4 Q-17 -6 -15 -18 Q-14 -30 5 -28 Q14 -26 17 -21 Q6 -20 0 -4Z';
+   return move(x,y,dot(0,0,26,'$silk',shadow,2)+seq(6,i=>turn(i*60,inset(petal,'$jewel',.6)+line('M-13 -16 Q-9 -26 12 -24',color,2.6)))+
+     move(0,0,seq(5,i=>turn(i*72-26,path(petal,'$jewel',color,2))),.68)+move(0,0,seq(4,i=>turn(i*90,path(petal,'$silk',color,1.7))),.42)+bead(0,0,.85),z,10);
+ }
+ function wing(high=false){
+   const body=high?'$feather':l===6?'$wing':'$flat';
+   const shapes=high?[
+    'M92 87 C147 40 116 -40 192 -105 C193 -36 170 3 92 87Z',
+    'M109 80 C151 39 139 -3 194 -53 Q190 23 109 80Z',
+    'M98 91 C150 47 148 27 191 0 Q180 57 98 91Z',
+    'M80 102 C126 78 158 55 179 41 Q160 87 80 102Z',
+    'M53 118 Q117 101 159 78 Q136 117 53 118Z'
+   ]:l===6?[
+    'M105 58 Q135 -28 176 -80 L152 -15 L183 -41 L153 26 L170 16 L127 89Z',
+    'M103 87 Q118 12 155 -40 L140 42 L151 30 L122 95Z',
+    'M88 106 Q139 65 169 47 L123 102 L135 96 L77 132Z'
+   ]:[
+    'M104 70 C140 30 114 -22 176 -68 Q181 11 104 70Z',
+    'M93 91 Q121 73 141 12 L177 -22 Q181 29 93 91Z',
+    'M80 104 Q135 60 173 17 Q150 90 80 104Z',
+    'M75 106 Q134 81 154 61 Q133 108 75 106Z'
+   ];
+   return shapes.map((d,i)=>inset(d,body,1.6)+line(d,'$edge',3.5)+line(d,'$light',.75)).join('')+
+    (high?seq(5,i=>line('M107 77 Q'+(150+i*10)+' '+(2+i*21)+' '+[191,191,187,173,149][i]+' '+[-98,-47,8,49,86][i],shine,1.5)):'')+
+    inset('M94 83 Q124 42 139 -12 Q151 5 137 36 Q147 35 160 23 Q144 69 94 83Z',l===10?'$light':'$wing',2)+
+    line('M94 86 Q132 51 140 16',metal,2)+gem(127,55,.84,26);
+ }
+ function filigree(c='$flat'){
+   return inset('M0 121 Q65 120 110 63 Q103 84 97 88 Q127 78 140 67 Q118 98 85 107 Q94 113 109 109 Q47 138 0 128Z',c,1)+
+     path('M9 125 Q93 121 145 81 Q103 117 87 120 Q48 131 7 134Z','$m')+
+     line('M19 129 C74 159 112 100 88 106 C63 112 86 130 88 115','$edge',4)+
+     line('M19 129 C74 159 112 100 88 106 C63 112 86 130 88 115',shine,.92);
+ }
+ function crown(grand){
+   if(grand) return both('solar',
+     inset('M0 -122 Q44 -158 52 -174 Q51 -142 37 -131 Q71 -138 87 -158 Q72 -122 43 -106Z','$flat',1.6)+
+     inset('M22 -118 Q51 -139 65 -153 L54 -127 Q75 -141 101 -130 L50 -107Z','$feather',1.1)+
+     leaf(42,-114,1.54,63,'$light')+leaf(38,-115,1.33,39)+
+     line('M7 -118 Q66 -148 89 -121 Q57 -121 41 -99','$m',2.3)+
+     gem(45,-123,.88,19)+bead(52,-174,1.16)+bead(87,-158,.91)+
+     inset('M0 -125 Q33 -143 29 -169 Q51 -137 22 -117Z','$light',1.3))+
+     inset('M-72 -99 Q0 -163 72 -99 Q0 -129 -72 -99Z','$flat',1.4)+
+     beads(120,-28,28,17,.71)+
+     inset('M-32 -163 Q-1 -116 32 -163 Q32 -128 0 -116 Q-32 -128 -32 -163Z','$light',1.1)+
+     gem(0,-156,1.77)+bead(0,-190,1.1)+spark(0,-185,.88)+spark(42,-129,.75,1.43);
+
+   const finial=inset('M0 -120 L-13 -149 L0 -189 L13 -149Z','$flat',1.5)+
+     both('lily',inset('M6 -132 Q17 -185 36 -164 Q20 -167 6 -132Z','$light')+
+       inset('M17 -131 C32 -170 43 -137 60 -165 Q59 -132 39 -118 L56 -143 Q42 -133 29 -126Z','$flat',1.2)+
+       inset('M43 -115 Q52 -134 85 -140 Q72 -104 36 -110Z','$jewel')+
+       inset('M5 -120 L27 -168 L29 -136 L61 -155 L41 -116Z',grand?'$m':'$silk',2)+
+       line('M0 -117 L26 -167 L31 -134 L61 -155',shine,1.6)+bead(27,-168)+bead(61,-156)+bead(84,-141,.81)+gem(38,-130,.66,18)+
+       leaf(63,-112,.98,53,'$flat'));
+   return finial+inset('M-75 -101 Q0 -159 75 -101 L45 -105 Q0 -119 -45 -105Z','$flat',1.45)+
+     line(arc(122,-30,30),shadow,4)+beads(122,-29,29,15,.77)+
+     gem(0,-146,1.5)+bead(0,-185)+spark(0,-184,1.18)+spark(6,-154,.73,1.04);
+ }
+ function comet(angle,r,k='orbit',delay=0){
+   const trail=seq(22,i=>fade((i/22).toFixed(2),line(arc(r,-64+2.9*i,-60+2.9*i),i>17?shine:color,.4+i*.096)));
+   return anim(k,turn(angle,trail+dot(0,-r,23,'$sun')+spark(0,-r,.88,0,false)),-delay);
+ }
+ function dust(count,mode,lo,hi){
+   return seq(count,i=>{
+     const t=i*137.507,r=lo+(hi-lo)*((i*47)%73)/73;
+     const [x,y]=xy(t,r);
+     const pixel=i%4===0?move(0,0,ref('star'),.29+i%6*.038):dot(0,0,1+i%3*.35,i%2?color:shine);
+     return move(x,y,anim(mode,pixel,-(i*3.37%6).toFixed(2)));
+   });
+ }
+ function flare(r=135){
+   return anim('sweep',seq(2,i=>turn(i*180,line(arc(r,-47,0),'$streak',1.8)+spark(0,-r,.9,0,false))));
+ }
+ if(l===1){
+   front=line(arc(127,-90,5),'$light',1.25)+line(arc(127,90,185),'$light',1.25)+
+    bead(-127,0,.57)+bead(127,0,.57)+gem(0,119,.72)+
+    spark(0,-120,1.12)+spark(-12,-125,.4)+spark(12,-125,.4)+
+    side(-54,spark(0,0,.66)+bead(13,1,.5)+bead(-13,1,.5));
+ }
+ if(l===2){
+   front=line(arc(132,-54,90),'$light',1)+beads(132,30,74,7,.52)+moon(-72,-105,1.11)+
+    spark(-44,-121,.69)+spark(68,-105,.72)+spark(81,-108,.34)+
+    inset('M-124 30 C-93 91 -80 124 -3 115 S87 51 104 82 Q91 77 84 96 C55 147 -87 168 -124 30Z','$wing')+
+    inset('M-102 82 Q-76 98 -66 93 C4 92 14 164 106 67 Q39 171 -43 124 Q-62 112 -102 82Z','$jewel')+
+    line('M-103 70 Q-53 137 7 122 Q40 111 51 105 M-53 116 Q20 153 84 98',shine,1.5)+
+    gem(15,125,.8,-6)+beads(128,-147,-133,4,.66);
+ }
+ if(l===3||l===4){
+   const bow=both('bow',inset('M0 0 Q18 16 46 40 L25 42 L25 55 Q4 36 0 0Z','$silk')+
+    inset('M0 0 C34 -30 54 -34 48 -11 Q48 26 0 3Z','$jewel')+
+    inset('M6 2 Q47 2 46 -17 Q53 9 44 12 Q30 18 6 2Z','$silk',.8)+line('M4 1 Q26 -12 37 -9',color,2))+
+    gem(0,0,.88);
+   if(l===3) front=chain('M-124 7 Q-149 124 -17 131 Q80 153 124 26')+
+      beads(125,82,162,14,.64)+beads(125,-42,48,13,.65)+
+      leaf(-80,93,1.6,-38)+leaf(-80,93,1.54,100)+move(-84,94,bow,1.07,41)+
+      rose(-82,92,.58)+charm(-93,116,.74)+spark(82,-91,1)+spark(94,-102,.44)+gem(0,-121,.62,90);
+   if(l===4){
+     const bell=inset('M0 -23 C-23 -22 -11 4 -23 9 Q0 23 23 9 C10 3 23 -22 0 -23Z','$edge',1.3)+
+       inset('M-23 9 Q0 16 23 9 Q23 22 0 22 Q-23 21 -23 9Z','$belt',1.3)+bead(0,21,1.7)+gem(0,-3,.5)+line('M-11 0 Q-11 -12 -5 -15',shine,2);
+     front=both('bells',chain('M-1 -124 Q66 -156 119 -41 Q171 -16 137 42 Q129 108 11 146')+
+       beads(128,42,112,11,.57)+gem(121,-37,.7,25)+bead(137,43,1.1)+
+       move(137,61,bell,.78,-12)+spark(149,-26,.67))+
+       move(0,-121,bow,.93)+gem(0,-126,1.1)+moon(0,122,.86,35)+charm(0,141,.8)+
+       spark(-27,-139,.64)+spark(22,129,.75);
+   }
+ }
+
+
+ if(l===5||l===6){
+   back+=both('wings',wing());
+   if(l===5){
+     front=both('guard',filigree('$flat')+inset('M0 -121 Q35 -122 78 -128 Q55 -118 52 -109 L63 -110 L27 -102Z','$flat',1.5)+
+       line('M10 -121 L55 -132 L34 -109',shine,2)+leaf(19,-112,.94,25,'$wing'))+
+       gem(0,-125,1.34)+
+       inset('M-35 118 L0 106 L35 118 Q35 147 0 169 Q-35 147 -35 118Z','$edge',1.7)+
+       inset('M-27 121 L0 111 L27 121 Q25 143 0 161 Q-26 141 -27 121Z','$wing',1.5)+
+       path('M0 114 L4 126 L19 129 L4 132 L0 156 L-4 132 L-19 129 L-4 126Z','$light')+gem(0,129,.49);
+     fx=glows([-44,23,150,-122])+spark(1,129,.94,1.3);
+   } else {
+     back+=both('horn',inset('M69 -85 Q153 -132 140 -155 Q158 -92 113 -49Z','$feather',1.3)+
+      inset('M52 -100 L99 -162 L91 -109 L132 -148 L108 -65Z','$silk')+inset('M55 -100 L102 -149 L81 -82Z','$feather')+
+      inset('M-2 128 Q57 152 93 130 L73 126 Q137 105 136 73 Q155 145 17 150Z','$wing',1.55));
+     front=both('spikes',inset('M0 -112 L49 -136 L36 -119 L94 -145 L63 -105 L30 -110Z','$feather')+
+       line('M0 -115 L50 -124 L81 -137',color,1.75)+gem(77,-101,.85,39)+
+       inset('M-1 113 L78 98 L26 144 L44 142 L12 165 L0 183Z','$feather')+
+       inset('M16 130 L70 102 L42 126Z','$jewel')+gem(108,69,.78,39))+
+       gem(0,-128,1.19)+gem(0,139,1.54);
+     fx=glows([-136,0,65,180])+dust(12,'rise',128,166);
+   }
+ }
+ if(l===7){
+    back=both('laurel',line('M4 129 C136 168 183 -37 87 -101','$m',4)+
+      seq(12,i=>turn(161-i*11.8,leaf(0,-131,i<3?.9:1.1,-59,i%2?'$jewel':'$flat')+bead(4,-136,.85)+leaf(-7,-127,.8,-110,'$flat'))));
+    front=both('court',filigree('$flat')+chain('M140 -46 Q172 64 93 118 Q53 160 0 143')+charm(97,114,.65,1.23)+
+      inset('M0 -124 L30 -150 L31 -129 L66 -135 L37 -110 L0 -112Z','$flat')+gem(34,-122,.72,16)+
+      leaf(10,129,1.22,63,'$wing')+leaf(13,133,1,115,'$flat')+bead(58,-128))+
+      gem(0,-128,1.25)+gem(0,127,1.32)+charm(0,150,.91);
+    fx=glows([-70,36,104,157,183,245])+dust(15,'blink',140,169);
+ }
+ if(l===8){
+   const butterfly=inset('M111 59 Q99 -66 189 -96 Q195 -16 151 15 Q207 28 129 83 L140 57 Q132 86 82 115Z','$wing',1.8)+
+    inset('M117 41 Q126 -50 185 -87 Q159 -34 117 41Z','$jewel')+
+    inset('M119 37 Q162 -44 184 -74 Q176 -3 119 37Z','$wing')+
+    inset('M122 41 L155 8 Q187 59 104 87Z','$jewel')+
+    line('M151 12 Q117 110 77 112 M133 8 Q161 -48 181 -49',shine,1.2)+
+    path('M118 57 Q169 47 178 16 Q170 49 126 62Z','$light')+
+    gem(138,30,.78,26)+gem(167,-28,.51,27)+beads(155,71,95,6,.49);
+   back=both('butterfly',butterfly)+fade(.75,ring(152,'$m',.9)+ring(157,metal,.6,'stroke-dasharray="1 6"'));
+   front=both('spell',filigree('$wing')+chain('M0 137 Q90 150 128 46')+bead(99,99,.89)+charm(86,108,.81,.8)+charm(56,129,.68,2)+
+     inset('M0 -114 Q64 -133 89 -148 L54 -105Z','$wing')+leaf(51,-110,1.21,57)+leaf(25,-114,1.28,34,'$jewel')+
+     gem(132,-17,.93,16)+leaf(1,126,1.13,60,'$wing'))+
+     dot(0,-138,53,'$bloom')+moon(0,-148,1.42,30)+gem(0,-117,.66)+gem(0,129,1.27)+charm(0,148,.88,1.2);
+   fx=dust(30,'blink',136,191)+comet(48,153)+comet(224,153)+comet(-58,141,'reverse')+
+     glows([-65,27,87,132,189,-138,-90])+spark(0,-149,1.19);
+ }
+ if(l===9){
+   back=fade(.77,ring(155,'$m',1)+ring(149,'$m',.76,'stroke-dasharray="2 5"'))+
+     both('thorns',seq(9,i=>turn(46+13*i,leaf(0,-134,i%2?.83:1.12,46,i%2?'$flat':'$silk')+leaf(6,-135,.87,-29)))+
+       line('M17 131 Q157 157 158 13 Q160 -43 126 -70 Q91 -98 124 -128 M80 116 Q205 73 139 6 Q119 -18 150 -62 Q163 -70 168 -42','$m',2.6)+leaf(164,-55,.54,-28,'$silk')+gem(168,-41,.44,5)+leaf(124,-127,.69,41,'$silk')+bead(124,-128,1.06));
+   front=both('garden',filigree('$silk')+beads(132,38,101,17,.63)+
+     chain('M0 146 Q69 170 103 92 Q159 82 146 21')+charm(106,95,.89,1.8)+charm(52,141,.71,.7)+
+     leaf(129,-10,1.47,23)+leaf(135,12,1.4,69,'$flat')+leaf(139,31,1.25,121)+
+     rose(128,-35,.77)+rose(140,6,1.14)+rose(124,47,.83)+
+     inset('M0 136 Q47 85 56 120 Q40 98 16 134 Q60 110 80 113 Q59 132 12 143Z','$m')+
+     gem(110,-68,.67,45))+
+     crown(false)+gem(0,133,1.47)+charm(0,158,.84);
+   fx=dust(40,'rise',131,183)+flare(116)+glows([-132,0,51,90,152,175,222,277],136)+spark(9,-154,.94,.72);
+ }
+ if(l===10){
+   back=fade(.65,anim('orbit',seq(72,i=>turn(i*5,path('M-1 -126 L0 -'+(i%3===0?183:145+(i*29)%28)+' L1 -126Z','$flat')))))+
+     ring(158,'$m',1)+ring(163,metal,.7,'stroke-dasharray="1 5"')+ring(145,'$m',1.25)+
+     both('wings',wing(true)+leaf(104,-72,1.8,20)+leaf(110,-59,1.95,37,'$light')+
+       inset('M71 -86 Q142 -144 183 -153 Q153 -143 130 -84Z','$flat')+
+       leaf(101,-73,1.7,43,'$flat')+leaf(121,-54,1.5,42,'$flat'));
+   front=both('day',filigree('$light')+chain('M146 43 Q125 149 34 146 Q5 143 0 151')+charm(79,133,.68,1.61)+charm(117,105,.59,2.2)+
+     beads(137,53,127,17,.7)+gem(131,0,.96)+gem(98,-87,.81,38)+
+     inset('M0 136 Q57 91 91 111 Q60 119 41 138 Q64 138 84 116 Q78 145 22 147Z','$flat',1.24)+
+     leaf(0,132,1.55,64,'$light')+leaf(14,136,1.33,111)+gem(38,136,.64,76))+
+     crown(true)+dot(0,136,74,'$bloom')+
+     move(0,135,path('M0 -32 L13 -13 L55 0 L13 12 L0 54 L-13 12 L-55 0 L-13 -13Z','$edge',shine,1)+
+       turn(45,move(0,0,path(starD,'$flat',shine,.65),2.45))+gem(0,0,1.43));
+   fx=flare(117)+dust(40,'rise',132,183)+comet(90,157,'reverse')+comet(-90,157,'reverse')+
+     glows([32,61,78,100,126,163,196,226,262,289,317],136)+
+     spark(0,135,1.26)+spark(0,175,.93,1.86)+spark(-6,-165,.79,1.27)+spark(163,-30,.92,1.4)+spark(-167,-43,1.12,1.74);
+ }
+ const content='<defs>'+defs+'</defs>'+back+base()+front+fx;
+ return '<svg xmlns="http://www.w3.org/2000/svg" class="avatar-insignia" aria-hidden="true" viewBox="-200 -200 400 400" stroke-linecap="round" stroke-linejoin="round">'+content.replace(/(id="|href="#|url\(#)([a-zA-Z]\w*)/g,(_,p,k)=>p+uid+'_'+k)+'</svg>';
+}
+return {catalog,frame};
+})();
+
+const portraits=["art-noir-thumb.webp","art-throne-thumb.webp","art-blush-thumb.webp","art-gambit-thumb.webp","data:image/webp;base64,UklGRigPAABXRUJQVlA4IBwPAACwNwCdASpUAIQAPm0qkEWkIqGY7I2AQAbEtIBrG8Hf9L4M+Nv2D7i+vjjz6ptR35b9+/2X979Jv9z4T/Kb/J9QX8i/m/+b3se0noHe1X2D/h+lF9l5j/Zv2AvzJ9ff+b4O3qPsAfn//vep5/zeXH6o/+H+q+Aj+ef2//revB7JvRvMyFXjzrR/azmtyFwt5zyfZIztDFW30nyg2EUz2Xsy/sa1E3lOZ1KmjPsxO4AeJxVCtjsYqT6ndLukxQRKOrnVo5Sa8bSOV/oQxqqm0l5/9E7esWDdJMLcQ4y7Ha+cYnt891PX1qQ26n4sBBbG0QRDL0j+g7+1grXnnD2h0KzSheGnvy3xKfLyEZvmRS/1+u75hNLHGsLmlfHVaYlHCf8KYTycmWg0I2s8+NHk72+CsJfioLM8VrBLpKsXndVre0FYy/cLflJ2YtHJcANRoO2GF4KlUYZURceptz93gy1dJd66eLPH4yhqd17ZaRpakwFDwx/hXc7Dvnfqb8dLyIK66glfhpshCCKjpUz0+guP4MqY+nNmDhReRwAu5ItRMpy7qjWjlO1+a7yUbg6r66KxT7Rd00XDWbXhKkztAsr+h+syBqLAAP7+9fCnbCOMx3YxsMXKdbTqBaB1st3hKMKTHhUD3CCUYJ4DnYFuP5liOn3IavuRYZTqgWd8VKWjGAb6O6PIpY2683/PFu6adIWZxrv+b7Mq/JQZlOyxwWwZgHuL90F5J59yQ1f0JSAS8OMeCsjyRtUDV9K/5e/jn/lB/ZoaVeW6tEgf0s+OyW+ZmCvEiuToSHP/3zbPSE2/HHy46edLrB8uQsYzl8bpPpYl47/gxy6zde9caovH5zPPfyPvznVSS32kaysYuoyk2tEYR1IbaM/tx/XSnUalKvibGF6NaVCoCiERDMqYni32izM2oouuZOPMUL7dAZ41MjCiwZvyK+nSLpFWCi6jdr2oMfSjsOLExDnUlIuoXwa/s0ZtcugfeIa4vP2cXu1yv4RznirQPVxKTh/tzNX128yJzb1sjmH7q9NC/QezBNDMkw2CMtIBQJQ5A50t8htcPsDXmeUzFouPvyIFb7+Iv3Km6SqoOVwGLtNhgpM/ee7Uf/MQ4pikZ1jw1jzQGyetOllYuNTYLcWOV+Mlch7AZx1IHcJeLIdeEPp2wSnLSRFLHe9oylaxCgNiuHpDFJXRpFcSa1b4Tx9KnSW1H5PZ8KQIKfNml0p9KCUVCJYY+j55tiuLCbp1i939cT84hHWJ16FbbZRHqeZQpPwlFXP+9HMTWIkm49HjdiLpaiqKxCHIoGV+uf4g3UsVQrRMnvCX40673vnmufDiYoYMR2YMJ3zsxokequotk3mitaxhNWp8DoOF/baZJotJXm/ut3kU2GWEZIJDgFirX5NdYIgSA/Gwg/iyrBjraYUJXw6owBARY24GPUzk3r3vqz0fTmoy0pxr7jrd2gP3ZFQU0LR2QBCVQJoU6P5kxEb2fjcG5ue52hvUeyvNT0OhJyYT9QopWae6R7j/uMy/XTpNX4vnDx9nvW2wmHbrKdznx3YUd//Juu8Ua/E3YRSelZWfVwcbOaELjQNoc9PGHxVUQ0uV1xLSIb6sXf5Pj2ThFSbaB7ONSxIhyn7ieJoAaSCrOpuY6NKMUQXABZtN4OsJRpSGWxcU+K1G3s34H45omtCL9rmGB1Z8PLVnYM1J3aaOwegxk6S3I5alu5gAGOJEf8XZcBobljjr5Dxery9uMWw+GhipQDJNanYJL8numTMcky72CifArjbBAL68luzgoa0XYvYES5sE5KYVi4FcSyoN4+eZOLAcFDYEhHFlZgaRu9rHkoJjtr7cWQuHuzfjYMAAqRxesuV53D7FsVe2ZwkI3tBRndjx/KnfyeWXhtoUKLkJHZvUOopxe7Bhs0oDp0W8LsjBAO8NYsY0PBWa8KrU8Czxqt5bxCBLk8LCcTWx8LBM02qJwy4+SiUk0GIWVrn90OodNZdMLfGHLQohQp4deuPKR9ZBnzK7aVW3nfqFqgVenjc2LJVe+3n8ak7rkayfzzLJ84OZBZyKKYt7MxPkhTOgM4IJ7SAG3Px3BlTk9by4TWnPLAonING1X0n/WzH68+xqCDCvZwTYUNKp+15wgjK/tkr33pA47RS9GxGmpecK5/24mBVJsT03Z26LSve/hItl/hlJ9HZVMApA7iVw6c6tgw2bdjrOPZtgCGpSYgDb9O7xyextxf6WeFeY8f18sfNA5DgrGay+fJxKRcw3VO0EfC9hZ6kp0mlZv9Y+K1wimvKaj0qDJV/pzhP4STnoKl4gTzqz59JojePGdYOcP9xl+YHwrw6HkOe35FfWQfwx/3bm0rakMnZBbeK7sWBOKnHIYX4kTRpzpaiUaMIEHRtx6mFj/zZyCAUwuILo+kEQQF0d5YSNPr3Hoz5fupUX/OKvxu+b1i8G8Xce3yW5WoGopMmxFclulyS/sMMhSy2PV8Q5ctf8+EGf5eG//W4/07b6GMMWuP6o+q78c73P1tas04RaUB3S+uuwo37ci3RjHiecdlf9aV+VejudNbNDyLUG37nduqQq9ncU8Fu5fGWNyldTkTJkoILOvxuUl5wsEuVTvOKjSQAUQYU+InmhzEZWtLPcepemf18ywAalDIl0ovdWYjansBmhSTQoQBQ9s2NsW+oz9sYdxNXLMOhsOAf6V8Eo7j/w4T9BOphpKSJnQss9uS4Jvwcl7jinltj3myFccJWi6zn6w4EJB9FqNJJyWoX2UsORUzk7sXNFJMbbmQsUz9xUK+Tdc1dtvx28Jk7Pd/sytYeqjLpGjUsP0b4T89zbkhvqPcIo+beN3fhgGANiF2U4nhSJY2dGgHzDBA4Gtv56dIUpziRer04SpJtCpkRVgua6gh8ILDZQHCP228hE/JoRDm2MKm3V1pLZzU0u291mtYpl1TS8R/baJ60Sa/SHRn61q7qI8XWrAff6SxgWN7TT7fi5hvm5vcKW1aT7sI8j5PLHeJIhX4+rFuJGinO9pbaangFo2eQycisHVhLTO6vrxz/R9iYI6X4Z4I2O20+ZPD4SJUi5skbkz7YMkbGJTRqN6mpPIlibFNwMiqDqdf0l7w59W8XPkNJB5p/TKUcETpvuQ466pntUzI/LG2VG4bzQrNCzuEZVWOmeB5Gam0CiL/kyFldYy++D1V4ss/brwO4Kdp3b4LUAeRVlEJAZ+E1L3tmFOU/bx/+aAr/PPP9q4OydPmJcYkqZNSDTiHbUUnGUYz2jnlBfTfylDke/luxXkWYFhSt4dB5LUzoh8f6tHXK3CddNerTR4DHAOkxjWF5VY9DC/TN5EIQYhgqt5IvM9GWwhNKO2ZUyB9LNv3lR7bGfY8oEt10NcQ1PCnFnuooRSLBjIuC+pGVnRyWJeB2Hy/6bX37wzGNBRLtIF4x3L9AHQc0C9F7gRe8mhDhllQvWz+GkACIHVKTlevqe0cUjw3mPhvHRJ/ZvwViji/WjOaYMi63dp9WvQZrZmv4A7668qEDvggGw/rzltAd3z9hEiRJUFHZBfI6q3DF84SHzhSt+YfPZ6Hy3kWJ45XdvjoDqUx8Rxksah7dkulELzewpTljXvZy5hWsZ0779pTTTSqW60e6M8oh/A4+SQyGXjgPLzukRP9je2ZfueHn0uU6o4Tjaj0jcXUcf3eME+5KrtcRrzDIxs4wZ+PpRSaNSSSHnRhA95Hv5JArPmJ64svBkzlRdZpXDj+G08vj3xSsUKJCiVATOS13r03RKtXoOKsuQuvKqE6VdrlJ4e7qGvidmhqEFsYcSFcCkl663sO/KY7mc4l6JN4macjutdzlruiLvw8H3x+PRLZbDjkLPsVODOWw1lFLP6A8Ug0fsEOHWbOSLceKde8QKjM+uCsRA0FRQK1KQ8MTnGLYK92NCPcJYh23sHfqzOsofLD+HuY1PIh+aehi9TTEnR/C589scDfE0mIhCwdra3IJsOnWRX01SAAeEDm1mvu8/LJ2yH+cDUJqTB0b5vS1U5gnUjsNcJStmKQqDS2395rfgIMflMZsdZxGcL6bWAL2j50rEFdYVhMdzkxja20MP1HKEk0UihmGFVteteOKhOQq4bRTeYNX3Wv5UArdpaMS/tw7MtX0/j3fYRv0bIpiN7YKL2Hsl50bFfk4XpyYIPL+4xR3MbjhLt2YiiUe4Ln6BIYP/9fuUFro8lMPYLGkEw7r6Tnf/BrhO3QFTRJsmkagx/IMuicHCPdRWWpOlaNJvfcSneJz9j9x9GqWrbbeZbc/elM91uVjGHEqoWP5W5CkuZa8u8w6JUFZ7mtq56lHf+F2TfYzXvD1s0wsnBy9cregjhkjI9rs/nHShQ+/spU19CeVVuS9Kjd+gJDVQySSFUN8iVs0jyRAK81ow/SybG4uMHboJRPyrxpXJYWeajtHi9obIMu93yt4C3VQSU0Y7Y02gbjOe7Zc9/wNPhWhqxlH0mc2uF/f6xvUHgJzoViwxSALMHhX8J0lYt9X4Z33u3bmnzC3nSrSOAL4vhkHtKd++rZ6pUMmjl+pwSBGMk+sY25onWH2xbkbtqAipOhiEFRQkzcU8Z+HKbwPRMQNZMGc0KFQUFWUuFwpmmUl/+PKtJQ4jEyexcK1qeiZKM1Nicoqlco9pw7dv9Mo7+6mURnNPSFa7a+w85tyMhZCIodvCbv5QDUOS+6QHRLakdJDhs6L5f5I1a6iOATayRApuQb/bZgXpxcTZXXKUmnV2uXf8VnelWMlGBfRfg7g/lMhqGTKtf4dzFLDd2jRV835H2kAJ3A/b82YHEWq90SJhGaG5iSAHLavPqVbUrrK1ziSIUG+xCHXPzU7frgQxkbI/xgjEAbJBBjk/9rqXNI0XaS/7/EGQgmP+HkrBLbg7IWfa2+hrI0Qnb3FVLsoliBFxP31Sap8Ni2jWFAEo9qF73qajtwh8/4ZSZMH7sntiNkTmiGHOpERrratwwz3UJqPhTIX6R792IOCn+PqKuCiJj5GRSvOjW3q294Fm2Mlf+jdwOSrLyDebEQzrVSqtrD9Fqm//Ds2uIA65jdYnrwMkAFoXpgmwOxJHn5B69DaY7kwHxKeKFbO/pl3WF1DaAyAMUL29ybhiD1KB3QPkwTQdwPuTU7K/qSUxNFUFAF7DAZ3zdIvEGU402wAoAAAA","art-ivory-thumb.webp"];
+// The public landing page has no login cookie. A first-party check can return
+// a one-use portrait ticket, never the account session or the buyer's ID.
+const link=find('.my-profile'), label=link.querySelector('span');
+const face=document.createElement('i'), badge=document.createElement('small');
+face.className='home-portrait';
+face.setAttribute('aria-hidden','true');
+badge.setAttribute('aria-hidden','true');
+const describe=()=>{link.title=label.textContent+(badge.textContent?' · '+badge.textContent:'')};
+new MutationObserver(describe).observe(label,{childList:true});
+function paint(data){
+  face.remove();
+  badge.remove();
+  badge.textContent='';
+  link.classList.remove('has-portrait');
+  const {avatar,level}=data||{};
+  if(Number.isInteger(avatar)&&portraits[avatar]&&Number.isInteger(level)&&level>=0&&level<Insignia.catalog.length){
+    const img=document.createElement('img');
+    img.alt='';
+    img.onerror=()=>{img.onerror=null;img.src='seamoon-mark.webp'};
+    img.src=portraits[avatar];
+    face.replaceChildren(img);
+    link.classList.add('has-portrait');
+    link.append(face);
+    if(level){
+      face.insertAdjacentHTML('beforeend',Insignia.frame(level,'homeFrame'));
+      badge.textContent='V'+level;
+      link.append(badge);
+    }
+  }
+  describe();
+}
+
+const endpoint=accountHost+'/home-badge';
+const slot='seamoon.home.portrait', pending=slot+'.pending';
+const hex=/^[a-f0-9]{32}$/;
+const back=/^#moon-badge=([a-f0-9]{32})\.(guest|[a-f0-9]{32})$/.exec(location.hash);
+let ticket,storage,interacted=false,serial=0;
+try {
+  storage=window.sessionStorage;
+  const waiting=JSON.parse(storage.getItem(pending)||'null');
+  storage.removeItem(pending);
+  if(back){
+    const match=waiting?.nonce===back[1]&&Date.now()-waiting.time<60000;
+    history.replaceState(history.state,'',match?waiting.url:location.pathname);
+    if(!match)return;
+    ticket=back[2];
+  }else if(waiting&&Date.now()-waiting.time<60000){
+    // A browser may have removed the fragment or declined a navigation.
+    // Never send it around the same loop.
+    return;
+  }
+}catch{return}
+if(top!==self||location.origin!=='https://wizman420-sudo.github.io'||
+   !/^\/seamoon-catalog\/(index\.html)?$/.test(location.pathname))return;
+
+async function lookup(body){
+  const abort=new AbortController();
+  const timer=setTimeout(()=>abort.abort(),body==='probe'?2400:10000);
+  try{
+    const r=await fetch(endpoint,{method:'POST',body,credentials:'omit',cache:'no-store',
+      redirect:'error',referrerPolicy:'no-referrer',signal:abort.signal});
+    if(r.status!==200||!r.headers.get('content-type')?.includes('application/json'))throw Error();
+    return await r.json();
+  }finally{clearTimeout(timer)}
+}
+async function refresh(allowCheck){
+  const attempt=++serial;
+  try{
+    const current=storage.getItem(slot), once=ticket;
+    ticket=null;
+    if(once==='guest'){
+      storage.setItem(slot,'guest');
+      return;
+    }
+    if(once||hex.test(current)){
+      const data=await lookup(once?'ticket:'+once:'read:'+current);
+      if(attempt!==serial)return;
+      if(once&&hex.test(data.key))storage.setItem(slot,data.key);
+      paint(data);
+      if(link.classList.contains('has-portrait'))return;
+      storage.removeItem(slot);
+      if(once)return;
+    }else if(current==='guest')return;
+    // Do not interrupt a click, scroll, deep link or open dialog. If the
+    // account host is slow or blocked the normal public page stays usable.
+    if(!allowCheck||interacted||location.hash||document.hidden||scrollY>0)return;
+    if((await lookup('probe')).ready!==true||attempt!==serial||interacted||
+       busy||document.hidden||scrollY>0||find('dialog[open]'))return;
+    const nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+    storage.setItem(pending,JSON.stringify({nonce,time:Date.now(),url:location.href}));
+    location.replace(endpoint+'?check='+nonce);
+  }catch{if(attempt===serial)paint(null)}
+}
+for(const type of ['pointerdown','keydown','wheel','touchstart']){
+  window.addEventListener(type,()=>{interacted=true},{capture:true,passive:true});
+}
+// The visitor may sign in during the next visit to any member page.
+document.addEventListener('click',e=>{
+  if(e.target.closest('.my-profile,.members,#lucky-entry,[data-open-catalog]')&&storage.getItem(slot)==='guest'){
+    storage.removeItem(slot);
+  }
+},true);
+window.addEventListener('pagehide',()=>{serial++;paint(null)});
+window.addEventListener('pageshow',e=>{
+  if(e.persisted){interacted=false;refresh(true)}
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){serial++;paint(null)}
+  else refresh(!interacted);
+});
+refresh(true);
+
+})();
   if (location.hash === '#closet') find('#view-closet').click();
 })();
 </script>
