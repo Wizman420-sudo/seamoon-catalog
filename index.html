@@ -1267,7 +1267,14 @@ html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:re
 .lucky-entry:hover,.lucky-entry:focus-visible {background-color:#8d5b7040; border-color:#ffdcafa6}
 @media(max-width:560px),(max-height:670px){.intro .lucky-entry{margin-top:11px; min-height:37px; font-size:13px; gap:9px}}
 /* Keep the full Chinese name together, including on narrow portrait screens. */
-.members {display:inline-flex;align-items:center;min-height:40px;white-space:nowrap;color:#f5d8e4}
+.members, .my-profile {display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;color:#f5d8e4}
+.my-profile {position:relative;gap:6px;padding-inline:14px;color:#ffe4ed}
+.my-profile::before {
+  content:"";position:absolute;inset:4px 0;border-radius:40px;
+  background:linear-gradient(110deg,#ffcede1c,#c1b0ff0d);border:1px solid #ffd4e54a;
+}
+.my-profile:hover::before,.my-profile:focus-visible::before {background-color:#fbabc924;border-color:#ffcce0a8}
+.my-profile .icon {font-size:16px}
 [lang=zh-CN] #welcome {font-size:clamp(39px,min(5.1vw,9vh),94px);white-space:nowrap}
 [lang=ja] #welcome {font-size:clamp(26px,3.1vw,64px)}
 @media(max-width:970px){.nav{gap:13px}}
@@ -1275,9 +1282,12 @@ html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:re
   [lang=zh-CN] #welcome {font-size:min(10.45vw,6.5vh)}
   [lang=ja] #welcome {font-size:min(6.05vw,4.7vh)}
 }
-@media(max-width:500px){.nav{gap:12px;font-size:12px}.language::before,.patreon .icon{display:none}.language{gap:4px}.brand{font-size:17px;gap:5px}.brand .mark{width:23px}}
-@media(max-width:390px){.nav{gap:9px}.brand .mark{display:none}.language{padding-right:12px}.brand{font-size:16px}}
-@media(max-width:350px){.nav{gap:7px;font-size:11px}.brand{font-size:14px}}
+@media(max-width:560px){.my-profile{padding-inline:10px;gap:4px}.my-profile::before{inset-block:6px}}
+@media(max-width:530px){.nav{gap:12px;font-size:12px}.language::before,.patreon .icon{display:none}.language{gap:4px}.brand{font-size:17px;gap:5px}.brand .mark{width:23px}}
+@media(max-width:440px){.my-profile .icon{display:none}.nav{gap:9px}}
+@media(max-width:408px){.brand .mark{display:none}.language{padding-right:12px}.brand{font-size:16px}}
+@media(max-width:360px){.my-profile{padding-inline:7px}.nav{gap:7px}.language .chevron{display:none}.language{padding-right:0}}
+@media(max-width:350px){.nav{font-size:11px}.brand{font-size:14px}}
 </style>
 </head>
 <body>
@@ -1299,6 +1309,10 @@ html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:re
         </svg>SeaMoon
       </div>
       <div class="nav">
+        <a class="my-profile" rel="noreferrer" href="https://47.57.245.18/profile">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>
+          <span>我的主页</span>
+        </a>
         <a class="members" rel="noreferrer" href="https://47.57.245.18/">月光图鉴</a>
         <a class="patreon" href="https://www.patreon.com/cw/seamoonsama" rel="external noreferrer" translate="no">Patreon
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg>
@@ -2357,6 +2371,9 @@ function initCloset() {
     const members = find('.members');
     members.textContent = {'zh-CN':'月光图鉴',en:'Album',ko:'도감',ja:'図鑑'}[menu.value];
     members.href = memberURL(false,false);
+    const profile = find('.my-profile');
+    profile.querySelector('span').textContent = {'zh-CN':'我的主页',en:'My profile',ko:'내 프로필',ja:'マイページ'}[menu.value];
+    profile.href = new URL('/profile?lang='+menu.value, members.href).href;
     const eventLink=find('#lucky-entry');
     eventLink.href=new URL('/wheel?lang='+menu.value,members.href).href;
     const eventCopy={en:['Limited event','Lucky Wheel'],ko:['기간 한정','행운의 룰렛'],ja:['期間限定','ラッキールーレット']}[menu.value]||['限时活动','幸运转盘'];
