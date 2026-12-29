@@ -1337,6 +1337,18 @@ html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:re
 @keyframes jf-swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @keyframes jf-up{0%{opacity:0;transform:translate(-6px,24px)}37%{opacity:1}70%{opacity:.81}100%{opacity:0;transform:translate(6px,-24px)}}
 
+.intro .activity-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px 11px;margin-top:clamp(12px,2.2vh,25px)}
+.intro .activity-row .lucky-entry{margin:0}
+.intro #recent-entry{display:inline-flex;align-items:center;gap:7px;color:#f6e4fe;min-height:42px;padding:0 14px;border-radius:32px;
+ background:linear-gradient(110deg,#dfcaff21,#d6bcff08);border:1px solid #f4d2ff50;font-size:14px;letter-spacing:.025em}
+#recent-entry svg{width:19px;height:19px}
+@media(max-width:560px),(max-height:670px){
+ .intro .activity-row{margin-top:10px;gap:5px 8px}
+ .intro #recent-entry,.intro .activity-row .lucky-entry{font-size:13px;min-height:39px;gap:7px;padding-inline:11px}
+ .activity-row .lucky-entry b{padding-right:7px}
+}
+@media(max-width:420px){html:not([lang=zh-CN]) .activity-row .lucky-entry b{display:none}}
+@media(max-width:360px){.activity-row .lucky-entry b{display:none}}
 </style>
 </head>
 <body>
@@ -1412,10 +1424,16 @@ html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:re
         <button id="enter" class="enter" data-open-catalog type="button"><span data-copy="enter">进入目录</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         <button id="more" class="more" type="button" aria-controls="studio"><span data-copy="more">了解定制</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
       </div>
+      <div class="activity-row">
+      <button type="button" id="recent-entry" data-open-catalog>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"><path d="M10 3c.9 6.4 2.6 8.1 9 9-6.4.9-8.1 2.6-9 9-.9-6.4-2.6-8.1-9-9 6.4-.9 8.1-2.6 9-9Z"/><path d="M19 1v7m-3.5-3.5h7M19 16v6m-3-3h6"/></svg>
+        <span data-copy="recent">近期上新</span>
+      </button>
       <a class="lucky-entry" id="lucky-entry">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2a10 10 0 1 0 9 13A8.3 8.3 0 0 1 13 2ZM18 2q0 5-4 5 4 0 4 5 0-5 5-5-5 0-5-5Z"/></svg>
         <b>限时活动</b><span>幸运转盘</span><i aria-hidden="true">↗</i>
       </a>
+      </div>
       <ul class="wheel-prices" lang="zh-CN" role="list" aria-label="抽奖价格"><li><strong>99</strong> 金币 <span>1 次</span></li><li><strong>168</strong> 金币 <span>2 次</span></li><li><strong>218</strong> 金币 <span>3 次</span></li></ul>
 <ul class="wheel-prices" lang="en" role="list" aria-label="Spin prices"><li><strong>99</strong> coins <span>1 spin</span></li><li><strong>168</strong> coins <span>2 spins</span></li><li><strong>218</strong> coins <span>3 spins</span></li></ul>
 <ul class="wheel-prices" lang="ko" role="list" aria-label="추첨 가격"><li><strong>99</strong> 코인 <span>1회</span></li><li><strong>168</strong> 코인 <span>2회</span></li><li><strong>218</strong> 코인 <span>3회</span></li></ul>
@@ -2416,6 +2434,7 @@ function initCloset() {
 
   function render() {
     const copy = words[menu.value];
+    copy.recent={'zh-CN':'近期上新',en:'New releases',ko:'신작',ja:'新着作品'}[menu.value];
     root.lang = menu.value;
     const members = find('.members');
     members.textContent = {'zh-CN':'月光图鉴',en:'Album',ko:'도감',ja:'図鑑'}[menu.value];
@@ -2621,6 +2640,7 @@ function initCloset() {
     const language = menu.value;
     const address = new URL(location.href);
     if (custom) address.hash = '';
+    if (button.id==='recent-entry') address.hash='recent';
     cancelAnimationFrame(frame);
     invitation.stop();
     albumObserver?.disconnect();
@@ -2651,6 +2671,7 @@ function initCloset() {
       picker.dispatchEvent(new Event('change'));
     }
     guardGuestLinks();
+    mountDiscovery();
     if (custom) find('.custom-entry')?.click();
     guestMessage(1);
   }
@@ -2766,11 +2787,12 @@ function initCloset() {
     render();
     const album=button.matches('.members');
     const shoes=button.id==='choose';
-    const url=memberURL(!album, shoes);
+    const recent=button.id==='recent-entry';
+    const url=recent?memberURL(true,false).split('#')[0]+'#recent':memberURL(!album, shoes);
     if (!guestRequested && await canSignIn(url)) {
       // On some phones the web filter blocks only top-level navigation.
       // If the buyer presses Back, let them report that case on the same page.
-      if(!album)try{history.replaceState({...history.state,accountAttempt:{time:Date.now(),shoes}},'');}catch{}
+      if(!album)try{history.replaceState({...history.state,accountAttempt:{time:Date.now(),shoes,recent}},'');}catch{}
       location.assign(url);
       return;
     }
@@ -2798,7 +2820,7 @@ function initCloset() {
       history.replaceState(state,'');
     } catch {}
     if (Date.now()-last.time>600000 || (!event.persisted && performance.getEntriesByType('navigation')[0]?.type!=='back_forward'))return;
-    const target=find(last.shoes?'#choose':'#enter');
+    const target=find(last.recent?'#recent-entry':last.shoes?'#choose':'#enter');
     find('.access-help')?.remove();
     const help=document.createElement('button');
     help.type='button';
@@ -2809,6 +2831,246 @@ function initCloset() {
     target.parentElement.after(help);
     help.addEventListener('click',()=>enter(target,true));
   });
+
+// Mounted after the catalog script has created the existing media reader.
+// No account or preference is read from the public landing origin.
+function mountDiscovery(uid=0){
+  const root=document.getElementById('catalog'),numbers=[];
+  const node=(tag,cls='',text='')=>{
+    const element=document.createElement(tag);
+    if(cls)element.className=cls;
+    if(text)element.textContent=text;
+    return element;
+  };
+  document.head.append(node('style','','' + ".collection:not([data-index]) #discover {display:none}\n#discover {min-width:0;max-width:100%;margin:0 0 20px;scroll-margin-top:calc(var(--bar-height,72px) + 12px);color:var(--ink)}\n#discover [hidden]{display:none!important}\n#discover .d-head,#discover .d-tabs,#discover .d-step,#discover .d-actions,#discover .d-text{display:flex;align-items:center}\n#discover .d-head{gap:12px;border-bottom:1px solid var(--line);justify-content:space-between}\n#discover .d-tabs{gap:clamp(15px,3vw,32px)}\n#discover button{font:inherit;cursor:pointer;color:inherit;border:0;background:transparent;letter-spacing:.02em;min-height:44px;padding:0}\n#discover .d-tabs button{position:relative;font:540 clamp(16px,1.65vw,22px)/1.35 var(--sans);color:var(--muted);padding:9px 0 12px}\n#discover .d-tabs [aria-pressed=true]{color:var(--ink);font-weight:650}\n#discover .d-tabs [aria-pressed=true]::after{content:\"\";position:absolute;bottom:-1px;height:2px;left:0;right:0;border-radius:3px;background:var(--accent)}\n#discover .d-tabs .d-new{display:inline-grid;padding:2px 5px;border-radius:7px;margin-left:6px;vertical-align:3px;background:var(--pearl);color:var(--on-pearl);font:700 10px/1.22 var(--sans)}\n#discover .d-step{margin-left:auto;gap:3px}\n#discover .d-step button{font:300 24px/1 var(--sans);width:36px;color:var(--accent)}\n#discover .d-step button:disabled{opacity:.32;cursor:default}\n#discover .d-actions{gap:5px;margin-top:4px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none}\n#discover .d-actions::-webkit-scrollbar{display:none}\n#discover .d-actions button{flex:none;font-size:12px;color:var(--accent);min-height:35px;padding:4px 11px;background:rgb(var(--tint)/.08);border-radius:40px}\n#discover .d-actions [aria-pressed=true]{background:var(--pearl);color:var(--on-pearl)}\n#discover .d-text{justify-content:space-between;gap:7px;min-height:39px;padding:3px 0 6px}\n#discover .d-note{margin:0;color:var(--muted);font:400 13px/1.55 var(--sans);letter-spacing:0}\n#discover .d-text button{max-width:40%;flex-shrink:0;min-height:35px;color:var(--accent);font:550 12px/1.5 var(--sans)}\n#discover .d-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 75px)/6);gap:15px;overflow:auto hidden;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;padding:1px 0 8px;scrollbar-width:none}\n#discover .d-track::-webkit-scrollbar{display:none}\n#discover .d-item{display:block;min-width:0;scroll-snap-align:start;position:relative;color:inherit;text-decoration:none;line-height:1.4}\n#discover .d-cover{display:block;position:relative;aspect-ratio:4/4.5;border-radius:13px;overflow:hidden;background:linear-gradient(140deg,rgb(var(--glow)/.22),var(--panel));isolation:isolate}\n#discover .d-cover::after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,transparent 53%,#0a07126b 80%,#0a0712c4);border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff20}\n#discover .d-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .4s ease}\n#discover .d-cover span{position:absolute;color:white;z-index:1;letter-spacing:.07em;bottom:9px;left:10px;font:600 12px/1.2 var(--sans);text-shadow:0 1px 4px #140e18}\n#discover .d-cover b,.card-head .arrival-tag{background:#ffe1a7;color:#543410;border-radius:5px;font:800 10px/1.3 var(--sans);padding:3px 6px;letter-spacing:.08em}\n#discover .d-cover b{position:absolute;z-index:1;left:8px;top:8px}\n#discover .d-item strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font:520 14px/1.5 var(--sans);margin-top:7px;letter-spacing:.01em}\n#discover .d-heart{display:block;font:500 12px/1.4 var(--sans);margin-top:3px;color:var(--accent)}\n#discover .d-item:focus-visible{outline-offset:-3px}\n.card .arrival-tag{margin-inline-start:6px}\n.card:has(.arrival-tag) .card-head{flex-wrap:wrap}\n@media(max-width:920px){#discover .d-track{gap:12px;grid-auto-columns:calc((100% - 36px)/4)}}\n@media(max-width:575px){\n #discover{margin-bottom:13px}\n #discover .d-step{display:none}\n #discover .d-track{gap:11px;grid-auto-columns:min(39%,156px)}\n #discover .d-item strong{font-size:13px}\n #discover .d-text{min-height:40px}\n #discover .d-note{font-size:12px}\n}\n@media(hover:hover) and (prefers-reduced-motion:no-preference){#discover .d-item:hover img{transform:scale(1.05)}}\n"));
+  const t=(...labels)=>labels[Math.max(0,['zh-CN','en','ko','ja'].indexOf(document.documentElement.lang))];
+  const shelf=node('section'),head=node('div','d-head'),tabs=node('div','d-tabs'),step=node('div','d-step');
+  const fresh=node('button'),picks=node('button'),newCount=node('span','d-new');
+  const caption=node('div','d-text'),note=node('p','d-note'),act=node('button'),choices=node('div','d-actions'),rail=node('div','d-track');
+  const back=node('button','','‹'),forward=node('button','','›');
+  shelf.id='discover';shelf.tabIndex=-1;
+  tabs.append(picks,fresh);step.append(back,forward);head.append(tabs,step);
+  caption.append(note,act);shelf.append(head,choices,caption,rail);root.prepend(shelf);
+  rail.id='discovery-posters';
+  for(const button of [picks,fresh,back,forward])button.setAttribute('aria-controls',rail.id);
+  note.setAttribute('aria-live','polite');
+  const items=[...root.querySelectorAll('article.card')].map(card=>({
+    card,work:card.dataset.workKey,pairs:new Set([...card.querySelectorAll('.shoe-link')].map(b=>b.dataset.pair)),
+    rank:Number(card.dataset.release)||Infinity
+  })).sort((a,b)=>a.rank-b.rank);
+  const byKey=new Map(items.map(item=>[item.work,item]));
+  // Updates to old descriptions and prices also have a release rank. Only
+  // surface confirmed additions while the account service is unavailable.
+  const baseline={F:67,O:43,S:69,M:28,B:4};
+  const additions=items.filter(({rank,work})=>Number.isFinite(rank)&&Number(work.slice(1))>(baseline[work[0]]??0));
+  const publicRecent=[...additions,...['F067','O043','F066','O042'].map(k=>byKey.get(k)).filter(Boolean)].slice(0,12);
+  const hashMode=()=>location.hash==='#recent'?'recent':location.hash==='#picks'?'picks':'';
+  let data,mode=hashMode(),selected='',onlyHeart=false,explicit=!!mode,anchorPending=!!mode;
+  let unread=new Set(),favorites=[],since=new Set(),attempt=0,markerTimer;
+  const pending=new Set(),muted=new Set();
+  const bus=uid&&typeof BroadcastChannel==='function'?new BroadcastChannel('seamoon-account'):null;
+  // Entering the site or scrolling the rail is not a read. Only opening a work,
+  // viewing the actual catalog card, or explicitly clearing the badges counts.
+  function paintBadges(){
+    for(const {card,work} of items){
+      const tag=card.querySelector('.arrival-tag');
+      if(!unread.has(work)){tag?.remove();continue}
+      if(!tag)card.querySelector('.catalog-id')?.after(node('span','arrival-tag','NEW'));
+    }
+    for(const tile of rail.children){
+      const badge=tile.querySelector('b');
+      if(badge)badge.hidden=!unread.has(tile.dataset.work);
+    }
+    newCount.textContent=String(unread.size);newCount.hidden=!unread.size;
+  }
+  const queueRead=works=>{
+    if(!uid||!data)return;
+    for(const w of works)if(unread.has(w))pending.add(w);
+    if(!pending.size)return;
+    clearTimeout(markerTimer);
+    markerTimer=setTimeout(flush,220);
+  };
+  async function flush(){
+    clearTimeout(markerTimer);
+    if(!pending.size)return;
+    const works=[...pending];pending.clear();
+    const rev=attempt;
+    try{
+      const reply=await fetch('/buy/seen',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({uid,works}),cache:'no-store',redirect:'error',keepalive:true});
+      const result=await reply.json();
+      if(!reply.ok||result.id!==uid||!Array.isArray(result.seen))throw Error();
+      for(const key of result.seen)muted.add(key);
+      bus?.postMessage('catalog-read');
+      if(rev!==attempt||!data)return;
+      for(const key of result.seen)unread.delete(key);
+      paintBadges();updateNote();
+    }catch{
+      if(rev===attempt&&mode==='recent'&&data)note.textContent=t('已读状态未同步，请稍后重试','Could not sync. Retry later.','동기화하지 못했어요. 잠시 후 다시 시도하세요.','既読を同期できません。後ほど再試行してください。');
+    }
+  }
+  const timers=new Map();
+  const view=uid&&typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+    for(const e of entries){
+      const work=e.target.dataset.workKey;
+      clearTimeout(timers.get(work));timers.delete(work);
+      if(e.isIntersecting&&e.intersectionRatio>=.48&&unread.has(work))timers.set(work,setTimeout(()=>{
+        if(!document.hidden&&!e.target.hidden&&!document.body.classList.contains('viewing'))queueRead([work]);
+        timers.delete(work);
+      },1150));
+    }
+  },{threshold:[0,.48]}):null;
+  root.addEventListener('click',e=>{
+    const card=e.target.closest('article.card');
+    if(card&&e.target.closest('a,button'))queueRead([card.dataset.workKey]);
+  },true);
+  const imageWatch=typeof IntersectionObserver==='function'?new IntersectionObserver(list=>{
+    for(const row of list)if(row.isIntersecting){imageWatch.unobserve(row.target);loadImage(row.target)}
+  },{rootMargin:'100px 85px'}):null;
+  async function loadImage(img){
+    try{const url=await mediaUrl(img.dataset.src);if(img.isConnected)img.src=url}
+    catch{img.removeAttribute('src')}
+  }
+  window.addEventListener('online',()=>rail.querySelectorAll('img:not([src])').forEach(img=>imageWatch?imageWatch.observe(img):loadImage(img)));
+  function recent(){
+    return data?data.recent.map(k=>byKey.get(k)).filter(Boolean):publicRecent;
+  }
+  const matched=item=>favorites.filter(pair=>item.pairs.has(pair));
+  const number=pair=>'#'+(numbers.indexOf(pair)+1);
+  const eligible=item=>!item.card.hasAttribute('data-owned');
+  const rows=pair=>items.filter(item=>item.pairs.has(pair));
+  const groups=()=>favorites.filter(pair=>rows(pair).some(eligible));
+  function updateNote(){
+    act.hidden=true;
+    if(mode==='picks'&&data){
+      if(selected){
+        const all=rows(selected),total=all.length,n=all.filter(eligible).length,no=number(selected);
+        note.textContent=t('你收藏的 '+no+' 鞋款出演了 '+total+' 部作品，'+n+' 部未购',
+          no+' · '+total+' videos, '+n+' not purchased',no+' · 출연작 '+total+'편 중 미구매 '+n+'편',
+          no+' · 登場作品 '+total+' 本のうち未購入 '+n+' 本');
+      }else{
+        note.textContent=favorites.length?t('收藏鞋款暂时没有未购同款，看看近期上新吧。','No new matches for your favorites. Try new releases.','찜한 신발의 미구매 작품이 없어요. 신작을 둘러보세요.','お気に入りの靴の未購入作品はありません。新着をどうぞ。'):
+          t('在选鞋器点爱心，这里就会出现同款未购作品。','Heart a pair for matching videos you don’t own.','신발에 하트를 누르면 미구매 출연작을 보여 드려요.','靴にハートを付けると未購入の登場作品が並びます。');
+        act.hidden=false;act.textContent=t('去选鞋 ›','Pick shoes ›','신발 고르기 ›','靴を選ぶ ›');
+        act.onclick=()=>document.querySelector('.custom-entry').click();
+      }
+    }else{
+      const n=[...unread].filter(k=>since.has(k)).length;
+      const h=recent().filter(i=>matched(i).length&&unread.has(i.work)).length;
+      note.textContent=(n?t('上次来后还有 '+n+' 部新作未看',n+' unseen since your visit','지난 방문 이후 미확인 신작 '+n+'편','前回以降の未読 '+n+' 本'):
+        t('最近发布的作品','Recently released','최근 공개된 작품','最近の公開作品'))+
+        (h?t(' · 收藏鞋款上新 '+h+' 部',' · '+h+' with your shoes',' · 찜한 신발 '+h+'편',' · お気に入りの靴 '+h+' 本'):'');
+      act.hidden=!unread.size;
+      act.textContent=t('全部标为已读','Mark all read','모두 읽음','すべて既読');
+      act.onclick=()=>{queueRead(unread);flush()};
+    }
+  }
+  function arrows(){
+    back.disabled=rail.scrollLeft<2;
+    forward.disabled=rail.scrollWidth-rail.clientWidth-rail.scrollLeft<3;
+    step.hidden=rail.scrollWidth<=rail.clientWidth+2;
+  }
+  rail.addEventListener('scroll',arrows,{passive:true});
+  if(typeof ResizeObserver==='function')new ResizeObserver(arrows).observe(rail);
+  for(const [btn,direction] of [[back,-1],[forward,1]])btn.onclick=()=>rail.scrollBy({left:direction*rail.clientWidth*.88,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  function option(text,active,select){
+    const b=node('button','',text);b.setAttribute('aria-pressed',active);
+    b.onclick=()=>{select();paint();choices.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
+    choices.append(b);
+  }
+  function paint(retain=false){
+    const prior=retain?rail.scrollLeft:0;
+    const matches=groups();
+    if(data&&!matches.includes(selected))selected=matches[0]||'';
+    if(!explicit)mode=selected?'picks':'recent';
+    if(!data)mode='recent';
+    picks.textContent=t('猜你喜欢','For you','맞춤 추천','おすすめ');
+    picks.hidden=!data;
+    fresh.textContent=t('近期上新','New releases','신작','新着作品');
+    fresh.append(newCount);
+    picks.setAttribute('aria-pressed',mode==='picks');
+    fresh.setAttribute('aria-pressed',mode==='recent');
+    shelf.setAttribute('aria-label',t('海月姐姐猜你喜欢与近期上新','SeaMoon’s picks and new releases','SeaMoon 추천과 신작','SeaMoon のおすすめと新着'));
+    back.setAttribute('aria-label',t('上一组','Previous','이전','前へ'));
+    forward.setAttribute('aria-label',t('下一组','Next','다음','次へ'));
+    const priorChoice=choices.scrollLeft;
+    choices.replaceChildren();
+    let list;
+    if(mode==='picks'){
+      if(matches.length>1)for(const pair of matches)option(number(pair),pair===selected,()=>selected=pair);
+      list=selected?rows(selected).filter(eligible):[];
+    }else{
+      const hide=document.querySelector('#hide-owned')?.getAttribute('aria-checked')==='true';
+      list=recent().filter(item=>!hide||item.card.dataset.owned!=='full');
+      const related=list.filter(item=>matched(item).length);
+      if(related.length){
+        option(t('全部','All','전체','すべて'),!onlyHeart,()=>onlyHeart=false);
+        option(t('收藏鞋款','Favorite shoes','찜한 신발','お気に入りの靴')+' · '+related.length,onlyHeart,()=>onlyHeart=true);
+      }else if(data)onlyHeart=false;
+      if(onlyHeart)list=related;
+    }
+    choices.hidden=!choices.childElementCount;
+    choices.scrollLeft=priorChoice;
+    updateNote();imageWatch?.disconnect();rail.replaceChildren();
+    rail.hidden=!list.length;
+    if(!list.length&&mode==='recent')note.textContent=t('近期作品都已购，可关闭「隐藏已购」查看。','Turn off Hide purchased to see these titles.','구매작 숨기기를 꺼 주세요.','購入済みを表示すると見られます。');
+    for(const item of list){
+      const {card,work}=item;
+      const link=node('a','d-item'),cover=node('span','d-cover');
+      link.href='#'+card.id;link.dataset.work=work;
+      const img=node('img');img.alt='';img.decoding='async';
+      img.dataset.src=card.querySelector('.poster').dataset.cover;
+      cover.append(img,node('span','',card.id),node('b','','NEW'));
+      link.append(cover,node('strong','',card.querySelector('h3 a').textContent));
+      const pair=matched(item)[0];
+      if(mode==='recent'&&pair)link.append(node('small','d-heart','♥ '+number(pair)));
+      if(card.dataset.owned)link.append(node('small','d-heart',card.querySelector('.owned-badge')?.textContent||''));
+      link.addEventListener('click',e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+        queueRead([work]);
+        if(!hashMode())history.replaceState(history.state,'','#'+mode);
+      });
+      rail.append(link);
+      if(imageWatch)imageWatch.observe(img);else loadImage(img);
+    }
+    paintBadges();rail.scrollLeft=prior;arrows();
+    if(anchorPending){
+      anchorPending=false;
+      requestAnimationFrame(()=>{if(hashMode())shelf.scrollIntoView({block:'start'})});
+    }
+  }
+  function switchTo(next){
+    mode=next;explicit=true;choices.scrollLeft=0;
+    history.replaceState(history.state,'','#'+mode);paint();
+  }
+  fresh.onclick=()=>switchTo('recent');picks.onclick=()=>switchTo('picks');
+  window.addEventListener('hashchange',()=>{
+    if(hashMode()){mode=hashMode();explicit=true;anchorPending=true;paint(true);}
+  });
+  new MutationObserver(()=>paint(true)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  const hide=document.getElementById('hide-owned');
+  if(hide)new MutationObserver(records=>{if(records.some(r=>r.oldValue!==hide.getAttribute('aria-checked')))paint(true)})
+    .observe(hide,{attributes:true,attributeFilter:['aria-checked'],attributeOldValue:true});
+  const api={
+    apply(value){
+      if(!value)return;
+      data=value;
+      favorites=value.favorites.filter(pair=>numbers.includes(pair));
+      unread=new Set(value.unread.filter(w=>!muted.has(w)&&byKey.has(w)));since=new Set(value.since);
+      if(explicit&&hashMode())mode=hashMode();
+      view?.disconnect();
+      if(view)for(const w of unread)view.observe(byKey.get(w).card);
+      paint(true);
+    },
+    reset(){
+      flush();attempt++;view?.disconnect();
+      for(const timer of timers.values())clearTimeout(timer);
+      timers.clear();data=null;favorites=[];unread.clear();since.clear();paint(true);
+    }
+  };
+  paint();
+  return api;
+}
 
 ;(()=>{
 /* SeaMoon • all ornaments use the same portrait opening, diameter 228. */
