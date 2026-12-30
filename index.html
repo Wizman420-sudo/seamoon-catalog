@@ -1339,35 +1339,29 @@ html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:re
 
 .intro .activity-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px 11px;margin-top:clamp(12px,2.2vh,25px)}
 .intro .activity-row .lucky-entry{margin:0}
-.intro :is(#recent-entry,#year-entry){display:inline-flex;align-items:center;gap:7px;color:#f6e4fe;min-height:42px;padding:0 14px;border-radius:32px;
+.intro #recent-entry{display:inline-flex;align-items:center;gap:7px;color:#f6e4fe;min-height:42px;padding:0 14px;border-radius:32px;
  background:linear-gradient(110deg,#dfcaff21,#d6bcff08);border:1px solid #f4d2ff50;font-size:14px;letter-spacing:.025em}
 #recent-entry svg{width:19px;height:19px}
-.intro #year-entry{color:#ffeaf3;border-color:#ffb8d680;background:linear-gradient(113deg,#ed86ae40,#ad709d22);transition:background-color .3s,border-color .3s}
-#year-entry svg{width:21px;height:21px;filter:drop-shadow(0 0 5px #ffafda55)}
-.intro #year-entry:is(:hover,:focus-visible){background-color:#e974ae30;border-color:#ffcee8}
 .intro .activity-row>*{white-space:nowrap}
 @media(max-width:1080px){.activity-row .lucky-entry b{display:none}}
 @media(max-width:560px),(max-height:670px){
  .intro .activity-row{margin-top:10px;gap:5px 8px}
- .intro :is(#recent-entry,#year-entry),.intro .activity-row .lucky-entry{font-size:13px;min-height:40px;gap:6px;padding-inline:10px}
+ .intro #recent-entry,.intro .activity-row .lucky-entry{font-size:13px;min-height:40px;gap:6px;padding-inline:10px}
  .activity-row .lucky-entry b{padding-right:7px}
 }
 @media(max-width:560px){
  .intro .activity-row{justify-content:center;gap:1.6vw}
  .activity-row .lucky-entry i{display:none}
- .intro .activity-row>:is(#recent-entry,#year-entry,#lucky-entry){gap:clamp(3px,1.3vw,7px);padding-inline:clamp(6px,calc(8vw - 20px),14px)}
- html:not([lang=zh-CN]) .intro .activity-row>:is(#recent-entry,#year-entry,#lucky-entry){font-size:clamp(12px,3.25vw,14px);letter-spacing:0;padding-inline:2.2vw}
+ .intro .activity-row>:is(#recent-entry,#lucky-entry){gap:clamp(3px,1.3vw,7px);padding-inline:clamp(6px,calc(8vw - 20px),14px)}
+ html:not([lang=zh-CN]) .intro .activity-row>:is(#recent-entry,#lucky-entry){font-size:clamp(12px,3.25vw,14px);letter-spacing:0;padding-inline:2.2vw}
 }
 @media(max-width:500px){
  :is([lang=en],[lang=ja]) .activity-row :is(#recent-entry,#lucky-entry) svg{display:none}
 }
 @media(max-width:365px){
- .intro .activity-row>:is(#recent-entry,#year-entry,#lucky-entry){font-size:12px;letter-spacing:0}
+ .intro .activity-row>:is(#recent-entry,#lucky-entry){font-size:12px;letter-spacing:0}
  .intro .activity-row svg{max-width:17px}
- html:not([lang=zh-CN]) .intro .activity-row>:is(#recent-entry,#year-entry,#lucky-entry){padding-inline:1.6vw}
-}
-@media(max-width:350px){
- :is([lang=en],[lang=ja]) .intro #year-entry svg{display:none}
+ html:not([lang=zh-CN]) .intro .activity-row>:is(#recent-entry,#lucky-entry){padding-inline:1.6vw}
 }
 </style>
 </head>
@@ -1449,13 +1443,6 @@ html[lang="ja"] .wheel-prices[lang="ja"] {display:grid; grid-template-columns:re
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"><path d="M10 3c.9 6.4 2.6 8.1 9 9-6.4.9-8.1 2.6-9 9-.9-6.4-2.6-8.1-9-9 6.4-.9 8.1-2.6 9-9Z"/><path d="M19 1v7m-3.5-3.5h7M19 16v6m-3-3h6"/></svg>
         <span data-copy="recent">近期上新</span>
       </button>
-      <a id="year-entry" rel="noreferrer" href="https://47.57.245.18/profile?lang=zh-CN&amp;from=home#year">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#ffd2e5" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M13 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2v-7M2.5 8l8 6a2 2 0 0 0 2 0l5-3.8"/>
-          <path fill="#ffe0af" stroke="none" d="M19 .5Q19.5 5 24 5.5Q19.5 6 19 10.5Q18.5 6 14 5.5Q18.5 5 19 .5"/>
-        </svg>
-        <span data-copy="yearbook">年度回忆</span>
-      </a>
       <a class="lucky-entry" id="lucky-entry">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2a10 10 0 1 0 9 13A8.3 8.3 0 0 1 13 2ZM18 2q0 5-4 5 4 0 4 5 0-5 5-5-5 0-5-5Z"/></svg>
         <b>限时活动</b><span>幸运转盘</span><i aria-hidden="true">↗</i>
@@ -2462,7 +2449,6 @@ function initCloset() {
   function render() {
     const copy = words[menu.value];
     copy.recent={'zh-CN':'近期上新',en:'New releases',ko:'신작',ja:'新着作品'}[menu.value];
-    copy.yearbook={'zh-CN':'年度回忆',en:'Year in review',ko:'한 해의 추억',ja:'一年の思い出'}[menu.value];
     root.lang = menu.value;
     const members = find('.members');
     members.textContent = {'zh-CN':'月光图鉴',en:'Album',ko:'도감',ja:'図鑑'}[menu.value];
@@ -2470,8 +2456,6 @@ function initCloset() {
     const profile = find('.my-profile');
     profile.querySelector('span').textContent = {'zh-CN':'我的主页',en:'My profile',ko:'내 프로필',ja:'マイページ'}[menu.value];
     profile.href = new URL('/profile?lang='+menu.value, members.href).href;
-    // The login page strips from=home on return, forcing a full load even with the same #year fragment.
-    find('#year-entry').href=profile.href+'&from=home#year';
     const eventLink=find('#lucky-entry');
     eventLink.href=new URL('/wheel?lang='+menu.value,members.href).href;
     const eventCopy={en:['Limited event','Lucky Wheel'],ko:['기간 한정','행운의 룰렛'],ja:['期間限定','ラッキールーレット']}[menu.value]||['限时活动','幸运转盘'];
@@ -3478,7 +3462,7 @@ for(const type of ['pointerdown','keydown','wheel','touchstart']){
 }
 // The visitor may sign in during the next visit to any member page.
 document.addEventListener('click',e=>{
-  if(e.target.closest('.my-profile,.members,#lucky-entry,#year-entry,[data-open-catalog]')&&storage.getItem(slot)==='guest'){
+  if(e.target.closest('.my-profile,.members,#lucky-entry,[data-open-catalog]')&&storage.getItem(slot)==='guest'){
     storage.removeItem(slot);
   }
 },true);
