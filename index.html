@@ -2850,6 +2850,14 @@ function initCloset() {
 // No account or preference is read from the public landing origin.
 function mountDiscovery(uid=0){
   const root=document.getElementById('catalog'),numbers=[];
+  // Match the wheel picker on both the guest and member pages. Move the
+  // existing sections intact so ranking, event handlers and IDs stay put.
+  const order=['soles','in-person','food','objects','bugs'];
+  const menu=root.querySelector('#catalog-categories');
+  menu?.querySelector('[data-filter="all"]')?.after(...order
+    .map(id=>menu.querySelector('[data-filter="'+id+'"]')).filter(Boolean));
+  root.querySelector('#results')?.after(...order
+    .map(id=>root.querySelector('.category-group#'+id)).filter(Boolean));
   const node=(tag,cls='',text='')=>{
     const element=document.createElement(tag);
     if(cls)element.className=cls;
