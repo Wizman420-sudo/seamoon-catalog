@@ -2866,6 +2866,38 @@ function mountDiscovery(uid=0){
   };
   document.head.append(node('style','','' + ".collection:not([data-index]) #discover {display:none}\n#discover {min-width:0;max-width:100%;margin:0 0 20px;scroll-margin-top:calc(var(--bar-height,72px) + 12px);color:var(--ink)}\n#discover [hidden]{display:none!important}\n#discover .d-head,#discover .d-tabs,#discover .d-step,#discover .d-actions,#discover .d-text{display:flex;align-items:center}\n#discover .d-head{gap:12px;border-bottom:1px solid var(--line);justify-content:space-between}\n#discover .d-tabs{gap:clamp(15px,3vw,32px)}\n#discover button{font:inherit;cursor:pointer;color:inherit;border:0;background:transparent;letter-spacing:.02em;min-height:44px;padding:0}\n#discover .d-tabs button{position:relative;font:540 clamp(16px,1.65vw,22px)/1.35 var(--sans);color:var(--muted);padding:9px 0 12px}\n#discover .d-tabs [aria-pressed=true]{color:var(--ink);font-weight:650}\n#discover .d-tabs [aria-pressed=true]::after{content:\"\";position:absolute;bottom:-1px;height:2px;left:0;right:0;border-radius:3px;background:var(--accent)}\n#discover .d-tabs .d-new{display:inline-grid;padding:2px 5px;border-radius:7px;margin-left:6px;vertical-align:3px;background:var(--pearl);color:var(--on-pearl);font:700 10px/1.22 var(--sans)}\n#discover .d-step{margin-left:auto;gap:3px}\n#discover .d-step button{font:300 24px/1 var(--sans);width:36px;color:var(--accent)}\n#discover .d-step button:disabled{opacity:.32;cursor:default}\n#discover .d-actions{gap:5px;margin-top:4px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none}\n#discover .d-actions::-webkit-scrollbar{display:none}\n#discover .d-actions button{flex:none;font-size:12px;color:var(--accent);min-height:35px;padding:4px 11px;background:rgb(var(--tint)/.08);border-radius:40px}\n#discover .d-actions [aria-pressed=true]{background:var(--pearl);color:var(--on-pearl)}\n#discover .d-text{justify-content:space-between;gap:7px;min-height:39px;padding:3px 0 6px}\n#discover .d-note{margin:0;color:var(--muted);font:400 13px/1.55 var(--sans);letter-spacing:0}\n#discover .d-text button{max-width:40%;flex-shrink:0;min-height:35px;color:var(--accent);font:550 12px/1.5 var(--sans)}\n#discover .d-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 75px)/6);gap:15px;overflow:auto hidden;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;padding:1px 0 8px;scrollbar-width:none}\n#discover .d-track::-webkit-scrollbar{display:none}\n#discover .d-item{display:block;min-width:0;scroll-snap-align:start;position:relative;color:inherit;text-decoration:none;line-height:1.4}\n#discover .d-cover{display:block;position:relative;aspect-ratio:4/4.5;border-radius:13px;overflow:hidden;background:linear-gradient(140deg,rgb(var(--glow)/.22),var(--panel));isolation:isolate}\n#discover .d-cover::after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,transparent 53%,#0a07126b 80%,#0a0712c4);border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff20}\n#discover .d-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .4s ease}\n#discover .d-cover span{position:absolute;color:white;z-index:1;letter-spacing:.07em;bottom:9px;left:10px;font:600 12px/1.2 var(--sans);text-shadow:0 1px 4px #140e18}\n#discover .d-cover b,.card-head .arrival-tag{background:#ffe1a7;color:#543410;border-radius:5px;font:800 10px/1.3 var(--sans);padding:3px 6px;letter-spacing:.08em}\n#discover .d-cover b{position:absolute;z-index:1;left:8px;top:8px}\n#discover .d-item strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font:520 14px/1.5 var(--sans);margin-top:7px;letter-spacing:.01em}\n#discover .d-heart{display:block;font:500 12px/1.4 var(--sans);margin-top:3px;color:var(--accent)}\n#discover .d-item:focus-visible{outline-offset:-3px}\n.card .arrival-tag{margin-inline-start:6px}\n.card:has(.arrival-tag) .card-head{flex-wrap:wrap}\n@media(max-width:920px){#discover .d-track{gap:12px;grid-auto-columns:calc((100% - 36px)/4)}}\n@media(max-width:575px){\n #discover{margin-bottom:13px}\n #discover .d-step{display:none}\n #discover .d-track{gap:11px;grid-auto-columns:min(39%,156px)}\n #discover .d-item strong{font-size:13px}\n #discover .d-text{min-height:40px}\n #discover .d-note{font-size:12px}\n}\n@media(hover:hover) and (prefers-reduced-motion:no-preference){#discover .d-item:hover img{transform:scale(1.05)}}\n"));
   const t=(...labels)=>labels[Math.max(0,['zh-CN','en','ko','ja'].indexOf(document.documentElement.lang))];
+  const priority={"S024":-6,"S053":-5,"S046":-4,"S002":-3,"S043":-2,"S033":-1,"S011":1,"S012":2,"S013":3,"S030":4,"S068":5,"S031":6,"S032":7,"S045":8,"M020":9};
+  const rank=card=>priority[card.dataset.workKey]||0;
+  // The category still lives on the card, so direct links, search, filters,
+  // cart selection and purchase badges continue to use its original identity.
+  const last=[];
+  for(const section of sections){
+    const keep=[];
+    for(const card of section.original){
+      const position=rank(card);
+      // The existing rank refresh honors pinned positions before cart counts.
+      if(position)card.dataset.latest=String(position);
+      (position>0?last:keep).push(card);
+    }
+    section.original=keep;
+    section.order=section.order.filter(card=>rank(card)<=0).sort((a,b)=>rank(a)-rank(b));
+  }
+  if(last.length){
+    const group=node('section','category-group'),grid=node('div','card-grid');
+    const heading=node('div','group-head'),label=node('h2');
+    messages.goldSeries=['黄金系列','Gold series','황금 시리즈','黄金シリーズ'];
+    group.dataset.label=label.dataset.msg='goldSeries';
+    group.setAttribute('aria-label',label.textContent=message('goldSeries'));
+    group.hidden=true;
+    heading.append(label,node('span','count'));
+    grid.append(...last.sort((a,b)=>rank(a)-rank(b)));
+    group.append(heading,grid);
+    root.querySelector('#catalog-return-template').before(group);
+    groups.push(group);
+    sections.push({group,...cardSection(grid,last)});
+  }
+  // The guest entry has its own render function. Refresh the catalogue itself.
+  window.render();
   const shelf=node('section'),head=node('div','d-head'),tabs=node('div','d-tabs'),step=node('div','d-step');
   const fresh=node('button'),picks=node('button'),newCount=node('span','d-new');
   const caption=node('div','d-text'),note=node('p','d-note'),act=node('button'),choices=node('div','d-actions'),rail=node('div','d-track');
@@ -2961,7 +2993,7 @@ function mountDiscovery(uid=0){
   const number=pair=>'#'+(numbers.indexOf(pair)+1);
   const eligible=item=>!item.card.hasAttribute('data-owned');
   const rows=pair=>items.filter(item=>item.pairs.has(pair));
-  const groups=()=>favorites.filter(pair=>rows(pair).some(eligible));
+  const favoriteGroups=()=>favorites.filter(pair=>rows(pair).some(eligible));
   function updateNote(){
     act.hidden=true;
     if(mode==='picks'&&data){
@@ -3002,7 +3034,7 @@ function mountDiscovery(uid=0){
   }
   function paint(retain=false){
     const prior=retain?rail.scrollLeft:0;
-    const matches=groups();
+    const matches=favoriteGroups();
     if(data&&!matches.includes(selected))selected=matches[0]||'';
     if(!explicit)mode=selected?'picks':'recent';
     if(!data)mode='recent';
@@ -3036,7 +3068,9 @@ function mountDiscovery(uid=0){
     updateNote();imageWatch?.disconnect();rail.replaceChildren();
     rail.hidden=!list.length;
     if(!list.length&&mode==='recent')note.textContent=t('近期作品都已购，可关闭「隐藏已购」查看。','Turn off Hide purchased to see these titles.','구매작 숨기기를 꺼 주세요.','購入済みを表示すると見られます。');
-    for(const item of list){
+    // Keep the original recency order except for the end-only series.
+    const priorityOf=item=>Math.max(0,rank(item.card));
+    for(const item of list.slice().sort((a,b)=>priorityOf(a)-priorityOf(b))){
       const {card,work}=item;
       const link=node('a','d-item'),cover=node('span','d-cover');
       link.href='#'+card.id;link.dataset.work=work;
